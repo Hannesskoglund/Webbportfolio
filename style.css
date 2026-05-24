@@ -1,3 +1,8 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
 ul {
   list-style-type: none;
   margin: 0;
@@ -23,5 +28,12 @@ ul li a:hover {
 }
 
 #hero {
-    background-color: #333333;
+    background-color: #e96161;
+}
+
+button {
+    border-radius: 1rem;
+    padding: 0.5rem;
+    background-color: rgb(58, 45, 29);
+    color: white;
 }
