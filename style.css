@@ -1,6 +1,15 @@
 * {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 45px;
+  background-image: linear-gradient(245deg, black, rgba(78, 196, 255, 0.363));
 }
 
 ul {
@@ -8,11 +17,10 @@ ul {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #333333;
 }
 
 ul li {
-  float: left;
+  float: right;
 }
 
 ul li a {
@@ -21,6 +29,11 @@ ul li a {
   text-align: center;
   padding: 14px 16px;
   text-decoration: none;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+    font-size: 1rem;
+
 }
 
 ul li a:hover {
@@ -28,12 +41,92 @@ ul li a:hover {
 }
 
 #hero {
-    background-color: #e96161;
+  min-height: 500px;
+
+  /* Create the parallax scrolling effect */
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-image: url(Background.Hero-Desktop.png);
+  width: 100%;
+  height: 70rem;
 }
 
-button {
-    border-radius: 1rem;
-    padding: 0.5rem;
-    background-color: rgb(58, 45, 29);
-    color: white;
+.calltoaction {
+  border-radius: 1rem;
+  padding: 0.5rem;
+  background-color: rgba(78, 196, 255, 0.819);
+  color: rgb(8, 8, 8);
+  font-weight: bolder;
+  margin-left: 1rem;
+  margin-top: 3rem;
+  margin-bottom: 5rem;
+  font-size: 1rem;
+}
+
+.calltoaction:hover {
+    font-size: 1.2rem;
+    background-color: rgb(78, 196, 255);
+    box-shadow: 0 0 15px cyan;
+    cursor: pointer;
+}
+
+.calltoactiondiv {
+    margin-left: 6rem;
+}
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  align-items: left;
+  margin: 1rem;
+}
+h1 {
+  margin-top: 10rem;
+  color: white;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+}
+
+h2 {
+  margin: 1rem;
+  color: rgba(78, 196, 255, 0.866);
+}
+
+p {
+  margin: 1rem;
+  color: white;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Stilar specifika för surfplattor */
+  #hero {
+    background-image: url(Background.Hero-Ipad.png);
+  }
+
+  .hero-card {
+    margin-top: 15rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Stilar specifika för mobile */
+  #hero {
+    background-image: url(Background.HeroPhone.png);
+    height: 100%;
+  }
+  .hero-card {
+    margin-top: 10rem;
+  }
+  p {
+    font-size: 10px;
+  }
+
+  .calltoaction {
+    margin: 0;
+    margin-bottom: 10px;
+  }
 }
