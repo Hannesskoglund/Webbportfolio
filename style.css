@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+body {
+  background-image: linear-gradient(245deg, black, rgb(78, 196, 255));
+}
+
 nav {
   position: sticky;
   top: 0;
@@ -55,7 +59,7 @@ ul li a:hover {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  background-image: url(Background.Hero-Desktop.png);
+  background-image: url(Img/Background.Hero-Desktop.png);
   width: 100%;
   height: 70rem;
 }
@@ -117,21 +121,51 @@ h2 {
   text-shadow: 0 0 25px cyan;
 }
 
+#about {
+  background-image: linear-gradient(to bottom right , black, rgb(5, 122, 180));
+}
+
+#about-card { 
+  padding: 5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+#portrait {
+  display: inline-block;
+  width: 20rem;
+  border-radius: 3rem;
+}
+
+
+#about-p {
+  background-color: rgba(0, 0, 0, 0.247);
+  display: inline-block;
+  color: white;
+  text-shadow: 0 0 25px cyan;
+  padding: 1rem;
+  border-radius: 3rem;
+}
+
+
+
+
 @media (min-width: 768px) and (max-width: 1024px) {
   /* Stilar specifika för surfplattor */
   #hero {
-    background-image: url(Background.Hero-Ipad.png);
+    background-image: url(Img/Background.Hero-Ipad.png);
   }
   #hero-p {
     width: 100%;
     text-align: justify;
   }
+
   ul {
     justify-content: center;
   }
 
   .hero-card {
-    margin-top: 15rem;
+    padding-top: 15rem;
     margin-left: 1rem;
     margin-right: 1rem;
     justify-content: center;
@@ -142,7 +176,7 @@ h2 {
 @media (max-width: 767px) {
   /* Stilar specifika för mobile */
   #hero {
-    background-image: url(Background.HeroPhone.png);
+    background-image: url(Img/Background.HeroPhone.png);
     height: 100%;
   }
 
@@ -150,9 +184,14 @@ h2 {
     justify-content: center;
   }
 
+  #portrait {
+    width: 10rem;
+
+  }
+
   
   .hero-card {
-    margin-top: 10rem;
+    padding-top: 10rem;
     margin-left: 0;
     justify-content: center;
     align-items: center;
