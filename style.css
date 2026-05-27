@@ -77,15 +77,37 @@ body {
   transform: scale(1.3);
 }
 
+
 .logo {
+  position: absolute;
+    left: 1rem;
+    margin: 0;
+  font-size: 2rem;
   color: #ffffff;
   text-shadow: 0 0 25px cyan;
+  cursor:default;
 }
+
+.logoMobile {
+  display: none;
+} 
+
 
 
 
 @media (max-width: 768px) {
-    .navbar{
+  .logo {
+    display: none;
+  }  
+  
+  .logoMobile {
+    display: flex;
+    font-size: 2rem;
+  color: #ffffff;
+  text-shadow: 0 0 25px cyan;
+  cursor:default;
+  }
+  .navbar{
         opacity: 0.95;
     }
 
@@ -176,6 +198,10 @@ body {
     .navbar-container input[type="checkbox"]:checked ~ .menu-items{
         transform: translateX(0);
     }
+    .navbar-container input[type="checkbox"]:checked ~ .logo{
+        transform: translateX(0);
+    }
+
 
     .navbar-container input[type="checkbox"]:checked ~ .hamburger-lines .line1{
         transform: rotate(45deg);
