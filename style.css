@@ -387,6 +387,14 @@ h2 {
 
   }
   
+  #about-info {
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+    align-self: center;
+    width: 20rem;
+  }
+
 
   
   .hero-card {
