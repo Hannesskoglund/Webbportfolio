@@ -317,8 +317,8 @@ h2 {
 #about-card { 
   padding: 5rem;
   display: flex;
-  gap: 1rem;
   align-items: center;
+  justify-content: center;
   padding-top: 20rem;
   padding-bottom: 20rem;
   animation: fadeInSize;
@@ -333,6 +333,7 @@ h2 {
 
 
 #about-p {
+  text-align: justify;
   font-size: 1.5rem;
   color: white;
   text-shadow: 0 0 25px cyan;
@@ -341,15 +342,15 @@ h2 {
 /* text fade in animation */
 
 @keyframes fadeInSize {
-    0% {
+    10% {
       scale: 0;
     }
 
-    10% {
+    20% {
       scale: 0.2;
     }
 
-    20% {
+    30% {
       scale: 0.5;
     }
 
@@ -358,17 +359,73 @@ h2 {
     }
   }
 
-#about-info {
-  background-color: rgba(0, 0, 0, 0.247);
+  #about-info {
   border-radius: 3rem;
   padding: 2rem;
+  text-align: justify;
+  width: 50%;
   
   
 }
 
+
+.panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: min(90vw, 1100px);
+
+  background-image: linear-gradient(to bottom , rgb(11, 25, 53),rgb(27, 79, 120), rgb(34, 63, 117));
+
+  border: 2px solid #00a8ff;
+
+  box-shadow: 0 0 15px  #00a8ff;
+
+}
+
+.panel::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+  linear-gradient(#00a8ff,#00a8ff)
+  20px 20px / 60px 4px no-repeat,
+
+  linear-gradient(#00a8ff,#00a8ff)
+  20px 20px / 4px 60px no-repeat,
+
+  /* TOP RIGHT */
+  linear-gradient(#00a8ff,#00a8ff)
+  calc(100% - 80px) 20px / 60px 4px no-repeat,
+
+  linear-gradient(#00a8ff,#00a8ff)
+  calc(100% - 24px) 20px / 4px 60px no-repeat,
+
+  /* BOTTOM LEFT */
+  linear-gradient(#00a8ff,#00a8ff)
+  20px calc(100% - 24px) / 60px 4px no-repeat,
+
+  linear-gradient(#00a8ff,#00a8ff)
+  20px calc(100% - 80px) / 4px 60px no-repeat,
+
+  /* BOTTOM RIGHT */
+  linear-gradient(#00a8ff,#00a8ff)
+  calc(100% - 80px) calc(100% - 24px) / 60px 4px no-repeat,
+
+  linear-gradient(#00a8ff,#00a8ff)
+  calc(100% - 24px) calc(100% - 80px) / 4px 60px no-repeat;
+
+  pointer-events: none;
+}
+
+
 #about-h2 {
   font-size: 3rem;
   font-family: "Audiowide", sans-serif;
+  text-align: center;
 }
 
 
