@@ -312,15 +312,17 @@ h2 {
 
 #about {
   background-image: linear-gradient(to bottom right , black,rgb(27, 79, 120), rgb(5, 122, 180));
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 #about-card { 
-  padding: 5rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 20rem;
-  padding-bottom: 20rem;
+  padding-top: 10rem;
+  padding-bottom: 10rem;
   animation: fadeInSize;
     animation-timeline: view();
 }
@@ -422,6 +424,7 @@ h2 {
 }
 
 
+
 #about-h2 {
   font-size: 3rem;
   font-family: "Audiowide", sans-serif;
@@ -438,7 +441,7 @@ h2 {
   }
   #hero-p {
     width: 100%;
-    text-align: justify;
+    /* text-align: justify; */
   }
 
   .hero-card {
@@ -447,10 +450,6 @@ h2 {
     margin-right: 1rem;
     justify-content: center;
     align-items: center;
-  }
-
-  #about-card {
-    display: block;
   }
 
   #portrait {
