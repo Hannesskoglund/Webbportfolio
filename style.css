@@ -20,6 +20,8 @@ body {
   background-size: cover;
 }
 
+/* ----------Nav Bar---------- */
+
 .navbar input[type="checkbox"],
 .navbar .hamburger-lines{
     display: none;
@@ -223,6 +225,7 @@ body {
 
 }
 
+/* ----------Hero SECTION---------- */
 
 #hero {
   background-color: transparent;
@@ -310,6 +313,7 @@ h2 {
   border-right: 1px solid rgba(78, 196, 255, 0.866);
 }
 
+/* ----------ABOUT SECTION---------- */
 #about {
   background-image: linear-gradient(to bottom right , black,rgb(27, 79, 120), rgb(5, 122, 180));
   display: flex;
