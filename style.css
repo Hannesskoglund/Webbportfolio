@@ -20,6 +20,7 @@ body {
   background-size: cover;
 }
 
+
 /* ----------Nav Bar---------- */
 
 .navbar input[type="checkbox"],
@@ -349,21 +350,27 @@ h2 {
 
 @keyframes fadeInSize {
     10% {
+      opacity: 0;
       scale: 0;
     }
 
     20% {
-      scale: 0.2;
+      opacity: 0;
+      scale: 0;
     }
 
     30% {
+      opacity: 0.5;
       scale: 0.5;
     }
 
     50% {
+      opacity: 1;
       scale: 1;
     }
   }
+
+  
 
   #about-info {
   border-radius: 3rem;
@@ -435,6 +442,116 @@ h2 {
   text-align: center;
 }
 
+/* ----------Knowledge section---------- */
+
+#Knowledge {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+  linear-gradient(#6dc2ec,#6dc2ec)
+  50px 20px / 100px 4px no-repeat,
+
+  linear-gradient(#6dc2ec,#6dc2ec)
+  20px 50px / 4px 50px no-repeat,
+
+  /* TOP RIGHT */
+  linear-gradient(#6dc2ec,#6dc2ec)
+  calc(100% - 30px) 10px / 60px 4px no-repeat,
+
+  linear-gradient(#6dc2ec,#6dc2ec)
+  calc(100% - 27px) 10px / 4px 90px no-repeat,
+
+  /* BOTTOM LEFT */
+  linear-gradient(#6dc2ec,#6dc2ec)
+  20px calc(100% - 24px) / 60px 4px no-repeat,
+
+  linear-gradient(#6dc2ec,#6dc2ec)
+  20px calc(100% - 60px) / 4px 80px no-repeat,
+
+  /* BOTTOM RIGHT */
+  linear-gradient(#6dc2ec,#6dc2ec)
+  calc(100% - 80px) calc(100% - 24px) / 60px 4px no-repeat,
+
+  linear-gradient(#6dc2ec,#6dc2ec )
+  calc(100% - 24px) calc(100% - 80px) / 4px 60px no-repeat;
+  background-color: #0c1e3c;
+
+  
+}
+
+
+#table-card {
+  margin: 4rem;
+  background-image: radial-gradient(rgb(8, 35, 52),rgb(37, 72, 136),rgb(3, 22, 45));
+  color: rgb(255, 255, 255);
+  font-family: "Audiowide", sans-serif;
+  text-shadow: 0 0 25px rgb(255, 255, 255);
+  width: 60%;
+  border-radius: 1rem;
+}
+
+td,table,thead,th {
+  border: 2px solid white;
+}
+
+td {
+  font-size: 1.6rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+th {
+  font-size: 2rem;
+  padding: 1rem;
+}
+
+.table-logos {
+  width: 3rem;
+}
+
+#SQL-logo {
+  width: 4rem;
+}
+
+.table-note {
+  font-size: 1rem;
+}
+
+/* ----------Tooltip för difficulty---------- */
+
+.diff {
+  position: relative;
+}
+
+.diff-tip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 250px;
+  padding: 10px 12px;
+  background: #111;
+  color: #ddd;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-shadow: none;
+  box-shadow: 0 0 20px rgb(52, 133, 195);
+  z-index: 999;
+  transition: opacity 0.2s ease;
+  border: 1px solid rgb(0, 132, 255);
+}
+
+.diff-tip strong {
+  color: rgb(101, 203, 251);
+  font-size: 0.85rem;
+}
+
+.diff:hover .diff-tip {
+  visibility: visible;
+  opacity: 1;
+}
 
 
 
@@ -460,6 +577,25 @@ h2 {
     width: 100%;
 
   }
+  #table-card {
+      width: 550%;
+  }
+  td {
+  font-size: 1rem;
+}
+
+th {
+  font-size: 1rem;
+}
+
+.table-logos {
+  width: 2rem;
+}
+
+#SQL-logo {
+  width: 3rem;
+}
+
 }
 
 @media (max-width: 767px) {
@@ -510,4 +646,41 @@ h2 {
     margin: 0;
     margin-bottom: 10px;
   }
+
+ #Knowledge {
+  overflow-x: hidden;
+}
+
+#table-card {
+  width: 100%;
+}
+
+.diff-tip {
+  width: 130px;
+  font-size: 0.6rem;
+  bottom: auto;
+  top: 100%;
+  left: 15%;
+}
+
+    td {
+  font-size: 0.7rem;
+  padding: 0.8rem;
+}
+
+th {
+  font-size: 0.5rem;
+}
+
+.table-logos {
+  width: 2rem;
+}
+
+#SQL-logo {
+  width: 3rem;
+}
+
+.table-note {
+  display: none;
+}
 }
