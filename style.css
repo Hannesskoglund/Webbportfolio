@@ -493,6 +493,7 @@ h2 {
 
 td,table,thead,th {
   border: 2px solid white;
+  border-radius: 0.5rem;
 }
 
 td {
@@ -509,6 +510,10 @@ th {
 .table-logos {
   width: 3rem;
 }
+
+/* .table-logos:hover {
+fix a connection to projects later
+} */
 
 #SQL-logo {
   width: 4rem;
@@ -533,7 +538,7 @@ th {
   padding: 10px 12px;
   background: #111;
   color: #ddd;
-  border-radius: 6px;
+  border-radius: 12px;
   font-size: 0.75rem;
   line-height: 1.5;
   text-shadow: none;
@@ -551,7 +556,9 @@ th {
 .diff:hover .diff-tip {
   visibility: visible;
   opacity: 1;
+  cursor: pointer;
 }
+
 
 
 
