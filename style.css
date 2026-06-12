@@ -3,6 +3,17 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+:root {
+  --ink-blue: rgb(5,25,35);
+  --baltic-blue: rgb(0,100,148);
+  --deep-space-blue: rgb(0,53,84);
+  --steel-blue: rgb(5,130,202);
+  --fresh-sky: rgb(0,166,251);
+  --fresh-sky-transparent: rgba(0, 167, 251, 0.393);
+  --text-color: rgb(255, 255, 255);
+  --light-border: rgb(255, 255, 255);
 }
 
 body {
@@ -35,8 +46,7 @@ body {
 .navbar {
   position: fixed;
   width: 100%;
-  background-image: linear-gradient(245deg, black, rgba(78, 196, 255, 0.363));
-  color: #000;
+  background-image: linear-gradient(245deg, var(--ink-blue), var(--fresh-sky-transparent));
   opacity: 0.85;
   z-index: 100;
 }
@@ -61,7 +71,7 @@ body {
 }
 
 .navbar a {
-  color: #ffffff;
+  color: var(--text-color);
   text-decoration: none;
   font-weight: 500;
   transition: all 0.6s ease-in-out;
@@ -73,7 +83,6 @@ body {
 
 .navbar li {
   transition: all 0.1s ease-in-out;
-  text-shadow: 0 0 25px cyan;
 }
 
 .menu-items li:hover {
@@ -85,8 +94,8 @@ body {
   left: 1rem;
   margin: 0;
   font-size: 2rem;
-  color: #ffffff;
-  text-shadow: 0 0 25px cyan;
+  color: var(--text-color);
+  text-shadow: 0 0 25px var(--fresh-sky);
   cursor: default;
 }
 
@@ -102,8 +111,8 @@ body {
   .logoMobile {
     display: flex;
     font-size: 2rem;
-    color: #ffffff;
-    text-shadow: 0 0 25px cyan;
+    color: var(--text-color);
+    text-shadow: 0 0 25px var(--fresh-sky);
     cursor: default;
   }
   .navbar {
@@ -151,7 +160,7 @@ body {
     width: 100%;
     border-radius: 10px;
     background: #fffdfd;
-    box-shadow: 0 0 26px cyan;
+    box-shadow: 0 0 26px var(--fresh-sky);
   }
 
   .navbar-container .hamburger-lines .line1 {
@@ -175,7 +184,7 @@ body {
 
   .navbar .menu-items {
     padding-top: 100px;
-    background-image: linear-gradient(245deg, black, rgb(57, 161, 213));
+    background-image: linear-gradient(245deg, var(--ink-blue), var(--steel-blue));
     height: 100vh;
     max-width: 300px;
     transform: translate(-150%);
@@ -184,7 +193,6 @@ body {
     margin-left: -40px;
     padding-left: 40px;
     transition: transform 0.5s ease-in-out;
-    box-shadow: 5px 0px 10px 0px #aaa;
     overflow: scroll;
   }
 
@@ -225,8 +233,8 @@ body {
 .calltoactionCV {
   border-radius: 2rem;
   padding: 0.5rem;
-  background-color: rgba(41, 184, 255, 0.84);
-  color: rgb(255, 255, 255);
+  background-color: var(--fresh-sky);
+  color: var(--text-color);
   font-weight: bolder;
   margin-left: 1rem;
   margin-top: 3rem;
@@ -238,8 +246,8 @@ body {
 .calltoaction {
   border-radius: 2rem;
   padding: 0.5rem;
-  background-color: rgba(123, 203, 243, 0.267);
-  color: rgb(255, 254, 254);
+  background-color: var(--fresh-sky-transparent);
+  color: var(--text-color);
   font-weight: bolder;
   margin-left: 1rem;
   margin-top: 3rem;
@@ -249,15 +257,16 @@ body {
 }
 
 .calltoaction:hover {
-  background-color: rgb(78, 196, 255);
-  box-shadow: 0 0 25px cyan;
+  transform: scale(1.2);
+  background-color: var(--fresh-sky);
+  box-shadow: 0 0 25px var(--steel-blue);
   cursor: pointer;
   font-style: italic;
 }
 
 .calltoactionCV:hover {
-  background-color: rgb(148, 219, 255);
-  box-shadow: 0 0 25px cyan;
+  transform: scale(1.2);
+  box-shadow: 0 0 25px var(--steel-blue);
   cursor: pointer;
   font-style: italic;
 }
@@ -275,39 +284,35 @@ body {
 }
 h1 {
   margin-top: 10rem;
-  color: white;
+  color: var(--text-color);
   font-family: "Audiowide", sans-serif;
   font-size: 4rem;
-  text-shadow: 0 0 15px cyan;
+  text-shadow: 0 0 25px var(--fresh-sky);
 }
 
 h2 {
   margin: 1rem;
-  color: rgba(78, 196, 255, 0.866);
+  color: var(--steel-blue);
   font-family: "Audiowide", sans-serif;
 }
 
 #hero-p {
-  font-family: Georgia, "Times New Roman", Times, serif;
   text-align: justify;
-  background-color: rgba(0, 0, 0, 0.564);
+  background-color: var(--ink-blue);
   width: 40%;
   padding: 0.5rem;
   border-radius: 1rem;
   margin: 1rem;
-  color: white;
-  text-shadow: 0 0 25px cyan;
-  border-left: 1px solid rgba(78, 196, 255, 0.866);
-  border-right: 1px solid rgba(78, 196, 255, 0.866);
+  color: var(--text-color);
+  border-left: 1px solid var(--fresh-sky);
+  border-right: 1px solid var(--fresh-sky);
 }
 
 /* ----------ABOUT SECTION---------- */
 #about {
   background-image: linear-gradient(
     to bottom right,
-    black,
-    rgb(27, 79, 120),
-    rgb(5, 122, 180)
+    var(--ink-blue), var(--steel-blue),var(--ink-blue)
   );
   display: flex;
   justify-content: center;
@@ -324,17 +329,10 @@ h2 {
   animation-timeline: view();
 }
 
-#portrait {
-  width: 20rem;
-  border-radius: 3rem;
-  border: 15px solid rgba(1, 55, 82, 0.66);
-}
-
 #about-p {
   text-align: justify;
   font-size: 1.5rem;
-  color: white;
-  text-shadow: 0 0 25px cyan;
+  color: var(--text-color);
 }
 
 /* text fade in animation */
@@ -377,14 +375,14 @@ h2 {
 
   background-image: linear-gradient(
     to bottom,
-    rgb(11, 25, 53),
-    rgb(27, 79, 120),
-    rgb(34, 63, 117)
+    var(--ink-blue),
+    var(--deep-space-blue),
+    var(--ink-blue)
   );
 
-  border: 2px solid #00a8ff;
+  border: 2px solid var(--steel-blue);
 
-  box-shadow: 0 0 15px #00a8ff;
+  box-shadow: 0 0 15px var(--steel-blue);
 }
 
 .panel::after {
@@ -394,19 +392,19 @@ h2 {
   inset: 0;
 
   background:
-    linear-gradient(#00a8ff, #00a8ff) 20px 20px / 60px 4px no-repeat,
-    linear-gradient(#00a8ff, #00a8ff) 20px 20px / 4px 60px no-repeat,
-    /* TOP RIGHT */ linear-gradient(#00a8ff, #00a8ff) calc(100% - 80px) 20px /
+    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px 20px / 60px 4px no-repeat,
+    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px 20px / 4px 60px no-repeat,
+    /* TOP RIGHT */ linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 80px) 20px /
       60px 4px no-repeat,
-    linear-gradient(#00a8ff, #00a8ff) calc(100% - 24px) 20px / 4px 60px
+    linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 24px) 20px / 4px 60px
       no-repeat,
-    /* BOTTOM LEFT */ linear-gradient(#00a8ff, #00a8ff) 20px calc(100% - 24px) /
+    /* BOTTOM LEFT */ linear-gradient(var(--steel-blue), var(--steel-blue)) 20px calc(100% - 24px) /
       60px 4px no-repeat,
-    linear-gradient(#00a8ff, #00a8ff) 20px calc(100% - 80px) / 4px 60px
+    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px calc(100% - 80px) / 4px 60px
       no-repeat,
-    /* BOTTOM RIGHT */ linear-gradient(#00a8ff, #00a8ff) calc(100% - 80px)
+    /* BOTTOM RIGHT */ linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 80px)
       calc(100% - 24px) / 60px 4px no-repeat,
-    linear-gradient(#00a8ff, #00a8ff) calc(100% - 24px) calc(100% - 80px) / 4px
+    linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 24px) calc(100% - 80px) / 4px
       60px no-repeat;
 
   pointer-events: none;
@@ -425,33 +423,31 @@ h2 {
   justify-content: center;
   align-items: center;
   background:
-    linear-gradient(#6dc2ec, #6dc2ec) 50px 20px / 100px 4px no-repeat,
-    linear-gradient(#6dc2ec, #6dc2ec) 20px 50px / 4px 50px no-repeat,
-    /* TOP RIGHT */ linear-gradient(#6dc2ec, #6dc2ec) calc(100% - 30px) 10px /
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 50px 20px / 100px 4px no-repeat,
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px 50px / 4px 50px no-repeat,
+    /* TOP RIGHT */ linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 30px) 10px /
       60px 4px no-repeat,
-    linear-gradient(#6dc2ec, #6dc2ec) calc(100% - 27px) 10px / 4px 90px
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 27px) 10px / 4px 90px
       no-repeat,
-    /* BOTTOM LEFT */ linear-gradient(#6dc2ec, #6dc2ec) 20px calc(100% - 24px) /
+    /* BOTTOM LEFT */ linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px calc(100% - 24px) /
       60px 4px no-repeat,
-    linear-gradient(#6dc2ec, #6dc2ec) 20px calc(100% - 60px) / 4px 80px
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px calc(100% - 60px) / 4px 80px
       no-repeat,
-    /* BOTTOM RIGHT */ linear-gradient(#6dc2ec, #6dc2ec) calc(100% - 80px)
+    /* BOTTOM RIGHT */ linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 80px)
       calc(100% - 24px) / 60px 4px no-repeat,
-    linear-gradient(#6dc2ec, #6dc2ec) calc(100% - 24px) calc(100% - 80px) / 4px
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 24px) calc(100% - 80px) / 4px
       60px no-repeat;
-  background-color: #0c1e3c;
+  background-color: var(--ink-blue);
 }
 
 #table-card {
   margin: 4rem;
   background-image: radial-gradient(
-    rgb(8, 35, 52),
-    rgb(37, 72, 136),
-    rgb(3, 22, 45)
+    var(--ink-blue),
+    var(--deep-space-blue),
+    var(--ink-blue)
   );
-  color: rgb(255, 255, 255);
-  font-family: "Audiowide", sans-serif;
-  text-shadow: 0 0 25px rgb(255, 255, 255);
+  color: var(--text-color);
   width: 60%;
   border-radius: 1rem;
 }
@@ -460,8 +456,9 @@ td,
 table,
 thead,
 th {
-  border: 2px solid white;
+  border: 2px solid var(--light-border);
   border-radius: 0.5rem;
+  font-family: "Audiowide", sans-serif;
 }
 
 td {
@@ -503,19 +500,19 @@ fix a connection to projects later
   width: 250px;
   padding: 10px 12px;
   background: #111;
-  color: #ddd;
+  color: var(--text-color);
   border-radius: 12px;
   font-size: 0.75rem;
   line-height: 1.5;
   text-shadow: none;
-  box-shadow: 0 0 20px rgb(52, 133, 195);
+  box-shadow: 0 0 20px var(--baltic-blue);
   z-index: 999;
   transition: opacity 0.2s ease;
-  border: 1px solid rgb(0, 132, 255);
+  border: 1px solid var(--steel-blue);
 }
 
 .diff-tip strong {
-  color: rgb(101, 203, 251);
+  color: var(--fresh-sky);
   font-size: 0.85rem;
 }
 
@@ -529,29 +526,27 @@ fix a connection to projects later
 
 #projects {
   background-image: linear-gradient(
-    rgb(66, 100, 142),
-    rgb(24, 37, 57),
-    rgb(24, 37, 57)
+    to bottom left,
+    var(--ink-blue),
+    var(--baltic-blue),
+    var(--deep-space-blue)
   );
   justify-content: center;
   align-items: center;
   padding: 2rem;
 }
 
-.card {
+.project-card {
   display: flex;
   justify-items: stretch;
   align-items: stretch;
-  flex-direction: row;
+  flex-direction: column;
   gap: 2rem;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-  color: rgb(248, 239, 239);
-  background-image: radial-gradient(
-    rgb(102, 171, 255),
-    rgb(59, 72, 93)
-  );
+  box-shadow: 0 4px 8px 0 var(--ink-blue);
+  color: var(--text-color);
+  background-image: radial-gradient(var(--ink-blue),var(--baltic-blue));
   padding: 1rem;
-  border: 5px solid rgb(33, 83, 124);
+  border: 5px solid var(--baltic-blue);
   border-radius: 1rem;
 }
 
@@ -560,16 +555,23 @@ fix a connection to projects later
   text-align: center;
 }
 
+.card-container p {
+  margin-top: 10px;
+  text-align: justify;
+}
+
 .card-image {
   width: 100%;
   height: 15rem;
-  border: 5px solid rgb(33, 83, 124);
-  box-shadow: 0 0 25px black;
+  border: 5px solid var(--baltic-blue);
+  box-shadow: 0 0 25px var(--ink-blue);
   border-radius: 1rem;
+  object-fit: cover;
+  object-position: center;
 }
 
 .project-container {
-  background-color: rgb(31, 39, 44);
+  background-color: var(--ink-blue);
   border-radius: 2rem;
   padding: 2rem;
   text-align: center;
@@ -577,7 +579,7 @@ fix a connection to projects later
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   align-items: stretch;
   justify-items: stretch;
@@ -592,27 +594,26 @@ fix a connection to projects later
   text-align: center;
   font-family: "Audiowide", sans-serif;
   padding: 0.5rem;
-  background-color: #1e3761;
-  color: #91d1ff;
+  background-color: var(--fresh-sky);
+  color: var(--ink-blue);
   margin-top: 1rem;
 }
 
 .project-btn:hover {
   transform: scale(1.2);
-  box-shadow: 0 0 15px rgb(74, 124, 152);
+  box-shadow: 0 0 15px var(--baltic-blue);
 }
 
 .project-logos:hover {
   transform: scale(1.3);
 }
 
-.project-filters{
-  border: 2px solid rgb(57, 57, 57);
+.project-filters {
+  border: 2px solid var(--deep-space-blue);
   padding: 1rem;
   border-radius: 1rem;
   margin-bottom: 1rem;
 }
-
 
 @media (min-width: 768px) and (max-width: 1024px) {
   /* Stilar specifika för surfplattor */
@@ -652,6 +653,18 @@ fix a connection to projects later
 
   #SQL-logo {
     width: 3rem;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-card {
+    flex-direction: column;
+  }
+
+  .card-image {
+    width: 100%;
   }
 }
 
@@ -737,5 +750,17 @@ fix a connection to projects later
 
   .table-note {
     display: none;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .project-card {
+    flex-direction: column;
+  }
+
+  .card-image {
+    width: 100%;
   }
 }
