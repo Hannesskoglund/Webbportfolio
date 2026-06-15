@@ -5,6 +5,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Exo 2", sans-serif;
+  scroll-behavior: smooth;
 }
 :root {
   --ink-blue: rgb(5,25,35);
@@ -231,6 +232,10 @@ body {
   height: 50rem;
 }
 
+.calltoactiondiv {
+  margin: 2rem;
+}
+
 .calltoactionCV {
   border-radius: 2rem;
   padding: 0.5rem;
@@ -320,6 +325,7 @@ h2 {
   align-items: center;
 }
 
+
 #about-card {
   display: flex;
   align-items: center;
@@ -384,6 +390,10 @@ h2 {
   border: 2px solid var(--steel-blue);
 
   box-shadow: 0 0 15px var(--steel-blue);
+}
+
+.panel img {
+  width: 20rem;
 }
 
 .panel::after {
@@ -560,6 +570,16 @@ fix a connection to projects later
   text-align: center;
 }
 
+.project-card:hover {
+  box-shadow: 0 0 25px var(--steel-blue);
+}
+
+.btn-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
 .card-container p {
   margin-top: 10px;
   text-align: justify;
@@ -575,6 +595,7 @@ fix a connection to projects later
   object-fit: cover;
   object-position: center;
 }
+
 
 .project-container {
   background-color: var(--ink-blue);
@@ -601,10 +622,17 @@ fix a connection to projects later
   border-radius: 1rem;
   text-align: center;
   font-family: "Audiowide", sans-serif;
+  text-decoration: none;
   padding: 0.5rem;
   background-color: var(--fresh-sky);
   color: var(--ink-blue);
 }
+
+.gray-btn {
+  cursor:not-allowed;
+  background-color: gray;
+}
+
 
 .project-btn:hover {
   transform: scale(1.2);
@@ -621,6 +649,124 @@ fix a connection to projects later
   border-radius: 1rem;
   margin-bottom: 1rem;
 }
+
+/* --------------Testimonials--------------------- */
+
+/* ----------TESTIMONIAL CAROUSEL---------- */
+#Testimonial {
+  background: linear-gradient(to bottom, var(--ink-blue), var(--deep-space-blue), var(--ink-blue));
+}
+
+.carousel-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 1;
+}
+
+.carousel-title {
+  text-align: center;
+  font-size: 3rem;
+  color: var(--fresh-sky);
+  font-family: "Audiowide", sans-serif;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 25px var(--fresh-sky);
+}
+
+.carousel-wrap {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 2rem;
+  padding: 0 2rem;
+  will-change: transform;
+}
+
+.carousel-card {
+  min-width: 340px;
+  max-width: 340px;
+  flex-shrink: 0;
+  background: radial-gradient(var(--ink-blue), var(--baltic-blue));
+  border: 2px solid var(--steel-blue);
+  border-radius: 1rem;
+  padding: 2rem;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0, 100, 148, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+.carousel-card:hover {
+  box-shadow: 0 0 25px var(--steel-blue);
+}
+
+.card-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid var(--fresh-sky);
+  box-shadow: 0 0 15px var(--fresh-sky-transparent);
+  margin-bottom: 1.5rem;
+  flex-shrink: 0;
+}
+
+.card-avatar--alt {
+  background: radial-gradient(var(--steel-blue), var(--ink-blue));
+  border-color: var(--steel-blue);
+}
+
+.card-quote {
+  font-size: 1rem;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.card-author {
+  font-size: 1.2rem;
+  font-family: "Audiowide", sans-serif;
+  color: var(--fresh-sky);
+  margin: 0 0 0.3rem;
+}
+
+.card-role {
+  font-size: 0.85rem;
+  color: var(--steel-blue);
+  opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+  .carousel-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  .carousel-card {
+    min-width: 280px;
+    max-width: 280px;
+    padding: 1.5rem;
+  }
+  .card-quote {
+    font-size: 0.9rem;
+  }
+  .card-avatar {
+    width: 60px;
+    height: 60px;
+  }
+}
+
 
 @media (min-width: 768px) and (max-width: 1024px) {
   /* Stilar specifika för surfplattor */
@@ -672,6 +818,10 @@ fix a connection to projects later
 
   .card-image {
     width: 100%;
+  }
+
+  .project-btn {
+    width: 5rem;
   }
 }
 
@@ -769,5 +919,10 @@ fix a connection to projects later
 
   .card-image {
     width: 100%;
+  }
+
+  .project-btn {
+    width: 5rem;
+    height: 3rem;
   }
 }

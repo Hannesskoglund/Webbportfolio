@@ -24,10 +24,10 @@
         <ul class="menu-items">
           <h2 class="logoMobile">SKOG.</h2>
           <li><a href="#">Home</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Knowledge</a></li>
-          <li><a href="#">Projects</a></li>
-          <li><a href="#">Testimonial</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#Knowledge">Knowledge</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#Testimonial">Testimonial</a></li>
           <li><a href="#">Contact</a></li>
         </ul>
       </div>
@@ -43,8 +43,13 @@
         </p>
       </div>
       <div class="calltoactiondiv">
-        <button class="calltoactionCV">My CV</button>
-        <button class="calltoaction">More about me</button>
+        <a
+          href="Files/CV Engelska Hannes Skoglund.pdf"
+          class="calltoactionCV"
+          download
+          >My CV</a
+        >
+        <a class="calltoaction">Contact Me</a>
       </div>
     </div>
     <!-- ---------------ABOUT--------------------- -->
@@ -220,7 +225,10 @@
                 I found it really interesting working with new css functionality
                 I had not worked with before, such as display grid and flex.
               </p>
-              <button class="project-btn">Github Page</button>
+              <div class="btn-container">
+                <a class="project-btn gray-btn">Live Demo</a>
+                <a href="" class="project-btn">Github Page</a>
+              </div>
             </div>
           </div>
 
@@ -240,7 +248,10 @@
                 The app itself is connected to a SQL Server local database. This
                 was my introductory project to database management.
               </p>
-              <button class="project-btn">Github Page</button>
+              <div class="btn-container">
+                <a class="project-btn gray-btn">Live Demo</a>
+                <a href="" class="project-btn">Github Page</a>
+              </div>
             </div>
           </div>
 
@@ -254,10 +265,17 @@
               <h4><b>Snake Game Website</b></h4>
               <p>
                 This was a group project made for my course in dynamic
-                webdesing. This gave me alot of experience with css and html aswell as basic javascript function.
+                webdesing. This gave me alot of experience with css and html
+                aswell as basic javascript function.
               </p>
-              <p>It was also very interesting to write code with game functions instead of the normal administrative work I usually work with.</p>
-              <button class="project-btn">Github Page</button>
+              <p>
+                It was also very interesting to write code with game functions
+                instead of the normal administrative work I usually work with.
+              </p>
+              <div class="btn-container">
+                <a class="project-btn gray-btn">Live Demo</a>
+                <a href="" class="project-btn">Github Page</a>
+              </div>
             </div>
           </div>
 
@@ -273,7 +291,10 @@
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
                 fugiat optio earum eaque necessitatibus nobis!
               </p>
-              <button class="project-btn">Github Page</button>
+              <div class="btn-container">
+                <a class="project-btn gray-btn">Live Demo</a>
+                <a class="project-btn gray-btn">Github Page</a>
+              </div>
             </div>
           </div>
 
@@ -289,7 +310,10 @@
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
                 fugiat optio earum eaque necessitatibus nobis!
               </p>
-              <button class="project-btn">Github Page</button>
+              <div class="btn-container">
+                <a class="project-btn gray-btn">Live Demo</a>
+                <a class="project-btn gray-btn">Github Page</a>
+              </div>
             </div>
           </div>
 
@@ -305,11 +329,54 @@
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
                 fugiat optio earum eaque necessitatibus nobis!
               </p>
-              <button class="project-btn">Github Page</button>
+              <div class="btn-container">
+                <a class="project-btn gray-btn">Live Demo</a>
+                <a class="project-btn gray-btn">Github Page</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+        <div id="Testimonial">
+      <div class="carousel-sticky">
+        <h2 class="carousel-title">What People Say</h2>
+        <div class="carousel-wrap">
+          <div class="carousel-track">
+            <div class="carousel-card">
+              <div class="card-avatar" style="background-image: url('Images/Testimonials-images/Testimonial-reference-sam.JPG');"></div>
+              <p class="card-quote">"Hannes is a driven and curious developer. In a short time during his training, shows signs of good problem-solving skills and understanding of code"</p>
+              <h3 class="card-author">Samuel Björkqvist</h3>
+              <span class="card-role">Fullstack Developer Svenska Spel</span>
+            </div>
+            <div class="carousel-card">
+              <div class="card-avatar" style="background-image: url('Images/Testimonials-images/richard-chalk-testimonal.png');"></div>
+              <p class="card-quote">"Bugger off och bli programmerare!!."</p>
+              <h3 class="card-author">Richard Chalk</h3>
+              <span class="card-role">Educator YH Akademin</span>
+            </div>
+            <div class="carousel-card">
+              <div class="card-avatar" style="background-image: url('Images/Testimonials-images/ALEC.JPG');"></div>
+              <p class="card-quote">"His attention to detail and problem-solving ability really stood out during our project."</p>
+              <h3 class="card-author">Alexander Strand</h3>
+              <span class="card-role">Fullstack Developer YH Akademin</span>
+            </div>
+            <div class="carousel-card">
+              <div class="card-avatar card-avatar--alt"></div>
+              <p class="card-quote">"Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni, tempore."</p>
+              <h3 class="card-author">Crud Crudsson</h3>
+              <span class="card-role">Crud Master</span>
+            </div>
+            <div class="carousel-card">
+              <div class="card-avatar card-avatar--alt"></div>
+              <p class="card-quote">"Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni, tempore."</p>
+              <h3 class="card-author">Crud Crudsson</h3>
+              <span class="card-role">Crud Master</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<script src="index.js"></script>
   </body>
 </html>
