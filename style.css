@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Audiowide&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&display=swap");
 * {
   margin: 0;
   padding: 0;
@@ -8,15 +8,17 @@
   scroll-behavior: smooth;
 }
 :root {
-  --ink-blue: rgb(5,25,35);
-  --baltic-blue: rgb(0,100,148);
-  --deep-space-blue: rgb(0,53,84);
-  --steel-blue: rgb(5,130,202);
-  --fresh-sky: rgb(0,166,251);
+  --ink-blue: rgb(5, 25, 35);
+  --baltic-blue: rgb(0, 100, 148);
+  --deep-space-blue: rgb(0, 53, 84);
+  --steel-blue: rgb(5, 130, 202);
+  --fresh-sky: rgb(0, 166, 251);
   --fresh-sky-transparent: rgba(0, 167, 251, 0.393);
   --text-color: rgb(255, 255, 255);
+  --text-color-transparent: rgba(255, 255, 255, 0.692);
   --light-border: rgb(255, 255, 255);
   --testimonial-text: rgb(112, 205, 252);
+  --ink-blue-transparent: rgba(5, 25, 35, 0.778);
 }
 
 body {
@@ -43,13 +45,17 @@ body {
   max-width: 1200px;
   width: 90%;
   margin: auto;
-  margin-right: 3rem;
+  margin-right: 4rem;
 }
 
 .navbar {
   position: fixed;
   width: 100%;
-  background-image: linear-gradient(245deg, var(--ink-blue), var(--fresh-sky-transparent));
+  background-image: linear-gradient(
+    245deg,
+    var(--ink-blue),
+    var(--fresh-sky-transparent)
+  );
   opacity: 0.85;
   z-index: 100;
 }
@@ -94,7 +100,7 @@ body {
 
 .logo {
   position: absolute;
-  left: 1rem;
+  left: 4rem;
   margin: 0;
   font-size: 2rem;
   color: var(--text-color);
@@ -187,7 +193,11 @@ body {
 
   .navbar .menu-items {
     padding-top: 100px;
-    background-image: linear-gradient(245deg, var(--ink-blue), var(--steel-blue));
+    background-image: linear-gradient(
+      245deg,
+      var(--ink-blue),
+      var(--steel-blue)
+    );
     height: 100vh;
     max-width: 300px;
     transform: translate(-150%);
@@ -248,6 +258,7 @@ body {
   margin-bottom: 5rem;
   font-size: 1rem;
   font-family: "Audiowide", sans-serif;
+  text-decoration: none;
 }
 
 .calltoaction {
@@ -319,13 +330,14 @@ h2 {
 #about {
   background-image: linear-gradient(
     to bottom right,
-    var(--ink-blue), var(--steel-blue),var(--ink-blue)
+    var(--ink-blue),
+    var(--steel-blue),
+    var(--ink-blue)
   );
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
 
 #about-card {
   display: flex;
@@ -404,20 +416,22 @@ h2 {
   inset: 0;
 
   background:
-    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px 20px / 60px 4px no-repeat,
-    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px 20px / 4px 60px no-repeat,
-    /* TOP RIGHT */ linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 80px) 20px /
-      60px 4px no-repeat,
-    linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 24px) 20px / 4px 60px
+    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px 20px / 60px 4px
       no-repeat,
-    /* BOTTOM LEFT */ linear-gradient(var(--steel-blue), var(--steel-blue)) 20px calc(100% - 24px) /
-      60px 4px no-repeat,
-    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px calc(100% - 80px) / 4px 60px
+    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px 20px / 4px 60px
       no-repeat,
-    /* BOTTOM RIGHT */ linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 80px)
+    /* TOP RIGHT */ linear-gradient(var(--steel-blue), var(--steel-blue))
+      calc(100% - 80px) 20px / 60px 4px no-repeat,
+    linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 24px)
+      20px / 4px 60px no-repeat,
+    /* BOTTOM LEFT */ linear-gradient(var(--steel-blue), var(--steel-blue)) 20px
       calc(100% - 24px) / 60px 4px no-repeat,
-    linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 24px) calc(100% - 80px) / 4px
-      60px no-repeat;
+    linear-gradient(var(--steel-blue), var(--steel-blue)) 20px
+      calc(100% - 80px) / 4px 60px no-repeat,
+    /* BOTTOM RIGHT */ linear-gradient(var(--steel-blue), var(--steel-blue))
+      calc(100% - 80px) calc(100% - 24px) / 60px 4px no-repeat,
+    linear-gradient(var(--steel-blue), var(--steel-blue)) calc(100% - 24px)
+      calc(100% - 80px) / 4px 60px no-repeat;
 
   pointer-events: none;
 }
@@ -431,29 +445,32 @@ h2 {
 /* ----------Knowledge section---------- */
 
 #Knowledge {
+  padding-top: 10rem;
+  padding-bottom: 10rem;
   display: flex;
   justify-content: center;
   align-items: center;
   background:
-    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 50px 20px / 100px 4px no-repeat,
-    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px 50px / 4px 50px no-repeat,
-    /* TOP RIGHT */ linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 30px) 10px /
-      60px 4px no-repeat,
-    linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 27px) 10px / 4px 90px
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 50px 20px / 100px 4px
       no-repeat,
-    /* BOTTOM LEFT */ linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px calc(100% - 24px) /
-      60px 4px no-repeat,
-    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px calc(100% - 60px) / 4px 80px
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px 50px / 4px 50px
       no-repeat,
-    /* BOTTOM RIGHT */ linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 80px)
+    /* TOP RIGHT */ linear-gradient(var(--fresh-sky), var(--fresh-sky))
+      calc(100% - 30px) 10px / 60px 4px no-repeat,
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 27px) 10px /
+      4px 90px no-repeat,
+    /* BOTTOM LEFT */ linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px
       calc(100% - 24px) / 60px 4px no-repeat,
-    linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 24px) calc(100% - 80px) / 4px
-      60px no-repeat;
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) 20px calc(100% - 60px) /
+      4px 80px no-repeat,
+    /* BOTTOM RIGHT */ linear-gradient(var(--fresh-sky), var(--fresh-sky))
+      calc(100% - 80px) calc(100% - 24px) / 60px 4px no-repeat,
+    linear-gradient(var(--fresh-sky), var(--fresh-sky)) calc(100% - 24px)
+      calc(100% - 80px) / 4px 60px no-repeat;
   background-color: var(--ink-blue);
 }
 
 #table-card {
-  margin: 4rem;
   background-image: radial-gradient(
     var(--ink-blue),
     var(--deep-space-blue),
@@ -545,7 +562,10 @@ fix a connection to projects later
   );
   justify-content: center;
   align-items: center;
-  padding: 2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-top: 10rem;
+  padding-bottom: 10rem;
 }
 
 .project-card {
@@ -556,7 +576,7 @@ fix a connection to projects later
   gap: 2rem;
   box-shadow: 0 4px 8px 0 var(--ink-blue);
   color: var(--text-color);
-  background-image: radial-gradient(var(--ink-blue),var(--baltic-blue));
+  background-image: radial-gradient(var(--ink-blue), var(--baltic-blue));
   padding: 1rem;
   border: 5px solid var(--baltic-blue);
   border-radius: 1rem;
@@ -597,7 +617,6 @@ fix a connection to projects later
   object-position: center;
 }
 
-
 .project-container {
   background-color: var(--ink-blue);
   border-radius: 2rem;
@@ -630,10 +649,9 @@ fix a connection to projects later
 }
 
 .gray-btn {
-  cursor:not-allowed;
+  cursor: not-allowed;
   background-color: gray;
 }
-
 
 .project-btn:hover {
   transform: scale(1.2);
@@ -652,17 +670,18 @@ fix a connection to projects later
 }
 
 /* --------------Testimonials--------------------- */
-
-/* ----------TESTIMONIAL CAROUSEL---------- */
 #Testimonial {
-  background: linear-gradient(to bottom, var(--ink-blue), var(--deep-space-blue), var(--ink-blue));
+  background: linear-gradient(
+    to bottom,
+    var(--ink-blue),
+    var(--deep-space-blue),
+    var(--ink-blue)
+  );
+  padding: 4rem 0;
+  height: 100vh;
 }
 
 .carousel-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -678,14 +697,41 @@ fix a connection to projects later
 }
 
 .carousel-wrap {
-  overflow: hidden;
-  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel-blue) var(--ink-blue);
+  padding-bottom: 1rem;
+}
+
+.carousel-wrap::-webkit-scrollbar {
+  height: 8px;
+}
+
+.carousel-wrap::-webkit-scrollbar-track {
+  background: var(--ink-blue);
+  border-radius: 4px;
+}
+
+.carousel-wrap::-webkit-scrollbar-thumb {
+  background: var(--steel-blue);
+  border-radius: 4px;
+}
+
+.carousel-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--fresh-sky);
 }
 
 .carousel-track {
   display: flex;
   gap: 2rem;
   padding: 0 2rem;
+}
+
+.carousel-track::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.2rem;
 }
 
 .carousel-card {
@@ -745,12 +791,6 @@ fix a connection to projects later
   opacity: 0.8;
 }
 
-/* #contact {
-  background-image: url(Images/Contact-Images/Portfolio\ background\ maybe\ -desktop.png);
-  height: 100vh;
-  background-size: cover;
-} */
-
 @media (max-width: 767px) {
   .carousel-title {
     font-size: 2rem;
@@ -769,7 +809,134 @@ fix a connection to projects later
     height: 60px;
   }
 }
+/* ----------CONTACT-------------- */
 
+#contact {
+  background-image: url(Images/Contact-Images/Portfolio\ background\ maybe\ -desktop.png);
+  height: 100vh;
+  background-size: cover;
+  box-shadow: 0 0 5rem var(--baltic-blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  align-items: left;
+  padding-top: 20vh;
+}
+.contact-card {
+  padding: 1rem;
+  background-color: var(--ink-blue-transparent);
+  width: 40%;
+  margin: 1rem;
+  border-radius: 2rem;
+  animation: fadeInSize;
+  animation-timeline: view();
+}
+
+.contact-h2 {
+  font-size: 4rem;
+  color: var(--text-color);
+  text-shadow: 0 0 35px var(--fresh-sky);
+  font-family: "Audiowide", sans-serif;
+  font-weight: bolder;
+  text-decoration: none;
+}
+
+.contact-card p {
+  color: var(--text-color);
+}
+
+.contact-card button {
+  border-radius: 2rem;
+  padding: 0.5rem;
+  font-family: "Audiowide", sans-serif;
+  background-color: var(--steel-blue);
+  color: var(--ink-blue);
+  font-size: 1rem;
+  margin: 1rem;
+}
+
+.contact-card button:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 25px var(--fresh-sky);
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.submit-btn {
+  padding: 0.5rem;
+  border-radius: 2rem;
+  width: 5rem;
+  font-family: "Audiowide", sans-serif;
+  background-color: var(--steel-blue);
+  color: var(--ink-blue);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--ink-blue);
+
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+
+  width: 90vw;
+  height: 85vh;
+
+  max-width: 1200px;
+
+  background: var(--deep-space-blue);
+  border-radius: 16px;
+  padding: 2rem;
+
+  overflow-y: auto;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+
+  border: none;
+  background: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+input,
+textarea {
+  color: var(--text-color);
+  background-color: var(--fresh-sky-transparent);
+  border-radius: 1rem;
+  padding: 1rem;
+  font-size: 1rem;
+}
+
+form ::placeholder {
+  color: var(--text-color-transparent);
+}
+
+textarea {
+  flex: 1;
+  resize: none;
+}
 
 @media (min-width: 768px) and (max-width: 1024px) {
   /* Stilar specifika för surfplattor */
@@ -825,6 +992,10 @@ fix a connection to projects later
 
   .project-btn {
     width: 5rem;
+  }
+
+  #contact {
+    background-image: url(Images/Contact-Images/Portfolio\ contact-phone-ipad.png);
   }
 }
 
@@ -927,5 +1098,9 @@ fix a connection to projects later
   .project-btn {
     width: 5rem;
     height: 3rem;
+  }
+
+  #contact {
+    background-image: url(Images/Contact-Images/Portfolio\ contact-phone-ipad.png);
   }
 }

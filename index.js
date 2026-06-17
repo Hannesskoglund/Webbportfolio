@@ -1,28 +1,32 @@
-const section = document.getElementById('Testimonial');
-const track = section.querySelector('.carousel-track');
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("contactModal");
+    const openButton = document.getElementById("openContact");
+    const closeButton = document.querySelector(".close-btn");
 
-function setHeight() {
-  section.style.height = Math.ceil(track.scrollWidth / window.innerWidth) * 100 + 'vh';
-}
 
-function getMaxMove() {
-  const cards = track.querySelectorAll('.carousel-card');
-  if (cards.length === 0) return 0;
-  const firstCardLeft = cards[0].offsetLeft;
-  const lastCardRight = cards[cards.length - 1].offsetLeft + cards[cards.length - 1].offsetWidth;
-  return Math.max(0, lastCardRight - (window.innerWidth - firstCardLeft));
-}
+    openButton.addEventListener("click", () => {
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
 
-window.addEventListener('scroll', function () {
-  const box = section.getBoundingClientRect();
-  const scrollRoom = section.offsetHeight - window.innerHeight;
-  if (box.top <= 0 && box.top > -scrollRoom) {
-    const p = Math.abs(box.top) / scrollRoom;
-    track.style.transform = 'translateX(-' + (p * getMaxMove()) + 'px)';
-  }
+
+    closeButton.addEventListener("click", () => {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    });
+
+
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) {
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+    });
 });
-
-window.addEventListener('resize', setHeight);
-setHeight();
-
-
