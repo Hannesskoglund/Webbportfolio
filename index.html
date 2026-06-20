@@ -49,7 +49,7 @@
           download
           >My CV</a
         >
-        <a class="calltoaction">Contact Me</a>
+        <a href="#contact" class="calltoaction">Contact Me</a>
       </div>
     </div>
     <!-- ---------------ABOUT--------------------- -->
@@ -59,19 +59,25 @@
           <div class="panel-inner"></div>
           <div id="about-info">
             <h2 id="about-h2">About Me</h2>
-            <p id="about-p">
+            <div class="about-panel-content">
+            <p class="about-p">
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque
               quod eaque architecto nihil ratione consequatur minima enim
-              maiores, aliquid nisi quam iste, earum labore cum non obcaecati.
-              Nihil animi mollitia, <br /><br />repellendus aliquid fugiat ea
-              amet consequatur. Quibusdam dolorem laborum doloribus suscipit
-              tempora voluptas magni distinctio molestias dolore quasi earum
-              quidem,<br /><br />
+              maiores, aliquid nisi quam iste, 
+            </p>
+
+            <p class="about-p">
               a nihil magnam harum natus ipsa amet commodi, cumque in
               repellendus perferendis? Minima laborum sed odio eum praesentium
               soluta inventore, expedita sint dolorem magnam explicabo dolorum
-              non dolor sunt aspernatur facilis.
             </p>
+            
+            <p class="about-p">
+              a nihil magnam harum natus ipsa amet commodi, cumque in
+              repellendus perferendis? Minima laborum sed odio eum praesentium
+              soluta inventore, expedita sint dolorem magnam explicabo
+            </p>
+            </div>
           </div>
         </div>
       </div>
@@ -279,7 +285,7 @@
             </div>
           </div>
 
-          <div class="project-card">
+          <div class="project-card dont-display">
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Thumbnail-Placeholder.jpg"
@@ -298,7 +304,7 @@
             </div>
           </div>
 
-          <div class="project-card">
+          <div class="project-card dont-display">
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Thumbnail-Placeholder.jpg"
@@ -317,7 +323,7 @@
             </div>
           </div>
 
-          <div class="project-card">
+          <div class="project-card dont-display">
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Thumbnail-Placeholder.jpg"
@@ -424,15 +430,36 @@
 
           <h2>Get In Touch</h2>
 
-          <form action="">
-            <input type="text" placeholder="Your Name" required />
-            <input type="email" placeholder="Your Email" required />
-            <textarea placeholder="Your Message" required></textarea>
+          <form action="https://formsubmit.co/Hansko9908@gmail.com" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required />
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="John.Doe@gmail.com" required />
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What is your errand about?" required />
+            <label for="textarea">Your Message</label>
+            <textarea id="textarea" name="textarea" placeholder="Enter message here..." required></textarea>
             <button class="submit-btn" type="submit">Submit</button>
           </form>
         </div>
       </div>
     </div>
+    <footer id="footer">
+      <div class="footer-content">
+        <div class="footer-top">
+          <h2 class="footer-logo">SKOG.</h2>
+          <div class="footer-links">
+            <a href="https://www.facebook.com/hannes.skoglund.3" target="_blank"><img class="social-logo" src="Logos/facebook-logo.png" alt=""></a>
+            <a href="https://www.instagram.com/hannesskoglund/" target="_blank"><img class="social-logo" src="Logos/Instagram-logo.png" alt=""></a>
+            <a href="https://se.linkedin.com/in/hannes-skoglund-7a1155307" target="_blank"><img class="social-logo" src="Logos/LinkedIn-logo.png" alt=""></a>
+            <a href="https://github.com/Hannesskoglund" target="_blank"><img class="social-logo" src="Logos/github-logo.png" alt=""></a>
+            <a href="#hero">Back to top</a>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-copy">&copy; 2026 Hannes Skoglund</p>
+      </div>
+    </footer>
     <script src="index.js"></script>
   </body>
 </html>

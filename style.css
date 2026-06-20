@@ -272,6 +272,7 @@ body {
   margin-bottom: 5rem;
   font-size: 1rem;
   font-family: "Audiowide", sans-serif;
+  text-decoration: none;
 }
 
 .calltoaction:hover {
@@ -349,10 +350,11 @@ h2 {
   animation-timeline: view();
 }
 
-#about-p {
+.about-p {
   text-align: justify;
   font-size: 1.3rem;
   color: var(--text-color);
+  width: 30%;
 }
 
 /* text fade in animation */
@@ -383,7 +385,14 @@ h2 {
   border-radius: 3rem;
   padding: 2rem;
   text-align: justify;
-  width: 50%;
+  width: 80%;
+  height: 70vh;
+}
+
+.about-panel-content {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
 }
 
 .panel {
@@ -871,6 +880,12 @@ fix a connection to projects later
   color: var(--ink-blue);
 }
 
+.submit-btn:hover {
+  background-color: var(--fresh-sky);
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
 .modal {
   display: none;
   position: fixed;
@@ -920,6 +935,35 @@ form {
   height: 100%;
 }
 
+.modal-content {
+  scrollbar-width: auto;
+  scrollbar-color: var(--steel-blue) var(--ink-blue);
+}
+
+.modal-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+  background: var(--ink-blue);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: var(--steel-blue);
+  border-radius: 4px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+  background: var(--fresh-sky);
+}
+
+label {
+    font-family: "Audiowide", sans-serif;
+    color: var(--fresh-sky);
+
+}
+
 input,
 textarea {
   color: var(--text-color);
@@ -938,6 +982,79 @@ textarea {
   resize: none;
 }
 
+
+/* ----------FOOTER---------- */
+#footer {
+  background: linear-gradient(to bottom, var(--ink-blue), var(--deep-space-blue));
+  padding: 3rem 2rem 1.5rem;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-size: 2rem;
+  color: var(--text-color);
+  text-shadow: 0 0 25px var(--fresh-sky);
+  font-family: "Audiowide", sans-serif;
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-links a {
+  color: var(--steel-blue);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--fresh-sky);
+}
+
+.footer-divider {
+  height: 1px;
+  background: var(--steel-blue);
+  opacity: 0.4;
+  margin: 1.5rem 0;
+}
+
+.footer-copy {
+  text-align: center;
+  color: var(--text-color);
+  opacity: 0.6;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.social-logo {
+  width: 3rem;
+  box-shadow: 0 0 25px var(--baltic-blue);
+  border-radius: 1rem;
+}
+
+.social-logo:hover {
+  transform: scale(1.2);
+}
+
+
+
+
+
 @media (min-width: 768px) and (max-width: 1024px) {
   /* Stilar specifika för surfplattor */
   body {
@@ -947,6 +1064,8 @@ textarea {
     width: 100%;
     /* text-align: justify; */
   }
+
+
 
   .hero-card {
     padding-top: 15rem;
@@ -961,6 +1080,12 @@ textarea {
   }
   #table-card {
     width: 550%;
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+
+  .table-note {
+    display: none;
   }
   td {
     font-size: 1rem;
@@ -1025,9 +1150,14 @@ textarea {
   #about-h2 {
     font-size: 2.5rem;
   }
+  
+  .about-panel-content {
+    flex-direction: column;
+  }
 
-  #about-p {
-    font-size: 1rem;
+  .about-p {
+    width: 100%;
+    font-size: 0.9rem;
   }
 
   .hero-card {
@@ -1052,6 +1182,8 @@ textarea {
 
   #table-card {
     width: 100%;
+    margin-left: 2rem;
+    margin-right: 2rem;
   }
 
   .diff-tip {
@@ -1067,10 +1199,17 @@ textarea {
     padding: 0.8rem;
   }
 
+  td:nth-child(1) {
+    display: none;
+  }
+
   th {
     font-size: 0.5rem;
   }
 
+  th:nth-child(2) {
+    display: none;
+  } 
   .table-logos {
     width: 2rem;
   }
@@ -1091,6 +1230,7 @@ textarea {
     flex-direction: column;
   }
 
+
   .card-image {
     width: 100%;
   }
@@ -1100,7 +1240,21 @@ textarea {
     height: 3rem;
   }
 
+  .dont-display {
+    display: none;
+  }
+
   #contact {
     background-image: url(Images/Contact-Images/Portfolio\ contact-phone-ipad.png);
+  }
+
+  .footer-links {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+}
+
+ .footer-top {
+    flex-direction: column;
+    text-align: center;
   }
 }
