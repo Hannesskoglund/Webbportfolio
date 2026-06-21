@@ -18,9 +18,6 @@
           <span class="line line3"></span>
         </div>
         <h2 class="logo">SKOG.</h2>
-        <!-- !!!!!!!!!!!!!!!!! -->
-        <!-- fix anchor tags -->
-        <!-- !!!!!!!!!!!!!!!!! -->
         <ul class="menu-items">
           <h2 class="logoMobile">SKOG.</h2>
           <li><a href="#hero">Home</a></li>
@@ -455,7 +452,7 @@
           <h2>Get In Touch</h2>
 
           <form
-            action="https://formsubmit.co/Hansko9908@gmail.com"
+            action="https://formsubmit.co/2ff34eb108cc3ecafe8507b6f0db6dcf"
             method="POST"
           >
             <label for="name">Name</label>
@@ -463,15 +460,19 @@
               type="text"
               id="name"
               name="name"
+              pattern="^[^\d]+$"
               placeholder="John Doe"
+              title="Numbers not allowed"
               required
             />
             <label for="email">Email</label>
             <input
-              type="email"
+              type="text"
               id="email"
-              name="email"
+              name="formEmail"
               placeholder="John.Doe@gmail.com"
+              pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+              title="Invalid email"
               required
             />
             <label for="subject">Subject</label>
@@ -518,7 +519,6 @@
               <span id="weatherTemp"></span>
               <span id="weatherCity"></span>
             </div>
-            <a href="#hero">Back to top</a>
           </div>
         </div>
         <div class="footer-divider"></div>

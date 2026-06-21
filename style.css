@@ -1307,7 +1307,7 @@ textarea {
   grid-template-columns: auto auto auto auto;
 }
 
- .footer-top {
+  .footer-top {
     flex-direction: column;
     text-align: center;
   }
