@@ -30,3 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
+
+// ----FETCH WEATHER----
+
+
+
+
+

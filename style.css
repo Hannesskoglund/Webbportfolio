@@ -1122,6 +1122,14 @@ textarea {
   #contact {
     background-image: url(Images/Contact-Images/Portfolio\ contact-phone-ipad.png);
   }
+
+  .contact-card p {
+    display: none;
+  }
+
+  .contact-card {
+    margin-top: 20rem;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1246,6 +1254,14 @@ textarea {
 
   #contact {
     background-image: url(Images/Contact-Images/Portfolio\ contact-phone-ipad.png);
+  }
+
+  .contact-card {
+    margin-top: 10rem;
+  }
+
+  .contact-card p {
+    display: none;
   }
 
   .footer-links {
