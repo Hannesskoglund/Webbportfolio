@@ -1,11 +1,11 @@
-# Hannes Skoglund Web portfolio
+# Hannes Skoglund Web Portfolio
 
 This website serves as a web portfolio showcasing my work as a developer. It functions as a way for employers to get a deeper understanding of my capabilities. 
 
 ## Sections 
 
 - **Navbar** — Logo for the website as well as navigation to other sections in the project. Hamburger navbar menu for phone responsiveness. 
-- **Hero** — A simple landing page with a title, short paragraph and buttons for CV and quick navigation to contact
+- **Hero** — A simple landing page with a title, short paragraph and buttons for CV and quick navigation to contact.
 - **About** — A simple panel showcasing information about me.  
 - **Knowledge** — A table with structured information about my capabilities in different programming languages.
 - **Projects** — A three column card grid with project displays. Each display contains two buttons for live page and github page.
