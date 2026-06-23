@@ -240,7 +240,7 @@ body {
 #hero {
   background-color: transparent;
   width: 100%;
-  height: 50rem;
+  height: 100vh;
 }
 
 .calltoactiondiv {
@@ -1177,6 +1177,10 @@ textarea {
     height: 100%;
   }
 
+  h1 {
+    padding-left: 1rem;
+  }
+
   #about-card {
     display: block;
   }
@@ -1296,6 +1300,7 @@ textarea {
 
   .contact-card {
     margin-top: 10rem;
+    background-color: transparent;
   }
 
   .contact-card p {
