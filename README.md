@@ -51,6 +51,11 @@ SkoglundPortfolio/
 - Click the code icon and choose download zip.
 - Upon entering the project open the index.html file in any browser.
 
-## Contact 
+## Future Improvements
 
-If you have any questions about this website or any further suggestions feel free to contact me on the following email: [Hansko9908@gmail.com](mailto:Hansko9908@gmail.com)
+- Add filtering functionality to project section to filter projects based on programming language.
+- Add Light/dark mode toggle for entire page.
+- Have language toggle to switch between swedish and english.
+- Further improvements on responsive design to work for additional devices. 
+
+
