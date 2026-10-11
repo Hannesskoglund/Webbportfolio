@@ -87,6 +87,7 @@
         <a href="#contact" class="calltoaction" data-i18n="hero.contact"
           >Contact Me</a
         >
+      </div>
     </div>
     <!-- ---------------ABOUT--------------------- -->
     <div id="about">
@@ -228,37 +229,42 @@
         <div class="project-filters">
           <img
             class="project-logos"
-            id="project-C-sharp"
+            data-filter="csharp"
             src="Logos/C (CSharp).webp"
             alt="C#"
+            title="C#"
           />
           <img
             class="project-logos"
-            id="project-SQL"
+            data-filter="sql"
             src="Logos/sql-server.webp"
             alt="SQL"
+            title="SQL Server"
           />
           <img
             class="project-logos"
-            id="project-logos"
+            data-filter="html"
             src="Logos/HTML5.webp"
             alt="HTML"
+            title="HTML"
           />
           <img
             class="project-logos"
-            id="project-logos"
+            data-filter="css"
             src="Logos/CSS3.webp"
             alt="CSS"
+            title="CSS"
           />
           <img
             class="project-logos"
-            id="project-logos"
+            data-filter="js"
             src="Logos/JavaScript.webp"
             alt="JS"
+            title="JavaScript"
           />
         </div>
         <div class="project-grid">
-          <div class="project-card C-sharp">
+          <div class="project-card" data-tech="html css js">
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Zoopernatural-Thumbnail.png"
@@ -289,7 +295,7 @@
             </div>
           </div>
 
-          <div class="project-card">
+          <div class="project-card" data-tech="sql csharp">
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Hotel-Thumbnail.png"
@@ -320,7 +326,7 @@
             </div>
           </div>
 
-          <div class="project-card">
+          <div class="project-card" data-tech="html css js">
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Snake-Thumbnail.png"

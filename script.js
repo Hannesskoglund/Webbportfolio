@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "nav.contact": "Contact",
             "hero.role": "Fullstack Developer .NET",
             "hero.desc":
-                "I'm a system developer passionate about building scalable and reliable software. I turn complex ideas into simple, effective solutions.",
+                "System developer based in Gothenburg passionate about building scalable and reliable software. I turn complex ideas into simple, effective solutions.",
             "hero.cv": "My CV",
             "hero.contact": "Contact Me",
             "about.title": "About Me",
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "nav.contact": "Kontakt",
             "hero.role": "Fullstackutvecklare .NET",
             "hero.desc":
-                "Jag är en systemutvecklare med passion för att bygga skalbar och pålitlig mjukvara. Jag förvandlar komplexa idéer till enkla och effektiva lösningar.",
+                "Systemutvecklare baserad i Göteborg med passion för att bygga skalbar och pålitlig mjukvara. Jag förvandlar komplexa idéer till enkla och effektiva lösningar.",
             "hero.cv": "Mitt CV",
             "hero.contact": "Kontakta mig",
             "about.title": "Om mig",
@@ -263,6 +263,38 @@ document.addEventListener("DOMContentLoaded", () => {
             modal.classList.remove("active");
             document.body.style.overflow = "";
         }
+    });
+
+
+    // ----------PROJECT FILTERS----------
+    const filterLogos = document.querySelectorAll(".project-logos[data-filter]");
+    const projectCards = document.querySelectorAll(".project-card");
+    const activeFilters = new Set();
+
+    function applyProjectFilter() {
+        projectCards.forEach((card) => {
+            if (activeFilters.size === 0) {
+                card.style.display = "";
+                return;
+            }
+            const techs = (card.dataset.tech || "").split(/\s+/).filter(Boolean);
+            const matches = techs.some((tech) => activeFilters.has(tech));
+            card.style.display = matches ? "" : "none";
+        });
+    }
+
+    filterLogos.forEach((logo) => {
+        logo.addEventListener("click", () => {
+            const tech = logo.dataset.filter;
+            if (activeFilters.has(tech)) {
+                activeFilters.delete(tech);
+                logo.classList.remove("active");
+            } else {
+                activeFilters.add(tech);
+                logo.classList.add("active");
+            }
+            applyProjectFilter();
+        });
     });
 
 
