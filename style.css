@@ -1933,3 +1933,213 @@ textarea:focus {
     font-size: 0.7rem;
   }
 }
+
+/* ================= MODERN POLISH (scroll nav, progress, scrollspy) ================= */
+
+/* Honour reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Page scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel-blue) var(--ink-blue);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ink-blue);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--steel-blue);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fresh-sky);
+}
+
+::selection {
+  background: var(--fresh-sky);
+  color: var(--ink-blue);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--fresh-sky);
+  outline-offset: 2px;
+}
+
+/* Anchor targets clear the fixed navbar when navigating */
+#hero,
+#about,
+#Knowledge,
+#projects,
+#challenge,
+#Testimonial,
+#contact {
+  scroll-margin-top: 64px;
+}
+
+/* Navbar gains depth once the page is scrolled */
+.navbar {
+  transition: opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled {
+  opacity: 0.97;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .navbar.scrolled {
+  box-shadow: 0 8px 26px rgba(0, 60, 100, 0.18);
+}
+
+/* Highlight the section you are currently reading */
+.menu-items a.active-link {
+  color: var(--fresh-sky);
+  text-shadow: 0 0 14px var(--fresh-sky);
+}
+
+/* Logo scrolls back to the top */
+.logo,
+.logoMobile {
+  cursor: pointer;
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 300;
+  pointer-events: none;
+}
+
+.scroll-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--baltic-blue), var(--fresh-sky));
+  box-shadow: 0 0 10px var(--fresh-sky);
+  transition: width 0.08s linear;
+}
+
+/* Section scroll-navigation rail */
+.section-nav {
+  position: fixed;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  z-index: 200;
+  opacity: 0;
+  animation: fadeInNav 0.8s ease 0.6s forwards;
+}
+
+@keyframes fadeInNav {
+  to {
+    opacity: 1;
+  }
+}
+
+.section-nav-btn {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  border: 1px solid var(--steel-blue);
+  background-color: var(--ink-blue-transparent);
+  color: var(--fresh-sky);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease,
+    border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.section-nav-btn:hover:not(:disabled) {
+  transform: scale(1.12);
+  border-color: var(--fresh-sky);
+  box-shadow: 0 0 18px var(--fresh-sky);
+}
+
+.section-nav-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.section-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.section-nav-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+
+.section-nav-dot {
+  width: 0.62rem;
+  height: 0.62rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--steel-blue);
+  background-color: transparent;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.section-nav-dot:hover {
+  transform: scale(1.3);
+  background-color: var(--steel-blue);
+}
+
+.section-nav-dot.active {
+  background-color: var(--fresh-sky);
+  border-color: var(--fresh-sky);
+  box-shadow: 0 0 12px var(--fresh-sky);
+  transform: scale(1.25);
+}
+
+@media (max-width: 768px) {
+  .section-nav {
+    right: 0.6rem;
+    gap: 0.5rem;
+  }
+
+  .section-nav-btn {
+    width: 2.3rem;
+    height: 2.3rem;
+    font-size: 1rem;
+  }
+
+  .section-nav-dots {
+    display: none;
+  }
+}

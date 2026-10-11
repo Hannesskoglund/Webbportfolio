@@ -1102,6 +1102,103 @@ public static class Solution
     });
 
 
+    // ----------SCROLL NAVIGATION (arrows, dots, progress, scrollspy)----------
+    const sectionLinks = Array.from(
+        document.querySelectorAll('.menu-items a[href^="#"]')
+    );
+    const sections = sectionLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+    const navbar = document.querySelector(".navbar");
+    const scrollProgress = document.getElementById("scrollProgress");
+    const scrollPrev = document.getElementById("scrollPrev");
+    const scrollNext = document.getElementById("scrollNext");
+    const sectionNavDots = document.getElementById("sectionNavDots");
+
+    const NAV_OFFSET = 72;
+
+    sections.forEach((section, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "section-nav-dot";
+        dot.setAttribute("aria-label", "Go to section " + (index + 1));
+        dot.addEventListener("click", () => scrollToSection(index));
+        sectionNavDots.appendChild(dot);
+    });
+    const dots = Array.from(sectionNavDots.children);
+
+    let sectionOffsets = [];
+
+    function measureSections() {
+        sectionOffsets = sections.map(
+            (section) => section.getBoundingClientRect().top + window.pageYOffset
+        );
+    }
+
+    function scrollToSection(index) {
+        if (index < 0 || index >= sections.length) return;
+        const top = (sectionOffsets[index] || 0) - NAV_OFFSET;
+        window.scrollTo({ top: top, behavior: "smooth" });
+    }
+
+    function currentSectionIndex() {
+        const marker = window.pageYOffset + NAV_OFFSET + 40;
+        let index = 0;
+        for (let i = 0; i < sectionOffsets.length; i++) {
+            if (sectionOffsets[i] <= marker) index = i;
+        }
+        return index;
+    }
+
+    function updateScrollUI() {
+        const index = currentSectionIndex();
+
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+        sectionLinks.forEach((link, i) =>
+            link.classList.toggle("active-link", i === index)
+        );
+
+        scrollPrev.disabled = index <= 0;
+        scrollNext.disabled = index >= sections.length - 1;
+
+        const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+        const progress =
+            scrollable > 0 ? (window.pageYOffset / scrollable) * 100 : 0;
+        scrollProgress.style.width = progress + "%";
+
+        navbar.classList.toggle("scrolled", window.pageYOffset > 10);
+    }
+
+    scrollPrev.addEventListener("click", () =>
+        scrollToSection(currentSectionIndex() - 1)
+    );
+    scrollNext.addEventListener("click", () =>
+        scrollToSection(currentSectionIndex() + 1)
+    );
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("resize", () => {
+        measureSections();
+        updateScrollUI();
+    });
+    window.addEventListener("load", () => {
+        measureSections();
+        updateScrollUI();
+    });
+
+    const navLogo = document.querySelector(".logo");
+    const navLogoMobile = document.querySelector(".logoMobile");
+    [navLogo, navLogoMobile].forEach((element) => {
+        if (!element) return;
+        element.addEventListener("click", () => scrollToSection(0));
+    });
+
+    measureSections();
+    updateScrollUI();
+
+
     // ----------WEATHER---------- 
     const widget = document.getElementById('weatherWidget');
     const icon = document.getElementById('weatherIcon');
