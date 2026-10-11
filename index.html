@@ -272,6 +272,11 @@
             />
             <div class="card-container">
               <h4><b data-i18n="project.zoo.title">Zoo Website</b></h4>
+              <div class="project-tech">
+                <img class="project-tech-logo" src="Logos/HTML5.webp" alt="HTML" title="HTML" />
+                <img class="project-tech-logo" src="Logos/CSS3.webp" alt="CSS" title="CSS" />
+                <img class="project-tech-logo" src="Logos/JavaScript.webp" alt="JavaScript" title="JavaScript" />
+              </div>
               <p data-i18n="project.zoo.p1">
                 This website was made for my introductory course in dynamic
                 webdesign.
@@ -303,6 +308,10 @@
             />
             <div class="card-container">
               <h4><b data-i18n="project.hotel.title">Quantity Hotel App</b></h4>
+              <div class="project-tech">
+                <img class="project-tech-logo" src="Logos/C (CSharp).webp" alt="C#" title="C#" />
+                <img class="project-tech-logo" src="Logos/sql-server.webp" alt="SQL Server" title="SQL Server" />
+              </div>
               <p data-i18n="project.hotel.p1">
                 The purpose with this app was to make a system that could handle
                 a hotel booking system for rooms,guests, bookings and invoices.
@@ -334,6 +343,11 @@
             />
             <div class="card-container">
               <h4><b data-i18n="project.snake.title">Snake Game Website</b></h4>
+              <div class="project-tech">
+                <img class="project-tech-logo" src="Logos/HTML5.webp" alt="HTML" title="HTML" />
+                <img class="project-tech-logo" src="Logos/CSS3.webp" alt="CSS" title="CSS" />
+                <img class="project-tech-logo" src="Logos/JavaScript.webp" alt="JavaScript" title="JavaScript" />
+              </div>
               <p data-i18n="project.snake.p1">
                 This was a group project made for my course in dynamic
                 webdesing. This gave me alot of experience with css and html
@@ -528,8 +542,10 @@
           <h2 data-i18n="modal.title">Get In Touch</h2>
 
           <form
+            id="contactForm"
             action="https://formsubmit.co/2ff34eb108cc3ecafe8507b6f0db6dcf"
             method="POST"
+            novalidate
           >
             <label for="name" data-i18n="form.name">Name</label>
             <input
@@ -609,6 +625,7 @@
         <p class="footer-copy">&copy; 2026 Hannes Skoglund</p>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="script.js"></script>
   </body>
 </html>

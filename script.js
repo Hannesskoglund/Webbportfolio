@@ -103,6 +103,19 @@ document.addEventListener("DOMContentLoaded", () => {
             "form.submit": "Submit",
             "form.name.title": "Numbers not allowed",
             "form.email.title": "Invalid email",
+            "form.success.title": "Message sent!",
+            "form.success.text":
+                "Thanks for reaching out. I'll get back to you as soon as I can.",
+            "form.error.title": "Something went wrong",
+            "form.error.text":
+                "Your message could not be sent. Please try again, or email me directly at Hansko9908@gmail.com.",
+            "form.err.title": "Please check the form",
+            "form.err.name": "Please enter your name.",
+            "form.err.nameDigits": "Your name should not contain numbers.",
+            "form.err.email": "Please enter your email address.",
+            "form.err.emailInvalid": "Please enter a valid email address.",
+            "form.err.subject": "Please enter a subject.",
+            "form.err.message": "Please enter a message.",
         },
         sv: {
             "nav.home": "Hem",
@@ -192,6 +205,19 @@ document.addEventListener("DOMContentLoaded", () => {
             "form.submit": "Skicka",
             "form.name.title": "Siffror är inte tillåtna",
             "form.email.title": "Ogiltig e-post",
+            "form.success.title": "Meddelandet skickat!",
+            "form.success.text":
+                "Tack för att du hör av dig. Jag återkommer så snart jag kan.",
+            "form.error.title": "Något gick fel",
+            "form.error.text":
+                "Ditt meddelande kunde inte skickas. Försök igen, eller mejla mig direkt på Hansko9908@gmail.com.",
+            "form.err.title": "Kontrollera formuläret",
+            "form.err.name": "Ange ditt namn.",
+            "form.err.nameDigits": "Namnet får inte innehålla siffror.",
+            "form.err.email": "Ange din e-postadress.",
+            "form.err.emailInvalid": "Ange en giltig e-postadress.",
+            "form.err.subject": "Ange ett ämne.",
+            "form.err.message": "Skriv ett meddelande.",
         },
     };
 
@@ -263,6 +289,82 @@ document.addEventListener("DOMContentLoaded", () => {
             modal.classList.remove("active");
             document.body.style.overflow = "";
         }
+    });
+
+
+    // ----------CONTACT FORM (client-side validation + notification)----------
+    const contactForm = document.getElementById("contactForm");
+
+    function t(key) {
+        const lang = document.documentElement.getAttribute("lang") || "en";
+        const dict = translations[lang] || translations.en;
+        return dict[key] !== undefined ? dict[key] : key;
+    }
+
+    function showAlert(icon, title, body) {
+        if (typeof Swal !== "undefined") {
+            Swal.fire({
+                icon: icon,
+                title: title,
+                html: body,
+                confirmButtonColor: "#0585ca",
+            });
+        } else {
+            alert(title + "\n\n" + body.replace(/<[^>]+>/g, ""));
+        }
+    }
+
+    contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = contactForm.elements["name"].value.trim();
+        const email = contactForm.elements["formEmail"].value.trim();
+        const subject = contactForm.elements["subject"].value.trim();
+        const message = contactForm.elements["textarea"].value.trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const errors = [];
+        if (!name) errors.push(t("form.err.name"));
+        else if (/\d/.test(name)) errors.push(t("form.err.nameDigits"));
+        if (!email) errors.push(t("form.err.email"));
+        else if (!emailRegex.test(email)) errors.push(t("form.err.emailInvalid"));
+        if (!subject) errors.push(t("form.err.subject"));
+        if (!message) errors.push(t("form.err.message"));
+
+        if (errors.length > 0) {
+            const list =
+                "<ul style='text-align:left;margin:0;padding-left:1.2rem'>" +
+                errors.map((msg) => "<li>" + msg + "</li>").join("") +
+                "</ul>";
+            showAlert("error", t("form.err.title"), list);
+            return;
+        }
+
+        const submitButton = contactForm.querySelector(".submit-btn");
+        submitButton.disabled = true;
+
+        fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: { Accept: "application/json" },
+        })
+            .then((response) => {
+                if (!response.ok) throw new Error("Request failed");
+                showAlert(
+                    "success",
+                    t("form.success.title"),
+                    t("form.success.text")
+                );
+                contactForm.reset();
+                modal.classList.remove("active");
+                document.body.style.overflow = "";
+            })
+            .catch(() => {
+                showAlert("error", t("form.error.title"), t("form.error.text"));
+            })
+            .finally(() => {
+                submitButton.disabled = false;
+            });
     });
 
 
