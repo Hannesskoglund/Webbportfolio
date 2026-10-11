@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SkoglundPortfolio</title>
+    <script>
+      (function () {
+        var theme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        var lang = localStorage.getItem("lang") || "en";
+        document.documentElement.setAttribute("lang", lang);
+      })();
+    </script>
     <link rel="stylesheet" href="style.css" />
   </head>
 
@@ -11,7 +19,7 @@
     <!-- ---------------NAV---------------- -->
     <nav class="navbar">
       <div class="navbar-container container">
-        <input type="checkbox" name="" id="" />
+        <input type="checkbox" name="" id="navToggle" />
         <div class="hamburger-lines">
           <span class="line line1"></span>
           <span class="line line2"></span>
@@ -20,21 +28,50 @@
         <h2 class="logo">SKOG.</h2>
         <ul class="menu-items">
           <h2 class="logoMobile">SKOG.</h2>
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#Knowledge">Knowledge</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#Testimonial">Testimonial</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#hero" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li>
+            <a href="#Knowledge" data-i18n="nav.knowledge">Knowledge</a>
+          </li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li>
+            <a href="#Testimonial" data-i18n="nav.testimonial">Testimonial</a>
+          </li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
+        <div class="nav-controls">
+          <button
+            id="langToggle"
+            type="button"
+            class="nav-btn"
+            aria-label="Byt språk / Change language"
+          >
+            <span class="lang-option lang-en active">EN</span>
+            <span class="lang-sep">/</span>
+            <span class="lang-option lang-sv">SV</span>
+          </button>
+          <button
+            id="themeToggle"
+            type="button"
+            class="nav-btn"
+            aria-label="Toggle dark and light mode"
+          >
+            <span class="theme-icon theme-icon-dark" aria-hidden="true"
+              >&#9788;</span
+            >
+            <span class="theme-icon theme-icon-light" aria-hidden="true"
+              >&#9790;</span
+            >
+          </button>
+        </div>
       </div>
     </nav>
     <!-- --------------Hero--------------------- -->
     <div id="hero">
       <div class="hero-card">
         <h1>Hannes Skoglund</h1>
-        <h2>Fullstack Developer .NET</h2>
-        <p id="hero-p">
+        <h2 data-i18n="hero.role">Fullstack Developer .NET</h2>
+        <p id="hero-p" data-i18n="hero.desc">
           I'm a system developer passionate about building scalable and reliable
           software. I turn complex ideas into simple, effective solutions.
         </p>
@@ -44,10 +81,12 @@
           href="Files/CV Engelska Hannes Skoglund.pdf"
           class="calltoactionCV"
           download
+          data-i18n="hero.cv"
           >My CV</a
         >
-        <a href="#contact" class="calltoaction">Contact Me</a>
-      </div>
+        <a href="#contact" class="calltoaction" data-i18n="hero.contact"
+          >Contact Me</a
+        >
     </div>
     <!-- ---------------ABOUT--------------------- -->
     <div id="about">
@@ -55,9 +94,9 @@
         <div class="panel">
           <div class="panel-inner"></div>
           <div id="about-info">
-            <h2 id="about-h2">About Me</h2>
+            <h2 id="about-h2" data-i18n="about.title">About Me</h2>
             <div class="about-panel-content">
-              <p class="about-p">
+              <p class="about-p" data-i18n="about.p1">
                 Hi! My name is Hannes, and I'm a highly motivated and driven
                 software developer. When I take on a challenge, I never give up
                 until I have made it as good as it can be. I also make sure that
@@ -65,7 +104,7 @@
                 easily maintain and improve applications over time.
               </p>
 
-              <p class="about-p">
+              <p class="about-p" data-i18n="about.p2">
                 I started coding about a year ago, and from the very first
                 moment, it felt like something I was meant to do. Since then, I
                 have dedicated countless hours to learning new technologies,
@@ -74,7 +113,7 @@
                 to learn something new and become a better developer.
               </p>
 
-              <p class="about-p">
+              <p class="about-p" data-i18n="about.p3">
                 What I love most about programming is the process of creating
                 something from nothing. Starting with just an idea and gradually
                 turning it into a fully working application is incredibly
@@ -90,8 +129,8 @@
     <div id="Knowledge">
       <table id="table-card">
         <thead>
-          <th colspan="2">My Skills</th>
-          <th colspan="2">My Experience</th>
+          <th colspan="2" data-i18n="knowledge.skills">My Skills</th>
+          <th colspan="2" data-i18n="knowledge.experience">My Experience</th>
         </thead>
         <tr>
           <td>C#</td>
@@ -99,14 +138,14 @@
             <img class="table-logos" src="Logos/C (CSharp).webp" alt="C#" />
           </td>
           <td class="diff">
-            Proficient
-            <span class="diff-tip">
+            <span data-i18n="knowledge.proficient">Proficient</span>
+            <span class="diff-tip" data-i18n-html="tip.proficient">
               <strong>Proficient</strong><br />
               Can design, develop, and maintain complex software systems
               independently.
             </span>
           </td>
-          <td class="table-note">
+          <td class="table-note" data-i18n="note.csharp">
             This is the language i am most well-versed in.
           </td>
         </tr>
@@ -120,13 +159,13 @@
             />
           </td>
           <td class="diff">
-            Novice
-            <span class="diff-tip">
+            <span data-i18n="knowledge.novice">Novice</span>
+            <span class="diff-tip" data-i18n-html="tip.novice">
               <strong>Novice</strong><br />
               Basic knowledge, guidance and support needed.
             </span>
           </td>
-          <td class="table-note">
+          <td class="table-note" data-i18n="note.sql">
             I have good experience managing a SQL-Database towards a C#
             application. I have basic knowledge of SQL queries.
           </td>
@@ -135,14 +174,14 @@
           <td>HTML</td>
           <td><img class="table-logos" src="Logos/HTML5.webp" alt="HTML" /></td>
           <td class="diff">
-            Proficient
-            <span class="diff-tip">
+            <span data-i18n="knowledge.proficient">Proficient</span>
+            <span class="diff-tip" data-i18n-html="tip.proficient">
               <strong>Proficient</strong><br />
               Can design, develop, and maintain complex software systems
               independently.
             </span>
           </td>
-          <td class="table-note">
+          <td class="table-note" data-i18n="note.html">
             I am very used to working with HTML structure and i have multiple
             previous experiences working with HTML.
           </td>
@@ -151,13 +190,13 @@
           <td>CSS</td>
           <td><img class="table-logos" src="Logos/CSS3.webp" alt="CSS" /></td>
           <td class="diff">
-            Intermediate
-            <span class="diff-tip">
+            <span data-i18n="knowledge.intermediate">Intermediate</span>
+            <span class="diff-tip" data-i18n-html="tip.intermediate">
               <strong>Intermediate</strong><br />
               Comfortable with the technology, able to mentor others.
             </span>
           </td>
-          <td class="table-note">
+          <td class="table-note" data-i18n="note.css">
             I am well-versed in working with CSS. I can easily navigate and
             apply the use of best practise in CSS solutions.
           </td>
@@ -168,13 +207,13 @@
             <img class="table-logos" src="Logos/JavaScript.webp" alt="JS" />
           </td>
           <td class="diff">
-            Intermediate
-            <span class="diff-tip">
+            <span data-i18n="knowledge.intermediate">Intermediate</span>
+            <span class="diff-tip" data-i18n-html="tip.intermediate">
               <strong>Intermediate</strong><br />
               Comfortable with the technology, able to mentor others.
             </span>
           </td>
-          <td class="table-note">
+          <td class="table-note" data-i18n="note.js">
             I have previous knowledge of javascript syntax. I can easily look at
             a part of coed and expand on it with the help of object oriented
             programming.
@@ -185,7 +224,7 @@
     <!-- ----------------PROJECTS----------------- -->
     <div id="projects">
       <div class="project-container">
-        <h2>My Projects</h2>
+        <h2 data-i18n="projects.title">My Projects</h2>
         <div class="project-filters">
           <img
             class="project-logos"
@@ -226,21 +265,24 @@
               alt="Avatar"
             />
             <div class="card-container">
-              <h4><b>Zoo Website</b></h4>
-              <p>
+              <h4><b data-i18n="project.zoo.title">Zoo Website</b></h4>
+              <p data-i18n="project.zoo.p1">
                 This website was made for my introductory course in dynamic
                 webdesign.
               </p>
-              <p>
+              <p data-i18n="project.zoo.p2">
                 I found it really interesting working with new css functionality
                 I had not worked with before, such as display grid and flex.
               </p>
               <div class="btn-container">
-                <a class="project-btn gray-btn">Live Demo</a>
+                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
                 <a
                   href="https://github.com/Hannesskoglund/Zoo-App"
                   target="_blank"
                   class="project-btn"
+                  data-i18n="project.btn.github"
                   >Github Page</a
                 >
               </div>
@@ -254,21 +296,24 @@
               alt="Avatar"
             />
             <div class="card-container">
-              <h4><b>Quantity Hotel App</b></h4>
-              <p>
+              <h4><b data-i18n="project.hotel.title">Quantity Hotel App</b></h4>
+              <p data-i18n="project.hotel.p1">
                 The purpose with this app was to make a system that could handle
                 a hotel booking system for rooms,guests, bookings and invoices.
               </p>
-              <p>
+              <p data-i18n="project.hotel.p2">
                 The app itself is connected to a SQL Server local database. This
                 was my introductory project to database management.
               </p>
               <div class="btn-container">
-                <a class="project-btn gray-btn">Live Demo</a>
+                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
                 <a
                   href="https://github.com/Hannesskoglund/HotelApp-Hannes-Skoglund"
                   target="_blank"
                   class="project-btn"
+                  data-i18n="project.btn.github"
                   >Github Page</a
                 >
               </div>
@@ -282,22 +327,25 @@
               alt="Avatar"
             />
             <div class="card-container">
-              <h4><b>Snake Game Website</b></h4>
-              <p>
+              <h4><b data-i18n="project.snake.title">Snake Game Website</b></h4>
+              <p data-i18n="project.snake.p1">
                 This was a group project made for my course in dynamic
                 webdesing. This gave me alot of experience with css and html
                 aswell as basic javascript function.
               </p>
-              <p>
+              <p data-i18n="project.snake.p2">
                 It was also very interesting to write code with game functions
                 instead of the normal administrative work I usually work with.
               </p>
               <div class="btn-container">
-                <a class="project-btn gray-btn">Live Demo</a>
+                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
                 <a
                   href="https://github.com/HenryBrandt-lgtm/SnakeGrupparbete-main"
                   target="_blank"
                   class="project-btn"
+                  data-i18n="project.btn.github"
                   >Github Page</a
                 >
               </div>
@@ -311,14 +359,18 @@
               alt="Avatar"
             />
             <div class="card-container">
-              <h4><b>To be continued...</b></h4>
-              <p>
+              <h4><b data-i18n="project.tbc.title">To be continued...</b></h4>
+              <p data-i18n="project.tbc.p">
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
                 fugiat optio earum eaque necessitatibus nobis!
               </p>
               <div class="btn-container">
-                <a class="project-btn gray-btn">Live Demo</a>
-                <a class="project-btn gray-btn">Github Page</a>
+                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
+                <a class="project-btn gray-btn" data-i18n="project.btn.github"
+                  >Github Page</a
+                >
               </div>
             </div>
           </div>
@@ -330,14 +382,18 @@
               alt="Avatar"
             />
             <div class="card-container">
-              <h4><b>To be continued...</b></h4>
-              <p>
+              <h4><b data-i18n="project.tbc.title">To be continued...</b></h4>
+              <p data-i18n="project.tbc.p">
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
                 fugiat optio earum eaque necessitatibus nobis!
               </p>
               <div class="btn-container">
-                <a class="project-btn gray-btn">Live Demo</a>
-                <a class="project-btn gray-btn">Github Page</a>
+                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
+                <a class="project-btn gray-btn" data-i18n="project.btn.github"
+                  >Github Page</a
+                >
               </div>
             </div>
           </div>
@@ -349,14 +405,18 @@
               alt="Avatar"
             />
             <div class="card-container">
-              <h4><b>To be continued...</b></h4>
-              <p>
+              <h4><b data-i18n="project.tbc.title">To be continued...</b></h4>
+              <p data-i18n="project.tbc.p">
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
                 fugiat optio earum eaque necessitatibus nobis!
               </p>
               <div class="btn-container">
-                <a class="project-btn gray-btn">Live Demo</a>
-                <a class="project-btn gray-btn">Github Page</a>
+                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
+                <a class="project-btn gray-btn" data-i18n="project.btn.github"
+                  >Github Page</a
+                >
               </div>
             </div>
           </div>
@@ -365,7 +425,9 @@
     </div>
     <div id="Testimonial">
       <div class="carousel-sticky">
-        <h2 class="carousel-title">What People Say</h2>
+        <h2 class="carousel-title" data-i18n="testimonial.title">
+          What People Say
+        </h2>
         <div class="carousel-wrap">
           <div class="carousel-track">
             <div class="carousel-card">
@@ -375,13 +437,15 @@
                   background-image: url(Images/Testimonials-images/Testimonial-reference-sam.JPG);
                 "
               ></div>
-              <p class="card-quote">
+              <p class="card-quote" data-i18n="quote.sam">
                 "Hannes is a driven and curious developer. In a short time he
                 shows signs of good problem-solving skills and understanding of
                 code"
               </p>
               <h3 class="card-author">Samuel Björkqvist</h3>
-              <span class="card-role">Fullstack Developer Svenska Spel</span>
+              <span class="card-role" data-i18n="role.sam"
+                >Fullstack Developer Svenska Spel</span
+              >
             </div>
 
             <div class="carousel-card">
@@ -391,7 +455,7 @@
                   background-image: url(Images/Testimonials-images/Testimonial-reference-alec.jpg);
                 "
               ></div>
-              <p class="card-quote">
+              <p class="card-quote" data-i18n="quote.alec">
                 "Hannes is an ever curious, thoughtful and adaptive person. He
                 always tries to improve upon his last work, even when such
                 improvements will be difficult. He's a fast learner, and is
@@ -399,7 +463,9 @@
                 needed."
               </p>
               <h3 class="card-author">Alexander Strand</h3>
-              <span class="card-role">Fullstack Trainee YH Akademin</span>
+              <span class="card-role" data-i18n="role.alec"
+                >Fullstack Trainee YH Akademin</span
+              >
             </div>
 
             <div class="carousel-card">
@@ -409,27 +475,31 @@
                   background-image: url(Images/Testimonials-images/richard-chalk-testimonal.png);
                 "
               ></div>
-              <p class="card-quote">"Bugger off och bli programmerare!!."</p>
+              <p class="card-quote" data-i18n="quote.richard">
+                "Bugger off och bli programmerare!!."
+              </p>
               <h3 class="card-author">Richard Chalk</h3>
-              <span class="card-role">Educator Systementor</span>
+              <span class="card-role" data-i18n="role.richard"
+                >Educator Systementor</span
+              >
             </div>
             <div class="carousel-card">
               <div class="card-avatar card-avatar--alt"></div>
-              <p class="card-quote">
+              <p class="card-quote" data-i18n="quote.crud">
                 "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni,
                 tempore."
               </p>
               <h3 class="card-author">Crud Crudsson</h3>
-              <span class="card-role">Crud Master</span>
+              <span class="card-role" data-i18n="role.crud">Crud Master</span>
             </div>
             <div class="carousel-card">
               <div class="card-avatar card-avatar--alt"></div>
-              <p class="card-quote">
+              <p class="card-quote" data-i18n="quote.crud">
                 "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni,
                 tempore."
               </p>
               <h3 class="card-author">Crud Crudsson</h3>
-              <span class="card-role">Crud Master</span>
+              <span class="card-role" data-i18n="role.crud">Crud Master</span>
             </div>
           </div>
         </div>
@@ -438,9 +508,9 @@
 
     <div id="contact">
       <div class="contact-card">
-        <h2 class="contact-h2">Contact Me</h2>
-        <button id="openContact">Open form</button>
-        <p>
+        <h2 class="contact-h2" data-i18n="contact.title">Contact Me</h2>
+        <button id="openContact" data-i18n="contact.open">Open form</button>
+        <p data-i18n="contact.desc">
           Thanks for visiting my portfolio. If you'd like to discuss a project,
           collaboration, or career opportunity, feel free to send me a message.
         </p>
@@ -449,48 +519,56 @@
         <div class="modal-content">
           <button class="close-btn">&times;</button>
 
-          <h2>Get In Touch</h2>
+          <h2 data-i18n="modal.title">Get In Touch</h2>
 
           <form
             action="https://formsubmit.co/2ff34eb108cc3ecafe8507b6f0db6dcf"
             method="POST"
           >
-            <label for="name">Name</label>
+            <label for="name" data-i18n="form.name">Name</label>
             <input
               type="text"
               id="name"
               name="name"
               pattern="^[^\d]+$"
               placeholder="John Doe"
+              data-i18n-placeholder="form.name.ph"
               title="Numbers not allowed"
+              data-i18n-title="form.name.title"
               required
             />
-            <label for="email">Email</label>
+            <label for="email" data-i18n="form.email">Email</label>
             <input
               type="text"
               id="email"
               name="formEmail"
               placeholder="John.Doe@gmail.com"
+              data-i18n-placeholder="form.email.ph"
               pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
               title="Invalid email"
+              data-i18n-title="form.email.title"
               required
             />
-            <label for="subject">Subject</label>
+            <label for="subject" data-i18n="form.subject">Subject</label>
             <input
               type="text"
               id="subject"
               name="subject"
               placeholder="What is your errand about?"
+              data-i18n-placeholder="form.subject.ph"
               required
             />
-            <label for="textarea">Your Message</label>
+            <label for="textarea" data-i18n="form.message">Your Message</label>
             <textarea
               id="textarea"
               name="textarea"
               placeholder="Enter message here..."
+              data-i18n-placeholder="form.message.ph"
               required
             ></textarea>
-            <button class="submit-btn" type="submit">Submit</button>
+            <button class="submit-btn" type="submit" data-i18n="form.submit">
+              Submit
+            </button>
           </form>
         </div>
       </div>
