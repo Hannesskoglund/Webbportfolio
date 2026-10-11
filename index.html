@@ -35,6 +35,9 @@
           </li>
           <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
           <li>
+            <a href="#challenge" data-i18n="nav.challenge">Challenge</a>
+          </li>
+          <li>
             <a href="#Testimonial" data-i18n="nav.testimonial">Testimonial</a>
           </li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
@@ -443,6 +446,88 @@
         </div>
       </div>
     </div>
+    <!-- ----------------CODING CHALLENGES----------------- -->
+    <div id="challenge">
+      <div class="challenge-card">
+        <h2 class="challenge-title" data-i18n="challenge.title">
+          Coding Challenges
+        </h2>
+        <p class="challenge-desc" data-i18n="challenge.desc">
+          Pick a challenge, write your C# solution and hit Run. Your code is
+          compiled and executed on the server through the Compiler Explorer API,
+          so there is nothing to install.
+        </p>
+
+        <div class="challenge-layout">
+          <aside
+            class="challenge-list"
+            id="challengeList"
+            aria-label="Challenges"
+          ></aside>
+
+          <div class="challenge-work">
+            <h3 class="challenge-name" id="challengeName"></h3>
+            <p class="challenge-prompt" id="challengePrompt"></p>
+
+            <label
+              class="editor-label"
+              for="codeEditor"
+              data-i18n="challenge.editorLabel"
+            >
+              Your solution
+            </label>
+            <textarea
+              id="codeEditor"
+              class="code-editor"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              wrap="off"
+            ></textarea>
+
+            <div class="challenge-actions">
+              <button
+                id="runCode"
+                class="challenge-btn"
+                type="button"
+                data-i18n="challenge.run"
+              >
+                Run code
+              </button>
+              <button
+                id="resetCode"
+                class="challenge-btn ghost"
+                type="button"
+                data-i18n="challenge.reset"
+              >
+                Reset
+              </button>
+              <button
+                id="showSolution"
+                class="challenge-btn ghost"
+                type="button"
+                data-i18n="challenge.showSolution"
+              >
+                Show solution
+              </button>
+            </div>
+
+            <div
+              id="runOutput"
+              class="run-output hidden"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <pre
+              id="solutionBlock"
+              class="code-block solution hidden"
+            ><code></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
     <div id="Testimonial">
       <div class="carousel-sticky">
         <h2 class="carousel-title" data-i18n="testimonial.title">
@@ -536,10 +621,12 @@
         </p>
       </div>
       <div id="contactModal" class="modal">
-        <div class="modal-content">
+        <div class="modal-content" data-topic="general">
           <button class="close-btn">&times;</button>
 
           <h2 data-i18n="modal.title">Get In Touch</h2>
+
+          <p class="form-deco" aria-hidden="true"></p>
 
           <form
             id="contactForm"
@@ -547,7 +634,31 @@
             method="POST"
             novalidate
           >
-            <label for="name" data-i18n="form.name">Name</label>
+            <label class="topic-label" data-i18n="form.topicLabel">Topic</label>
+            <div class="topic-picker" id="topicPicker">
+              <button
+                type="button"
+                class="topic-chip active"
+                data-topic="general"
+                data-i18n="topic.general"
+              >
+                General
+              </button>
+              <button type="button" class="topic-chip" data-topic="csharp">
+                C#
+              </button>
+              <button type="button" class="topic-chip" data-topic="web">
+                HTML/CSS
+              </button>
+              <button type="button" class="topic-chip" data-topic="js">
+                JavaScript
+              </button>
+              <button type="button" class="topic-chip" data-topic="sql">
+                SQL Server
+              </button>
+            </div>
+            <input type="hidden" name="topic" id="topicValue" value="general" />
+            <label for="name" data-field="name" data-i18n="form.name">Name</label>
             <input
               type="text"
               id="name"
@@ -559,7 +670,7 @@
               data-i18n-title="form.name.title"
               required
             />
-            <label for="email" data-i18n="form.email">Email</label>
+            <label for="email" data-field="email" data-i18n="form.email">Email</label>
             <input
               type="text"
               id="email"
@@ -571,7 +682,7 @@
               data-i18n-title="form.email.title"
               required
             />
-            <label for="subject" data-i18n="form.subject">Subject</label>
+            <label for="subject" data-field="subject" data-i18n="form.subject">Subject</label>
             <input
               type="text"
               id="subject"
@@ -580,7 +691,7 @@
               data-i18n-placeholder="form.subject.ph"
               required
             />
-            <label for="textarea" data-i18n="form.message">Your Message</label>
+            <label for="textarea" data-field="message" data-i18n="form.message">Your Message</label>
             <textarea
               id="textarea"
               name="textarea"

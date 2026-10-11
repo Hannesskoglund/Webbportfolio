@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "nav.about": "About",
             "nav.knowledge": "Knowledge",
             "nav.projects": "Projects",
+            "nav.challenge": "Challenge",
             "nav.testimonial": "Testimonial",
             "nav.contact": "Contact",
             "hero.role": "Fullstack Developer .NET",
@@ -116,12 +117,34 @@ document.addEventListener("DOMContentLoaded", () => {
             "form.err.emailInvalid": "Please enter a valid email address.",
             "form.err.subject": "Please enter a subject.",
             "form.err.message": "Please enter a message.",
+            "form.topicLabel": "Topic",
+            "topic.general": "General",
+            "challenge.title": "Coding Challenges",
+            "challenge.desc":
+                "Pick a challenge, write your C# solution and hit Run. Your code is compiled and executed on the server through the Compiler Explorer API, so there is nothing to install.",
+            "challenge.editorLabel": "Your solution",
+            "challenge.run": "Run code",
+            "challenge.reset": "Reset",
+            "challenge.showSolution": "Show solution",
+            "challenge.hideSolution": "Hide solution",
+            "challenge.running": "Compiling and running your code...",
+            "challenge.pass":
+                "Correct! Your solution passes all the test cases.",
+            "challenge.fail":
+                "Not quite yet. Your output did not match the expected result.",
+            "challenge.compileError": "Your code did not compile:",
+            "challenge.expected": "Expected output:",
+            "challenge.got": "Your output:",
+            "challenge.noOutput": "(no output)",
+            "challenge.serviceError":
+                "The code service could not be reached right now. Please try again in a moment.",
         },
         sv: {
             "nav.home": "Hem",
             "nav.about": "Om mig",
             "nav.knowledge": "Kunskap",
             "nav.projects": "Projekt",
+            "nav.challenge": "Utmaning",
             "nav.testimonial": "Omdömen",
             "nav.contact": "Kontakt",
             "hero.role": "Fullstackutvecklare .NET",
@@ -218,8 +241,30 @@ document.addEventListener("DOMContentLoaded", () => {
             "form.err.emailInvalid": "Ange en giltig e-postadress.",
             "form.err.subject": "Ange ett ämne.",
             "form.err.message": "Skriv ett meddelande.",
+            "form.topicLabel": "Kategori",
+            "topic.general": "Allmänt",
+            "challenge.title": "Kodutmaningar",
+            "challenge.desc":
+                "Välj en utmaning, skriv din C#-lösning och tryck på Kör. Din kod kompileras och körs på servern via Compiler Explorer-API:et, så du behöver inte installera något.",
+            "challenge.editorLabel": "Din lösning",
+            "challenge.run": "Kör koden",
+            "challenge.reset": "Återställ",
+            "challenge.showSolution": "Visa lösning",
+            "challenge.hideSolution": "Dölj lösning",
+            "challenge.running": "Kompilerar och kör din kod...",
+            "challenge.pass": "Rätt! Din lösning klarar alla testfall.",
+            "challenge.fail":
+                "Inte riktigt än. Din utdata matchade inte det förväntade resultatet.",
+            "challenge.compileError": "Din kod kompilerades inte:",
+            "challenge.expected": "Förväntad utdata:",
+            "challenge.got": "Din utdata:",
+            "challenge.noOutput": "(ingen utdata)",
+            "challenge.serviceError":
+                "Kodtjänsten kunde inte nås just nu. Försök igen om en liten stund.",
         },
     };
+
+    let challengesReady = false;
 
     function applyLanguage(lang) {
         const dict = translations[lang] || translations.en;
@@ -249,6 +294,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const svOption = langToggle.querySelector(".lang-sv");
         enOption.classList.toggle("active", lang === "en");
         svOption.classList.toggle("active", lang === "sv");
+
+        if (challengesReady) {
+            updateChallengeLanguage();
+        }
 
         localStorage.setItem("lang", lang);
     }
@@ -356,6 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     t("form.success.text")
                 );
                 contactForm.reset();
+                resetTopic();
                 modal.classList.remove("active");
                 document.body.style.overflow = "";
             })
@@ -366,6 +416,658 @@ document.addEventListener("DOMContentLoaded", () => {
                 submitButton.disabled = false;
             });
     });
+
+
+    // ----------CONTACT FORM TOPIC (form restyles per topic)----------
+    const topicPicker = document.getElementById("topicPicker");
+    const topicValue = document.getElementById("topicValue");
+    const modalContent = document.querySelector(".modal-content");
+
+    topicPicker.addEventListener("click", (e) => {
+        const chip = e.target.closest(".topic-chip");
+        if (!chip) return;
+        topicPicker
+            .querySelectorAll(".topic-chip")
+            .forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const topic = chip.dataset.topic;
+        modalContent.dataset.topic = topic;
+        topicValue.value = topic;
+    });
+
+    function resetTopic() {
+        modalContent.dataset.topic = "general";
+        topicValue.value = "general";
+        topicPicker
+            .querySelectorAll(".topic-chip")
+            .forEach((c) =>
+                c.classList.toggle("active", c.dataset.topic === "general")
+            );
+    }
+
+
+    // ----------CODING CHALLENGES (write C#, run + check)----------
+    const GODBOLT_ENDPOINT =
+        "https://godbolt.org/api/compiler/dotnet80csharpcoreclr/compile";
+
+    const challenges = [
+        {
+            name: { en: "1. Greet a user", sv: "1. Hälsa en användare" },
+            prompt: {
+                en: "Write a method that greets the user with Console.WriteLine(). The output must be: Hello, <name>!",
+                sv: "Skriv en metod som hälsar på användaren med Console.WriteLine(). Utdata ska vara: Hello, <name>!",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static void Greet(string name)
+    {
+        // TODO: print "Hello, <name>!"
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        Solution.Greet("World");
+        Solution.Greet("Hannes");
+    }
+}`,
+            expected: `Hello, World!
+Hello, Hannes!`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static void Greet(string name)
+    {
+        Console.WriteLine("Hello, " + name + "!");
+    }
+}`,
+        },
+        {
+            name: { en: "2. Sum of two numbers", sv: "2. Summan av två tal" },
+            prompt: {
+                en: "Write a method that returns the sum of two integer parameters.",
+                sv: "Skriv en metod som returnerar summan av två heltalsparametrar.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static int Sum(int a, int b)
+    {
+        // TODO: return the sum of a and b
+        return 0;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        System.Console.WriteLine(Solution.Sum(2, 3));
+        System.Console.WriteLine(Solution.Sum(-4, 10));
+        System.Console.WriteLine(Solution.Sum(0, 0));
+    }
+}`,
+            expected: `5
+6
+0`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static int Sum(int a, int b)
+    {
+        return a + b;
+    }
+}`,
+        },
+        {
+            name: { en: "3. Area of a circle", sv: "3. Area av en cirkel" },
+            prompt: {
+                en: "Write a method that returns the area of a circle given its radius, rounded to 2 decimals.",
+                sv: "Skriv en metod som returnerar arean av en cirkel utifrån radien, avrundat till 2 decimaler.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static double CircleArea(double radius)
+    {
+        // TODO: return the area rounded to 2 decimals
+        return 0;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        System.Console.WriteLine(Solution.CircleArea(1).ToString("0.##", culture));
+        System.Console.WriteLine(Solution.CircleArea(2.5).ToString("0.##", culture));
+        System.Console.WriteLine(Solution.CircleArea(3).ToString("0.##", culture));
+    }
+}`,
+            expected: `3.14
+19.63
+28.27`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static double CircleArea(double radius)
+    {
+        return Math.Round(Math.PI * radius * radius, 2);
+    }
+}`,
+        },
+        {
+            name: { en: "4. Even or odd", sv: "4. Jämnt eller udda" },
+            prompt: {
+                en: "Write a method that returns true if a number is even, otherwise false.",
+                sv: "Skriv en metod som returnerar true om ett tal är jämnt, annars false.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static bool IsEven(int number)
+    {
+        // TODO: return true when number is even
+        return false;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        System.Console.WriteLine(Solution.IsEven(4));
+        System.Console.WriteLine(Solution.IsEven(7));
+        System.Console.WriteLine(Solution.IsEven(0));
+    }
+}`,
+            expected: `True
+False
+True`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static bool IsEven(int number)
+    {
+        return number % 2 == 0;
+    }
+}`,
+        },
+        {
+            name: { en: "5. The larger number", sv: "5. Det största talet" },
+            prompt: {
+                en: "Write a method that returns the larger of two numbers.",
+                sv: "Skriv en metod som returnerar det största av två tal.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static int Larger(int a, int b)
+    {
+        // TODO: return the larger number
+        return 0;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        System.Console.WriteLine(Solution.Larger(3, 9));
+        System.Console.WriteLine(Solution.Larger(15, 2));
+        System.Console.WriteLine(Solution.Larger(7, 7));
+    }
+}`,
+            expected: `9
+15
+7`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static int Larger(int a, int b)
+    {
+        return a > b ? a : b;
+    }
+}`,
+        },
+        {
+            name: { en: "6. Palindrome check", sv: "6. Palindromkontroll" },
+            prompt: {
+                en: "Write a method that checks if a word is a palindrome (reads the same forwards and backwards).",
+                sv: "Skriv en metod som kontrollerar om ett ord är ett palindrom (läses likadant framifrån och bakifrån).",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static bool IsPalindrome(string word)
+    {
+        // TODO: return true when the word is a palindrome
+        return false;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        System.Console.WriteLine(Solution.IsPalindrome("racecar"));
+        System.Console.WriteLine(Solution.IsPalindrome("hello"));
+        System.Console.WriteLine(Solution.IsPalindrome("level"));
+    }
+}`,
+            expected: `True
+False
+True`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static bool IsPalindrome(string word)
+    {
+        int i = 0;
+        int j = word.Length - 1;
+        while (i < j)
+        {
+            if (word[i] != word[j]) return false;
+            i++;
+            j--;
+        }
+        return true;
+    }
+}`,
+        },
+        {
+            name: { en: "7. Sum of an array", sv: "7. Summan av en array" },
+            prompt: {
+                en: "Write a method that returns the sum of every number in an int array.",
+                sv: "Skriv en metod som returnerar summan av alla tal i en int-array.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static int SumArray(int[] numbers)
+    {
+        // TODO: return the sum of all numbers
+        return 0;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        System.Console.WriteLine(Solution.SumArray(new int[] { 1, 2, 3, 4 }));
+        System.Console.WriteLine(Solution.SumArray(new int[] { }));
+        System.Console.WriteLine(Solution.SumArray(new int[] { -1, 5, 2 }));
+    }
+}`,
+            expected: `10
+0
+6`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static int SumArray(int[] numbers)
+    {
+        int sum = 0;
+        foreach (int number in numbers)
+        {
+            sum += number;
+        }
+        return sum;
+    }
+}`,
+        },
+        {
+            name: { en: "8. Average of an array", sv: "8. Medelvärdet av en array" },
+            prompt: {
+                en: "Write a method that returns the average of an int array.",
+                sv: "Skriv en metod som returnerar medelvärdet av en int-array.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static double Average(int[] numbers)
+    {
+        // TODO: return the average value
+        return 0;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        System.Console.WriteLine(Solution.Average(new int[] { 1, 2, 3, 4 }).ToString("0.##", culture));
+        System.Console.WriteLine(Solution.Average(new int[] { 10, 20, 30 }).ToString("0.##", culture));
+    }
+}`,
+            expected: `2.5
+20`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static double Average(int[] numbers)
+    {
+        if (numbers.Length == 0) return 0;
+        double sum = 0;
+        foreach (int number in numbers)
+        {
+            sum += number;
+        }
+        return sum / numbers.Length;
+    }
+}`,
+        },
+        {
+            name: { en: "9. Sort an array", sv: "9. Sortera en array" },
+            prompt: {
+                en: "Write a method that returns the array sorted in ascending order.",
+                sv: "Skriv en metod som returnerar arrayen sorterad i stigande ordning.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static int[] Sort(int[] numbers)
+    {
+        // TODO: return numbers sorted from smallest to largest
+        return numbers;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        System.Console.WriteLine(string.Join(", ", Solution.Sort(new int[] { 5, 2, 9, 1 })));
+        System.Console.WriteLine(string.Join(", ", Solution.Sort(new int[] { 3, 1, 2 })));
+    }
+}`,
+            expected: `1, 2, 5, 9
+1, 2, 3`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static int[] Sort(int[] numbers)
+    {
+        int[] copy = (int[])numbers.Clone();
+        Array.Sort(copy);
+        return copy;
+    }
+}`,
+        },
+        {
+            name: { en: "10. Power of a number", sv: "10. Potens av ett tal" },
+            prompt: {
+                en: "Write a method that returns a base number raised to an exponent.",
+                sv: "Skriv en metod som returnerar ett bastal upphöjt till en exponent.",
+            },
+            starter: `using System;
+
+public static class Solution
+{
+    public static double Power(double baseNumber, int exponent)
+    {
+        // TODO: return baseNumber raised to exponent
+        return 0;
+    }
+}`,
+            harness: `
+
+public static class __Runner
+{
+    public static void Main()
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        System.Console.WriteLine(Solution.Power(2, 3).ToString("0.##", culture));
+        System.Console.WriteLine(Solution.Power(5, 0).ToString("0.##", culture));
+        System.Console.WriteLine(Solution.Power(2, 10).ToString("0.##", culture));
+    }
+}`,
+            expected: `8
+1
+1024`,
+            solution: `using System;
+
+public static class Solution
+{
+    public static double Power(double baseNumber, int exponent)
+    {
+        return Math.Pow(baseNumber, exponent);
+    }
+}`,
+        },
+    ];
+
+    const challengeList = document.getElementById("challengeList");
+    const challengeName = document.getElementById("challengeName");
+    const challengePrompt = document.getElementById("challengePrompt");
+    const codeEditor = document.getElementById("codeEditor");
+    const runCodeBtn = document.getElementById("runCode");
+    const resetCodeBtn = document.getElementById("resetCode");
+    const showSolutionBtn = document.getElementById("showSolution");
+    const runOutput = document.getElementById("runOutput");
+    const solutionBlock = document.getElementById("solutionBlock");
+
+    let activeIndex = 0;
+
+    function currentLang() {
+        return document.documentElement.getAttribute("lang") || "en";
+    }
+
+    function renderChallengeList() {
+        challengeList.innerHTML = "";
+        challenges.forEach((challenge, index) => {
+            const item = document.createElement("button");
+            item.type = "button";
+            item.className =
+                "challenge-item" + (index === activeIndex ? " active" : "");
+            item.textContent = challenge.name[currentLang()];
+            item.addEventListener("click", () => loadChallenge(index));
+            challengeList.appendChild(item);
+        });
+    }
+
+    function updateChallengeLanguage() {
+        renderChallengeList();
+        const challenge = challenges[activeIndex];
+        if (challenge) {
+            challengeName.textContent = challenge.name[currentLang()];
+            challengePrompt.textContent = challenge.prompt[currentLang()];
+        }
+        resetSolutionButton();
+    }
+
+    function resetSolutionButton() {
+        showSolutionBtn.setAttribute("data-i18n", "challenge.showSolution");
+        showSolutionBtn.textContent = t("challenge.showSolution");
+    }
+
+    function hideOutput() {
+        runOutput.className = "run-output hidden";
+        runOutput.textContent = "";
+    }
+
+    function showOutput(type, text) {
+        runOutput.className = "run-output " + type;
+        runOutput.textContent = text;
+    }
+
+    function loadChallenge(index) {
+        activeIndex = index;
+        const challenge = challenges[index];
+        codeEditor.value = challenge.starter;
+        challengeName.textContent = challenge.name[currentLang()];
+        challengePrompt.textContent = challenge.prompt[currentLang()];
+        solutionBlock.classList.add("hidden");
+        solutionBlock.querySelector("code").textContent = "";
+        resetSolutionButton();
+        hideOutput();
+        renderChallengeList();
+    }
+
+    function normalizeOutput(value) {
+        return (value || "")
+            .replace(/\r/g, "")
+            .split("\n")
+            .map((line) => line.replace(/\s+$/, ""))
+            .join("\n")
+            .trim();
+    }
+
+    async function executeCsharp(source) {
+        const response = await fetch(GODBOLT_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+            },
+            body: JSON.stringify({
+                source: source,
+                lang: "csharp",
+                options: {
+                    userArguments: "",
+                    filters: { execute: true },
+                    compilerOptions: { executorRequest: true },
+                },
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const build = data.buildResult || {};
+        const join = (parts) => (parts || []).map((part) => part.text).join("\n");
+        const compileError = join(build.stderr);
+
+        if (build.code !== 0) {
+            return {
+                compiled: false,
+                error: compileError || "Compilation failed.",
+            };
+        }
+        if (!data.didExecute) {
+            return {
+                compiled: false,
+                error: compileError || "Execution failed.",
+            };
+        }
+        return { compiled: true, stdout: join(data.stdout) };
+    }
+
+    function setRunning(isRunning) {
+        runCodeBtn.disabled = isRunning;
+        resetCodeBtn.disabled = isRunning;
+        showSolutionBtn.disabled = isRunning;
+    }
+
+    async function runCurrentChallenge() {
+        const challenge = challenges[activeIndex];
+        const fullSource = codeEditor.value + "\n" + challenge.harness;
+        setRunning(true);
+        showOutput("info", t("challenge.running"));
+
+        try {
+            const result = await executeCsharp(fullSource);
+            if (!result.compiled) {
+                showOutput(
+                    "fail",
+                    t("challenge.compileError") + "\n\n" + result.error.trim()
+                );
+            } else if (
+                normalizeOutput(result.stdout) ===
+                normalizeOutput(challenge.expected)
+            ) {
+                showOutput("pass", t("challenge.pass"));
+            } else {
+                showOutput(
+                    "fail",
+                    t("challenge.fail") +
+                        "\n\n" +
+                        t("challenge.expected") +
+                        "\n" +
+                        challenge.expected +
+                        "\n\n" +
+                        t("challenge.got") +
+                        "\n" +
+                        (result.stdout.trim() || t("challenge.noOutput"))
+                );
+            }
+        } catch (error) {
+            showOutput("info", t("challenge.serviceError"));
+        } finally {
+            setRunning(false);
+        }
+    }
+
+    runCodeBtn.addEventListener("click", runCurrentChallenge);
+
+    resetCodeBtn.addEventListener("click", () => {
+        codeEditor.value = challenges[activeIndex].starter;
+        hideOutput();
+    });
+
+    showSolutionBtn.addEventListener("click", () => {
+        const isHidden = solutionBlock.classList.toggle("hidden");
+        if (!isHidden) {
+            solutionBlock.querySelector("code").textContent =
+                challenges[activeIndex].solution;
+        }
+        const key = isHidden
+            ? "challenge.showSolution"
+            : "challenge.hideSolution";
+        showSolutionBtn.setAttribute("data-i18n", key);
+        showSolutionBtn.textContent = t(key);
+    });
+
+    codeEditor.addEventListener("keydown", (event) => {
+        if (event.key === "Tab") {
+            event.preventDefault();
+            const start = codeEditor.selectionStart;
+            const end = codeEditor.selectionEnd;
+            codeEditor.value =
+                codeEditor.value.substring(0, start) +
+                "    " +
+                codeEditor.value.substring(end);
+            codeEditor.selectionStart = codeEditor.selectionEnd = start + 4;
+        }
+    });
+
+    loadChallenge(0);
+    challengesReady = true;
 
 
     // ----------PROJECT FILTERS----------
