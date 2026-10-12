@@ -3,7 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkoglundPortfolio</title>
+    <title>Hannes Skoglund — Fullstack Developer .NET</title>
+    <meta
+      name="description"
+      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Explore projects, skills, and interactive C# coding challenges."
+    />
+    <meta name="author" content="Hannes Skoglund" />
+    <meta name="theme-color" content="#0585ca" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hannes Skoglund — Fullstack Developer .NET" />
+    <meta
+      property="og:description"
+      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Projects, skills, and interactive C# coding challenges."
+    />
+    <meta property="og:image" content="Images/About-Me-Image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hannes Skoglund — Fullstack Developer .NET" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Projects, skills, and interactive C# coding challenges."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230585ca'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"
+    />
     <script>
       (function () {
         var theme = localStorage.getItem("theme") || "dark";
@@ -19,15 +42,22 @@
     <!-- ---------------NAV---------------- -->
     <nav class="navbar">
       <div class="navbar-container container">
-        <input type="checkbox" name="" id="navToggle" />
+        <input
+          type="checkbox"
+          name=""
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-controls="primaryMenu"
+          aria-expanded="false"
+        />
         <div class="hamburger-lines">
           <span class="line line1"></span>
           <span class="line line2"></span>
           <span class="line line3"></span>
         </div>
         <h2 class="logo">SKOG.</h2>
-        <ul class="menu-items">
-          <h2 class="logoMobile">SKOG.</h2>
+        <ul class="menu-items" id="primaryMenu">
+          <li class="menu-logo"><h2 class="logoMobile">SKOG.</h2></li>
           <li><a href="#hero" data-i18n="nav.home">Home</a></li>
           <li><a href="#about" data-i18n="nav.about">About</a></li>
           <li>
@@ -139,7 +169,15 @@
         <tr>
           <td>C#</td>
           <td>
-            <img class="table-logos" src="Logos/C (CSharp).webp" alt="C#" />
+            <img
+              class="table-logos"
+              src="Logos/C (CSharp).webp"
+              alt="C#"
+              loading="lazy"
+              decoding="async"
+              width="48"
+              height="48"
+            />
           </td>
           <td class="diff">
             <span data-i18n="knowledge.proficient">Proficient</span>
@@ -160,6 +198,10 @@
               id="SQL-logo"
               src="Logos/icons8-microsoft-sql-server-96.webp"
               alt="SQL"
+              loading="lazy"
+              decoding="async"
+              width="48"
+              height="48"
             />
           </td>
           <td class="diff">
@@ -176,7 +218,17 @@
         </tr>
         <tr>
           <td>HTML</td>
-          <td><img class="table-logos" src="Logos/HTML5.webp" alt="HTML" /></td>
+          <td>
+            <img
+              class="table-logos"
+              src="Logos/HTML5.webp"
+              alt="HTML"
+              loading="lazy"
+              decoding="async"
+              width="48"
+              height="48"
+            />
+          </td>
           <td class="diff">
             <span data-i18n="knowledge.proficient">Proficient</span>
             <span class="diff-tip" data-i18n-html="tip.proficient">
@@ -192,7 +244,17 @@
         </tr>
         <tr>
           <td>CSS</td>
-          <td><img class="table-logos" src="Logos/CSS3.webp" alt="CSS" /></td>
+          <td>
+            <img
+              class="table-logos"
+              src="Logos/CSS3.webp"
+              alt="CSS"
+              loading="lazy"
+              decoding="async"
+              width="48"
+              height="48"
+            />
+          </td>
           <td class="diff">
             <span data-i18n="knowledge.intermediate">Intermediate</span>
             <span class="diff-tip" data-i18n-html="tip.intermediate">
@@ -208,7 +270,15 @@
         <tr>
           <td>Javascript</td>
           <td>
-            <img class="table-logos" src="Logos/JavaScript.webp" alt="JS" />
+            <img
+              class="table-logos"
+              src="Logos/JavaScript.webp"
+              alt="JS"
+              loading="lazy"
+              decoding="async"
+              width="48"
+              height="48"
+            />
           </td>
           <td class="diff">
             <span data-i18n="knowledge.intermediate">Intermediate</span>
@@ -236,6 +306,10 @@
             src="Logos/C (CSharp).webp"
             alt="C#"
             title="C#"
+            loading="lazy"
+            decoding="async"
+            width="48"
+            height="48"
           />
           <img
             class="project-logos"
@@ -243,6 +317,10 @@
             src="Logos/sql-server.webp"
             alt="SQL"
             title="SQL Server"
+            loading="lazy"
+            decoding="async"
+            width="48"
+            height="48"
           />
           <img
             class="project-logos"
@@ -250,6 +328,10 @@
             src="Logos/HTML5.webp"
             alt="HTML"
             title="HTML"
+            loading="lazy"
+            decoding="async"
+            width="48"
+            height="48"
           />
           <img
             class="project-logos"
@@ -257,6 +339,10 @@
             src="Logos/CSS3.webp"
             alt="CSS"
             title="CSS"
+            loading="lazy"
+            decoding="async"
+            width="48"
+            height="48"
           />
           <img
             class="project-logos"
@@ -264,6 +350,10 @@
             src="Logos/JavaScript.webp"
             alt="JS"
             title="JavaScript"
+            loading="lazy"
+            decoding="async"
+            width="48"
+            height="48"
           />
         </div>
         <div class="project-grid">
@@ -271,14 +361,43 @@
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Zoopernatural-Thumbnail.png"
-              alt="Avatar"
+              alt="Zoo Website project thumbnail"
+              loading="lazy"
+              decoding="async"
             />
             <div class="card-container">
               <h4><b data-i18n="project.zoo.title">Zoo Website</b></h4>
               <div class="project-tech">
-                <img class="project-tech-logo" src="Logos/HTML5.webp" alt="HTML" title="HTML" />
-                <img class="project-tech-logo" src="Logos/CSS3.webp" alt="CSS" title="CSS" />
-                <img class="project-tech-logo" src="Logos/JavaScript.webp" alt="JavaScript" title="JavaScript" />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/HTML5.webp"
+                  alt="HTML"
+                  title="HTML"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/CSS3.webp"
+                  alt="CSS"
+                  title="CSS"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/JavaScript.webp"
+                  alt="JavaScript"
+                  title="JavaScript"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
               </div>
               <p data-i18n="project.zoo.p1">
                 This website was made for my introductory course in dynamic
@@ -307,13 +426,33 @@
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Hotel-Thumbnail.png"
-              alt="Avatar"
+              alt="Quantity Hotel App project thumbnail"
+              loading="lazy"
+              decoding="async"
             />
             <div class="card-container">
               <h4><b data-i18n="project.hotel.title">Quantity Hotel App</b></h4>
               <div class="project-tech">
-                <img class="project-tech-logo" src="Logos/C (CSharp).webp" alt="C#" title="C#" />
-                <img class="project-tech-logo" src="Logos/sql-server.webp" alt="SQL Server" title="SQL Server" />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/C (CSharp).webp"
+                  alt="C#"
+                  title="C#"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/sql-server.webp"
+                  alt="SQL Server"
+                  title="SQL Server"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
               </div>
               <p data-i18n="project.hotel.p1">
                 The purpose with this app was to make a system that could handle
@@ -342,14 +481,43 @@
             <img
               class="card-image"
               src="Images/Project-Thumbnails/Snake-Thumbnail.png"
-              alt="Avatar"
+              alt="Snake Game Website project thumbnail"
+              loading="lazy"
+              decoding="async"
             />
             <div class="card-container">
               <h4><b data-i18n="project.snake.title">Snake Game Website</b></h4>
               <div class="project-tech">
-                <img class="project-tech-logo" src="Logos/HTML5.webp" alt="HTML" title="HTML" />
-                <img class="project-tech-logo" src="Logos/CSS3.webp" alt="CSS" title="CSS" />
-                <img class="project-tech-logo" src="Logos/JavaScript.webp" alt="JavaScript" title="JavaScript" />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/HTML5.webp"
+                  alt="HTML"
+                  title="HTML"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/CSS3.webp"
+                  alt="CSS"
+                  title="CSS"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/JavaScript.webp"
+                  alt="JavaScript"
+                  title="JavaScript"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
               </div>
               <p data-i18n="project.snake.p1">
                 This was a group project made for my course in dynamic
@@ -620,11 +788,20 @@
           collaboration, or career opportunity, feel free to send me a message.
         </p>
       </div>
-      <div id="contactModal" class="modal">
+      <div
+        id="contactModal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="modalTitle"
+      >
         <div class="modal-content" data-topic="general">
-          <button class="close-btn">&times;</button>
+          <button class="close-btn" type="button" aria-label="Close dialog">
+            &times;
+          </button>
 
-          <h2 data-i18n="modal.title">Get In Touch</h2>
+          <h2 id="modalTitle" data-i18n="modal.title">Get In Touch</h2>
 
           <p class="form-deco" aria-hidden="true"></p>
 
@@ -634,26 +811,57 @@
             method="POST"
             novalidate
           >
-            <label class="topic-label" data-i18n="form.topicLabel">Topic</label>
-            <div class="topic-picker" id="topicPicker">
+            <label
+              class="topic-label"
+              id="topicLabel"
+              data-i18n="form.topicLabel"
+              >Topic</label
+            >
+            <div
+              class="topic-picker"
+              id="topicPicker"
+              role="group"
+              aria-labelledby="topicLabel"
+            >
               <button
                 type="button"
                 class="topic-chip active"
                 data-topic="general"
                 data-i18n="topic.general"
+                aria-pressed="true"
               >
                 General
               </button>
-              <button type="button" class="topic-chip" data-topic="csharp">
+              <button
+                type="button"
+                class="topic-chip"
+                data-topic="csharp"
+                aria-pressed="false"
+              >
                 C#
               </button>
-              <button type="button" class="topic-chip" data-topic="web">
+              <button
+                type="button"
+                class="topic-chip"
+                data-topic="web"
+                aria-pressed="false"
+              >
                 HTML/CSS
               </button>
-              <button type="button" class="topic-chip" data-topic="js">
+              <button
+                type="button"
+                class="topic-chip"
+                data-topic="js"
+                aria-pressed="false"
+              >
                 JavaScript
               </button>
-              <button type="button" class="topic-chip" data-topic="sql">
+              <button
+                type="button"
+                class="topic-chip"
+                data-topic="sql"
+                aria-pressed="false"
+              >
                 SQL Server
               </button>
             </div>
@@ -735,22 +943,72 @@
         <div class="footer-top">
           <h2 class="footer-logo">SKOG.</h2>
           <div class="footer-links">
-            <a href="https://www.facebook.com/hannes.skoglund.3" target="_blank"
-              ><img class="social-logo" src="Logos/facebook-logo.png" alt="Facebook"
+            <a
+              href="https://www.facebook.com/hannes.skoglund.3"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><img
+                class="social-logo"
+                src="Logos/facebook-logo.png"
+                alt="Facebook"
+                loading="lazy"
+                decoding="async"
+                width="48"
+                height="48"
             /></a>
-            <a href="https://www.instagram.com/hannesskoglund/" target="_blank"
-              ><img class="social-logo" src="Logos/Instagram-logo.png" alt="instagram"
+            <a
+              href="https://www.instagram.com/hannesskoglund/"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><img
+                class="social-logo"
+                src="Logos/Instagram-logo.png"
+                alt="Instagram"
+                loading="lazy"
+                decoding="async"
+                width="48"
+                height="48"
             /></a>
             <a
               href="https://se.linkedin.com/in/hannes-skoglund-7a1155307"
               target="_blank"
-              ><img class="social-logo" src="Logos/LinkedIn-logo.png" alt="LinkedIn"
+              rel="noopener noreferrer"
+              ><img
+                class="social-logo"
+                src="Logos/LinkedIn-logo.png"
+                alt="LinkedIn"
+                loading="lazy"
+                decoding="async"
+                width="48"
+                height="48"
             /></a>
-            <a href="https://github.com/Hannesskoglund" target="_blank"
-              ><img class="social-logo" src="Logos/github-logo.png" alt="Github"
+            <a
+              href="https://github.com/Hannesskoglund"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><img
+                class="social-logo"
+                src="Logos/github-logo.png"
+                alt="Github"
+                loading="lazy"
+                decoding="async"
+                width="48"
+                height="48"
             /></a>
-            <div class="weather-widget" id="weatherWidget">
-              <img id="weatherIcon" src="" alt="Weather-Here" />
+            <div
+              class="weather-widget"
+              id="weatherWidget"
+              role="status"
+              aria-live="polite"
+            >
+              <img
+                id="weatherIcon"
+                alt="Current weather"
+                loading="lazy"
+                decoding="async"
+                width="50"
+                height="50"
+              />
               <span id="weatherTemp"></span>
               <span id="weatherCity"></span>
             </div>
@@ -761,6 +1019,7 @@
       </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="config.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

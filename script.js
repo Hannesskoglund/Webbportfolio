@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function applyTheme(theme) {
         document.documentElement.setAttribute("data-theme", theme);
         localStorage.setItem("theme", theme);
+        window.dispatchEvent(new Event("themechange"));
     }
 
     themeToggle.addEventListener("click", () => {
@@ -138,6 +139,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "challenge.noOutput": "(no output)",
             "challenge.serviceError":
                 "The code service could not be reached right now. Please try again in a moment.",
+            "challenge.timeout":
+                "The code took too long to run. Please try a cleaner, smaller solution.",
         },
         sv: {
             "nav.home": "Hem",
@@ -261,6 +264,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "challenge.noOutput": "(ingen utdata)",
             "challenge.serviceError":
                 "Kodtjänsten kunde inte nås just nu. Försök igen om en liten stund.",
+            "challenge.timeout":
+                "Koden tog för lång tid att köra. Försök med en enklare, mindre lösning.",
         },
     };
 
@@ -309,34 +314,92 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applyLanguage(document.documentElement.getAttribute("lang") || "en");
 
+    // ----------MOBILE NAV (hamburger accessibility)----------
+    const navToggle = document.getElementById("navToggle");
+    const primaryMenu = document.getElementById("primaryMenu");
+
+    function closeMobileMenu() {
+        if (!navToggle || !navToggle.checked) return;
+        navToggle.checked = false;
+        navToggle.setAttribute("aria-expanded", "false");
+    }
+
+    if (navToggle && primaryMenu) {
+        navToggle.addEventListener("change", () => {
+            navToggle.setAttribute("aria-expanded", String(navToggle.checked));
+        });
+        primaryMenu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", closeMobileMenu);
+        });
+    }
+
     const modal = document.getElementById("contactModal");
     const openButton = document.getElementById("openContact");
     const closeButton = document.querySelector(".close-btn");
+    const modalContent = document.querySelector(".modal-content");
+    let lastFocusedElement = null;
 
+    function getFocusableElements(container) {
+        const selector =
+            'a[href], button:not([disabled]), input:not([disabled]), ' +
+            'textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        return Array.from(container.querySelectorAll(selector)).filter(
+            (element) =>
+                element.offsetWidth > 0 ||
+                element.offsetHeight > 0 ||
+                element === document.activeElement
+        );
+    }
 
-    openButton.addEventListener("click", () => {
+    function openModal() {
+        lastFocusedElement =
+            document.activeElement && document.activeElement !== document.body
+                ? document.activeElement
+                : openButton;
         modal.classList.add("active");
+        modal.removeAttribute("aria-hidden");
         document.body.style.overflow = "hidden";
-    });
+        const focusable = getFocusableElements(modalContent);
+        if (focusable.length) focusable[0].focus();
+    }
 
-
-    closeButton.addEventListener("click", () => {
+    function closeModal() {
+        if (!modal.classList.contains("active")) return;
         modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
-    });
-
-
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal) {
-            modal.classList.remove("active");
-            document.body.style.overflow = "";
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
         }
+    }
+
+    openButton.addEventListener("click", openModal);
+    closeButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
     });
 
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("active")) {
-            modal.classList.remove("active");
-            document.body.style.overflow = "";
+    document.addEventListener("keydown", (event) => {
+        if (!modal.classList.contains("active")) return;
+
+        if (event.key === "Escape") {
+            closeModal();
+            return;
+        }
+
+        if (event.key === "Tab") {
+            const focusable = getFocusableElements(modalContent);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     });
 
@@ -406,8 +469,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
                 contactForm.reset();
                 resetTopic();
-                modal.classList.remove("active");
-                document.body.style.overflow = "";
+                closeModal();
             })
             .catch(() => {
                 showAlert("error", t("form.error.title"), t("form.error.text"));
@@ -421,15 +483,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // ----------CONTACT FORM TOPIC (form restyles per topic)----------
     const topicPicker = document.getElementById("topicPicker");
     const topicValue = document.getElementById("topicValue");
-    const modalContent = document.querySelector(".modal-content");
 
     topicPicker.addEventListener("click", (e) => {
         const chip = e.target.closest(".topic-chip");
         if (!chip) return;
-        topicPicker
-            .querySelectorAll(".topic-chip")
-            .forEach((c) => c.classList.remove("active"));
+        topicPicker.querySelectorAll(".topic-chip").forEach((c) => {
+            c.classList.remove("active");
+            c.setAttribute("aria-pressed", "false");
+        });
         chip.classList.add("active");
+        chip.setAttribute("aria-pressed", "true");
         const topic = chip.dataset.topic;
         modalContent.dataset.topic = topic;
         topicValue.value = topic;
@@ -438,11 +501,11 @@ document.addEventListener("DOMContentLoaded", () => {
     function resetTopic() {
         modalContent.dataset.topic = "general";
         topicValue.value = "general";
-        topicPicker
-            .querySelectorAll(".topic-chip")
-            .forEach((c) =>
-                c.classList.toggle("active", c.dataset.topic === "general")
-            );
+        topicPicker.querySelectorAll(".topic-chip").forEach((c) => {
+            const isGeneral = c.dataset.topic === "general";
+            c.classList.toggle("active", isGeneral);
+            c.setAttribute("aria-pressed", String(isGeneral));
+        });
     }
 
 
@@ -946,23 +1009,35 @@ public static class Solution
             .trim();
     }
 
+    const RUN_TIMEOUT_MS = 15000;
+    const resultCache = new Map();
+
     async function executeCsharp(source) {
-        const response = await fetch(GODBOLT_ENDPOINT, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-            },
-            body: JSON.stringify({
-                source: source,
-                lang: "csharp",
-                options: {
-                    userArguments: "",
-                    filters: { execute: true },
-                    compilerOptions: { executorRequest: true },
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), RUN_TIMEOUT_MS);
+        let response;
+
+        try {
+            response = await fetch(GODBOLT_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
                 },
-            }),
-        });
+                body: JSON.stringify({
+                    source: source,
+                    lang: "csharp",
+                    options: {
+                        userArguments: "",
+                        filters: { execute: true },
+                        compilerOptions: { executorRequest: true },
+                    },
+                }),
+                signal: controller.signal,
+            });
+        } finally {
+            clearTimeout(timeout);
+        }
 
         if (!response.ok) {
             throw new Error("HTTP " + response.status);
@@ -997,11 +1072,16 @@ public static class Solution
     async function runCurrentChallenge() {
         const challenge = challenges[activeIndex];
         const fullSource = codeEditor.value + "\n" + challenge.harness;
+        const cacheKey = activeIndex + "::" + fullSource;
         setRunning(true);
         showOutput("info", t("challenge.running"));
 
         try {
-            const result = await executeCsharp(fullSource);
+            let result = resultCache.get(cacheKey);
+            if (!result) {
+                result = await executeCsharp(fullSource);
+                resultCache.set(cacheKey, result);
+            }
             if (!result.compiled) {
                 showOutput(
                     "fail",
@@ -1027,7 +1107,11 @@ public static class Solution
                 );
             }
         } catch (error) {
-            showOutput("info", t("challenge.serviceError"));
+            const key =
+                error && error.name === "AbortError"
+                    ? "challenge.timeout"
+                    : "challenge.serviceError";
+            showOutput("info", t(key));
         } finally {
             setRunning(false);
         }
@@ -1116,13 +1200,14 @@ public static class Solution
     const scrollNext = document.getElementById("scrollNext");
     const sectionNavDots = document.getElementById("sectionNavDots");
 
-    const NAV_OFFSET = 72;
+    let navOffset = 72;
 
     sections.forEach((section, index) => {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "section-nav-dot";
-        dot.setAttribute("aria-label", "Go to section " + (index + 1));
+        const label = sectionLinks[index].textContent.trim();
+        dot.setAttribute("aria-label", "Go to " + label);
         dot.addEventListener("click", () => scrollToSection(index));
         sectionNavDots.appendChild(dot);
     });
@@ -1131,6 +1216,12 @@ public static class Solution
     let sectionOffsets = [];
 
     function measureSections() {
+        const value = parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue(
+                "--nav-height"
+            )
+        );
+        if (!Number.isNaN(value)) navOffset = value;
         sectionOffsets = sections.map(
             (section) => section.getBoundingClientRect().top + window.pageYOffset
         );
@@ -1138,12 +1229,12 @@ public static class Solution
 
     function scrollToSection(index) {
         if (index < 0 || index >= sections.length) return;
-        const top = (sectionOffsets[index] || 0) - NAV_OFFSET;
+        const top = (sectionOffsets[index] || 0) - navOffset;
         window.scrollTo({ top: top, behavior: "smooth" });
     }
 
     function currentSectionIndex() {
-        const marker = window.pageYOffset + NAV_OFFSET + 40;
+        const marker = window.pageYOffset + navOffset + 40;
         let index = 0;
         for (let i = 0; i < sectionOffsets.length; i++) {
             if (sectionOffsets[i] <= marker) index = i;
@@ -1188,53 +1279,94 @@ public static class Solution
         updateScrollUI();
     });
 
+    // Re-measure after a theme switch so the arrow/dot anchors stay aligned
+    window.addEventListener("themechange", () => {
+        requestAnimationFrame(() => {
+            measureSections();
+            updateScrollUI();
+        });
+    });
+
     const navLogo = document.querySelector(".logo");
     const navLogoMobile = document.querySelector(".logoMobile");
     [navLogo, navLogoMobile].forEach((element) => {
         if (!element) return;
-        element.addEventListener("click", () => scrollToSection(0));
+        element.addEventListener("click", () => {
+            closeMobileMenu();
+            scrollToSection(0);
+        });
     });
 
     measureSections();
     updateScrollUI();
 
 
-    // ----------WEATHER---------- 
-    const widget = document.getElementById('weatherWidget');
-    const icon = document.getElementById('weatherIcon');
-    const temp = document.getElementById('weatherTemp');
-    const city = document.getElementById('weatherCity');
+    // ----------WEATHER----------
+    const widget = document.getElementById("weatherWidget");
+    const icon = document.getElementById("weatherIcon");
+    const temp = document.getElementById("weatherTemp");
+    const city = document.getElementById("weatherCity");
+    const weatherApiKey = window.WEATHER_API_KEY;
+    const WEATHER_TIMEOUT_MS = 8000;
 
-    widget.classList.add('loading');
+    function showWeatherError() {
+        widget.classList.remove("loading");
+        widget.classList.add("error");
+    }
 
-    if (!navigator.geolocation) {
-        widget.classList.add('error');
+    if (!weatherApiKey || !navigator.geolocation) {
+        showWeatherError();
         return;
     }
+
+    widget.classList.add("loading");
 
     navigator.geolocation.getCurrentPosition(
         function (position) {
             const lat = position.coords.latitude;
             const lon = position.coords.longitude;
-            const apiKey = '2e9597cf8f66204efc94ce1f3bfd5b27';
+            const controller = new AbortController();
+            const timeout = setTimeout(
+                () => controller.abort(),
+                WEATHER_TIMEOUT_MS
+            );
 
-            fetch('https://api.openweathermap.org/data/2.5/weather?lat=' + lat + '&lon=' + lon + '&appid=' + apiKey + '&units=metric')
-                .then(function (res) { return res.json(); })
+            fetch(
+                "https://api.openweathermap.org/data/2.5/weather?lat=" +
+                    lat +
+                    "&lon=" +
+                    lon +
+                    "&appid=" +
+                    encodeURIComponent(weatherApiKey) +
+                    "&units=metric",
+                { signal: controller.signal }
+            )
+                .then(function (res) {
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    return res.json();
+                })
                 .then(function (data) {
                     const weatherCode = data.weather[0].icon;
                     const celsius = Math.round(data.main.temp);
-                    icon.src = 'https://openweathermap.org/img/wn/' + weatherCode + '@2x.png';
-                    temp.textContent = celsius + '°C';
-                    city.textContent = data.name.replace(/\s*(municipality|kommun)\s*/i, '');
+                    icon.src =
+                        "https://openweathermap.org/img/wn/" +
+                        weatherCode +
+                        "@2x.png";
+                    icon.alt =
+                        data.weather[0].description || "Current weather";
+                    temp.textContent = celsius + "°C";
+                    city.textContent = data.name.replace(
+                        /\s*(municipality|kommun)\s*/i,
+                        ""
+                    );
 
-                    widget.classList.remove('loading');
+                    widget.classList.remove("loading");
                 })
-                .catch(function () {
-                    widget.classList.add('error');
+                .catch(showWeatherError)
+                .finally(function () {
+                    clearTimeout(timeout);
                 });
         },
-        function () {
-            widget.classList.add('error');
-        }
+        showWeatherError
     );
 });
