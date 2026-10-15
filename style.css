@@ -57,7 +57,7 @@
 [data-theme="light"] #table-card,
 [data-theme="light"] .project-card,
 [data-theme="light"] .project-container,
-[data-theme="light"] .challenge-card,
+[data-theme="light"] .build-card,
 [data-theme="light"] .carousel-card,
 [data-theme="light"] .modal-content {
   background-image: none;
@@ -70,7 +70,7 @@
 [data-theme="light"] #table-card,
 [data-theme="light"] .project-card,
 [data-theme="light"] .project-container,
-[data-theme="light"] .challenge-card,
+[data-theme="light"] .build-card,
 [data-theme="light"] .carousel-card,
 [data-theme="light"] .contact-card,
 [data-theme="light"] .modal-content {
@@ -80,9 +80,18 @@
   --accent-text: rgb(0, 84, 140);
 }
 
-/* The dark code block inside the white challenge card keeps light text. */
+/* The dark code block inside the white build card keeps light text. */
 [data-theme="light"] .code-block {
   color: rgb(216, 228, 240);
+}
+
+/* API demo status needs darker ink on the white build card */
+[data-theme="light"] .build-demo-status.success {
+  color: #0b7a3b;
+}
+
+[data-theme="light"] .build-demo-status.error {
+  color: #b3261e;
 }
 
 /* Depth: soft shadows lift the white cards off the dark bands. */
@@ -104,7 +113,7 @@
 }
 
 /* Each section gets its own blue brightness (band-1 darkest -> band-6
-   lightest) so no two bands match; #Knowledge, #challenge and #Testimonial
+   lightest) so no two bands match; #Knowledge, #build and #Testimonial
    sit on the lighter end. */
 [data-theme="light"] #footer {
   background-image: none;
@@ -122,7 +131,7 @@
 }
 
 /* Blueprint grid */
-[data-theme="light"] #challenge {
+[data-theme="light"] #build {
   background-color: var(--band-4);
   background-image: linear-gradient(
       rgba(255, 255, 255, 0.14) 1px,
@@ -237,15 +246,6 @@
 /* Button over the contact photo keeps a bright fill for dark text */
 [data-theme="light"] .contact-card button {
   background-color: var(--fresh-sky);
-}
-
-/* Challenge result colours need darker ink on light backgrounds */
-[data-theme="light"] .run-output.pass {
-  color: #0b7a3b;
-}
-
-[data-theme="light"] .run-output.fail {
-  color: #b3261e;
 }
 
 /* SQL-themed editor fields were hard-coded dark */
@@ -1035,8 +1035,8 @@ fix a connection to projects later
   margin-bottom: 1rem;
 }
 
-/* ----------------Coding Challenges----------------- */
-#challenge {
+/* ----------------Behind the Build----------------- */
+#build {
   background-image: linear-gradient(
     to bottom right,
     var(--ink-blue),
@@ -1049,7 +1049,7 @@ fix a connection to projects later
   align-items: center;
 }
 
-.challenge-card {
+.build-card {
   width: min(94vw, 1050px);
   background-image: radial-gradient(var(--ink-blue), var(--baltic-blue));
   border: 2px solid var(--steel-blue);
@@ -1060,7 +1060,7 @@ fix a connection to projects later
   animation-timeline: view();
 }
 
-.challenge-title {
+.build-title {
   text-align: center;
   font-size: 2.5rem;
   color: var(--accent-text);
@@ -1068,106 +1068,134 @@ fix a connection to projects later
   margin-bottom: 1rem;
 }
 
-.challenge-desc {
+.build-intro {
   text-align: center;
   color: var(--text-color);
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
   letter-spacing: 0.5px;
+  line-height: 1.6;
 }
 
-.challenge-layout {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.challenge-list {
+.build-stats {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 460px;
-  overflow-y: auto;
-  padding-right: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
 }
 
-.challenge-item {
-  text-align: left;
+.build-stat {
   border: 1px solid var(--steel-blue);
-  border-radius: 0.75rem;
-  padding: 0.6rem 0.8rem;
-  cursor: pointer;
-  background: transparent;
-  color: var(--text-color);
+  border-radius: 2rem;
+  padding: 0.4rem 1rem;
   font-family: "Audiowide", sans-serif;
-  font-size: 0.8rem;
-  line-height: 1.3;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: var(--accent-text);
+  background: rgba(145, 224, 255, 0.06);
 }
 
-.challenge-item:hover {
+.build-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--steel-blue);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.build-tab {
+  font-family: "Audiowide", sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-color);
+  background: transparent;
+  border: 1px solid var(--steel-blue);
+  border-radius: 2rem;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease,
+    background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.build-tab:hover {
   border-color: var(--fresh-sky);
+  color: var(--accent-text);
 }
 
-.challenge-item.active {
+.build-tab[aria-selected="true"] {
   border-color: var(--fresh-sky);
-  background: rgba(145, 224, 255, 0.08);
-  box-shadow: 0 0 12px var(--fresh-sky);
+  color: var(--on-accent);
+  background-color: var(--fresh-sky);
+  box-shadow: 0 0 14px var(--fresh-sky);
 }
 
-.challenge-name {
+.build-tab:focus-visible {
+  outline: 2px solid var(--fresh-sky);
+  outline-offset: 2px;
+}
+
+.build-panel[hidden] {
+  display: none;
+}
+
+.build-panel-title {
   color: var(--accent-text);
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
 }
 
-.challenge-prompt {
+.build-lead {
   color: var(--text-color);
-  margin-bottom: 1rem;
-  line-height: 1.5;
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
 }
 
-.editor-label {
-  display: block;
+.build-points {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 1.5rem;
+}
+
+.build-point {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.build-tag {
+  font-family: "Audiowide", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
   color: var(--accent-text);
+  border-left: 3px solid var(--fresh-sky);
+  padding-left: 0.6rem;
 }
 
-.code-editor {
-  width: 100%;
-  min-height: 230px;
-  margin-top: 0.5rem;
-  padding: 1rem;
-  background-color: #0d1117;
-  color: #d6e2f0;
-  border: 1px solid var(--steel-blue);
-  border-radius: 0.75rem;
-  font-family: "Consolas", "Courier New", monospace;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  tab-size: 4;
-  white-space: pre;
-  overflow: auto;
-  resize: vertical;
+.build-point dd {
+  margin: 0;
+  color: var(--text-color);
+  line-height: 1.55;
 }
 
-.code-editor:focus {
-  outline: none;
-  border-color: var(--fresh-sky);
-  box-shadow: 0 0 12px var(--fresh-sky);
-}
-
-.challenge-actions {
+.build-demo {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--steel-blue);
 }
 
-.challenge-btn {
+.build-btn {
   border-radius: 2rem;
   padding: 0.5rem 1.5rem;
   font-family: "Audiowide", sans-serif;
+  font-size: 0.85rem;
   background-color: var(--fresh-sky);
   color: var(--on-accent);
   border: 1px solid var(--fresh-sky);
@@ -1175,49 +1203,38 @@ fix a connection to projects later
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.challenge-btn:hover {
+.build-btn:hover {
   transform: scale(1.05);
   box-shadow: 0 0 18px var(--fresh-sky);
 }
 
-.challenge-btn:disabled {
+.build-btn:disabled {
   opacity: 0.6;
   cursor: wait;
   transform: none;
 }
 
-.challenge-btn.ghost {
+.build-btn.ghost {
   background-color: transparent;
   color: var(--accent-text);
 }
 
-.run-output {
-  margin-top: 1rem;
-  border-radius: 0.75rem;
-  padding: 1rem;
+.build-demo-status {
   font-family: "Consolas", "Courier New", monospace;
   font-size: 0.9rem;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.run-output.info {
-  border: 1px solid var(--steel-blue);
   color: var(--text-color);
-  background: rgba(145, 224, 255, 0.06);
 }
 
-.run-output.pass {
-  border: 1px solid #2ecc71;
+.build-demo-status.loading {
+  color: var(--accent-text);
+}
+
+.build-demo-status.success {
   color: #7cffb2;
-  background: rgba(46, 204, 113, 0.1);
 }
 
-.run-output.fail {
-  border: 1px solid #e74c3c;
+.build-demo-status.error {
   color: #ff9a95;
-  background: rgba(231, 76, 60, 0.1);
 }
 
 .code-block {
@@ -1238,32 +1255,18 @@ fix a connection to projects later
   font-family: inherit;
 }
 
-.code-block.solution {
-  margin-top: 1.5rem;
-}
-
-.code-block.hidden,
-.run-output.hidden {
+.code-block.hidden {
   display: none;
 }
 
 @media (max-width: 768px) {
-  .challenge-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .challenge-list {
-    max-height: none;
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .challenge-item {
-    flex: 1 1 140px;
-  }
-
-  .challenge-card {
+  .build-card {
     padding: 1.5rem;
+  }
+
+  .build-point {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 }
 
@@ -2206,7 +2209,7 @@ textarea:focus-visible,
 #about,
 #Knowledge,
 #projects,
-#challenge,
+#build,
 #Testimonial,
 #contact {
   scroll-margin-top: var(--nav-height);

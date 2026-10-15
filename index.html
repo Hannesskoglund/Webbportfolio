@@ -6,7 +6,7 @@
     <title>Hannes Skoglund — Fullstack Developer .NET</title>
     <meta
       name="description"
-      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Explore projects, skills, and interactive C# coding challenges."
+      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Explore projects, skills, and an interactive look behind the build."
     />
     <meta name="author" content="Hannes Skoglund" />
     <meta name="theme-color" content="#0585ca" />
@@ -14,19 +14,16 @@
     <meta property="og:title" content="Hannes Skoglund — Fullstack Developer .NET" />
     <meta
       property="og:description"
-      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Projects, skills, and interactive C# coding challenges."
+      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Projects, skills, and an interactive look behind the build."
     />
     <meta property="og:image" content="Images/About-Me-Image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Hannes Skoglund — Fullstack Developer .NET" />
     <meta
       name="twitter:description"
-      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Projects, skills, and interactive C# coding challenges."
+      content="Portfolio of Hannes Skoglund, a fullstack .NET developer based in Gothenburg. Projects, skills, and an interactive look behind the build."
     />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230585ca'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"
-    />
+    <link rel="icon" type="image/svg+xml" href="Images/favicon.svg">
     <script>
       (function () {
         var theme = localStorage.getItem("theme") || "dark";
@@ -65,7 +62,7 @@
           </li>
           <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
           <li>
-            <a href="#challenge" data-i18n="nav.challenge">Challenge</a>
+            <a href="#build" data-i18n="nav.build">The Build</a>
           </li>
           <li>
             <a href="#Testimonial" data-i18n="nav.testimonial">Testimonial</a>
@@ -408,7 +405,10 @@
                 I had not worked with before, such as display grid and flex.
               </p>
               <div class="btn-container">
-                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                <a
+                href="https://hannesskoglund.github.io/Zoo-App/"
+                target="_blank"
+                 class="project-btn" data-i18n="project.btn.demo"
                   >Live Demo</a
                 >
                 <a
@@ -614,85 +614,533 @@
         </div>
       </div>
     </div>
-    <!-- ----------------CODING CHALLENGES----------------- -->
-    <div id="challenge">
-      <div class="challenge-card">
-        <h2 class="challenge-title" data-i18n="challenge.title">
-          Coding Challenges
-        </h2>
-        <p class="challenge-desc" data-i18n="challenge.desc">
-          Pick a challenge, write your C# solution and hit Run. Your code is
-          compiled and executed on the server through the Compiler Explorer API,
-          so there is nothing to install.
+    <!-- ----------------BEHIND THE BUILD----------------- -->
+    <div id="build">
+      <div class="build-card">
+        <h2 class="build-title" data-i18n="build.title">Behind the Build</h2>
+        <p class="build-intro" data-i18n="build.intro">
+          This portfolio is the project. Here is how each section was designed
+          and built - the decisions and the code behind what you can see.
         </p>
 
-        <div class="challenge-layout">
-          <aside
-            class="challenge-list"
-            id="challengeList"
-            aria-label="Challenges"
-          ></aside>
+        <ul class="build-stats">
+          <li class="build-stat" data-i18n="build.stat.none">0 dependencies</li>
+          <li class="build-stat" data-i18n="build.stat.responsive">Responsive</li>
+          <li class="build-stat" data-i18n="build.stat.vanilla">Vanilla JS</li>
+          <li class="build-stat" data-i18n="build.stat.a11y">Accessible</li>
+        </ul>
 
-          <div class="challenge-work">
-            <h3 class="challenge-name" id="challengeName"></h3>
-            <p class="challenge-prompt" id="challengePrompt"></p>
+        <div class="build-tabs" role="tablist" aria-label="Behind the build">
+          <button
+            class="build-tab"
+            id="build-tab-0"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="build-panel-0"
+            tabindex="0"
+            data-i18n="build.t1.tab"
+          >
+            Hero
+          </button>
+          <button
+            class="build-tab"
+            id="build-tab-1"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="build-panel-1"
+            tabindex="-1"
+            data-i18n="build.t2.tab"
+          >
+            Navbar
+          </button>
+          <button
+            class="build-tab"
+            id="build-tab-2"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="build-panel-2"
+            tabindex="-1"
+            data-i18n="build.t3.tab"
+          >
+            Design system
+          </button>
+          <button
+            class="build-tab"
+            id="build-tab-3"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="build-panel-3"
+            tabindex="-1"
+            data-i18n="build.t4.tab"
+          >
+            Knowledge
+          </button>
+          <button
+            class="build-tab"
+            id="build-tab-4"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="build-panel-4"
+            tabindex="-1"
+            data-i18n="build.t5.tab"
+          >
+            Carousel
+          </button>
+          <button
+            class="build-tab"
+            id="build-tab-5"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="build-panel-5"
+            tabindex="-1"
+            data-i18n="build.t6.tab"
+          >
+            Contact
+          </button>
+          <button
+            class="build-tab"
+            id="build-tab-6"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="build-panel-6"
+            tabindex="-1"
+            data-i18n="build.t7.tab"
+          >
+            Live data
+          </button>
+        </div>
 
-            <label
-              class="editor-label"
-              for="codeEditor"
-              data-i18n="challenge.editorLabel"
-            >
-              Your solution
-            </label>
-            <textarea
-              id="codeEditor"
-              class="code-editor"
-              spellcheck="false"
-              autocomplete="off"
-              autocorrect="off"
-              autocapitalize="off"
-              wrap="off"
-            ></textarea>
+        <div class="build-panels">
+          <section
+            class="build-panel"
+            id="build-panel-0"
+            role="tabpanel"
+            aria-labelledby="build-tab-0"
+            tabindex="0"
+          >
+            <h3 class="build-panel-title" data-i18n="build.t1.title">
+              Responsive hero with art direction
+            </h3>
+            <p class="build-lead" data-i18n="build.t1.lead">
+              One hero, three background images, chosen by screen size.
+            </p>
+            <dl class="build-points">
+              <div class="build-point">
+                <dt class="build-tag build-tag-problem" data-i18n="build.tag.problem">
+                  Problem
+                </dt>
+                <dd data-i18n="build.t1.problem">
+                  A single hero image looks wrong on phones and tablets - either
+                  awkwardly cropped or too heavy to load.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-approach" data-i18n="build.tag.approach">
+                  Approach
+                </dt>
+                <dd data-i18n="build.t1.approach">
+                  Media queries swap in a desktop, tablet and phone background,
+                  fixed in place with cover sizing and a parallax feel.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-tradeoff" data-i18n="build.tag.tradeoff">
+                  Trade-off
+                </dt>
+                <dd data-i18n="build.t1.tradeoff">
+                  Three images to produce and maintain, in exchange for a
+                  background that fits every device.
+                </dd>
+              </div>
+            </dl>
+            <pre class="code-block"><code>#hero {
+  background-image: url(Background.Hero-Desktop.png);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
 
-            <div class="challenge-actions">
+@media (min-width: 768px) and (max-width: 1024px) {
+  #hero { background-image: url(Background.Hero-Ipad.png); }
+}
+
+@media (max-width: 767px) {
+  #hero { background-image: url(Background.HeroPhone.png); }
+}</code></pre>
+          </section>
+
+          <section
+            class="build-panel"
+            id="build-panel-1"
+            role="tabpanel"
+            aria-labelledby="build-tab-1"
+            tabindex="0"
+            hidden
+          >
+            <h3 class="build-panel-title" data-i18n="build.t2.title">
+              Sticky navbar and mobile menu
+            </h3>
+            <p class="build-lead" data-i18n="build.t2.lead">
+              Navigation that always stays in reach and collapses into a
+              hamburger on small screens.
+            </p>
+            <dl class="build-points">
+              <div class="build-point">
+                <dt class="build-tag build-tag-problem" data-i18n="build.tag.problem">
+                  Problem
+                </dt>
+                <dd data-i18n="build.t2.problem">
+                  Long pages need navigation that is always available, without
+                  pulling in a menu library.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-approach" data-i18n="build.tag.approach">
+                  Approach
+                </dt>
+                <dd data-i18n="build.t2.approach">
+                  A sticky bar plus a checkbox-driven hamburger toggle the menu
+                  on small screens with no JavaScript.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-tradeoff" data-i18n="build.tag.tradeoff">
+                  Trade-off
+                </dt>
+                <dd data-i18n="build.t2.tradeoff">
+                  The checkbox pattern keeps it dependency-free, but needs
+                  careful focus and layout handling.
+                </dd>
+              </div>
+            </dl>
+            <pre class="code-block"><code>.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Hamburger with no JavaScript */
+.navbar input[type="checkbox"],
+.navbar .hamburger-lines {
+  display: none;
+}
+
+.navbar input[type="checkbox"]:checked ~ .menu-items {
+  transform: translateX(0);
+}</code></pre>
+          </section>
+
+          <section
+            class="build-panel"
+            id="build-panel-2"
+            role="tabpanel"
+            aria-labelledby="build-tab-2"
+            tabindex="0"
+            hidden
+          >
+            <h3 class="build-panel-title" data-i18n="build.t3.title">
+              A palette held together by CSS variables
+            </h3>
+            <p class="build-lead" data-i18n="build.t3.lead">
+              One set of custom properties drives the colours across the whole
+              site.
+            </p>
+            <dl class="build-points">
+              <div class="build-point">
+                <dt class="build-tag build-tag-problem" data-i18n="build.tag.problem">
+                  Problem
+                </dt>
+                <dd data-i18n="build.t3.problem">
+                  Hard-coded colours drift, and the same blue slowly turns into
+                  five slightly different shades.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-approach" data-i18n="build.tag.approach">
+                  Approach
+                </dt>
+                <dd data-i18n="build.t3.approach">
+                  The palette lives in :root as custom properties - ink, baltic,
+                  deep space, steel and fresh sky - and sections reference them.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-tradeoff" data-i18n="build.tag.tradeoff">
+                  Trade-off
+                </dt>
+                <dd data-i18n="build.t3.tradeoff">
+                  A little indirection to read, but restyling the whole site
+                  becomes a change in one place.
+                </dd>
+              </div>
+            </dl>
+            <pre class="code-block"><code>:root {
+  --ink-blue: rgb(5, 25, 35);
+  --baltic-blue: rgb(0, 100, 148);
+  --deep-space-blue: rgb(0, 53, 84);
+  --steel-blue: rgb(5, 130, 202);
+  --fresh-sky: rgb(0, 166, 251);
+  --text-color: rgb(255, 255, 255);
+}</code></pre>
+          </section>
+
+          <section
+            class="build-panel"
+            id="build-panel-3"
+            role="tabpanel"
+            aria-labelledby="build-tab-3"
+            tabindex="0"
+            hidden
+          >
+            <h3 class="build-panel-title" data-i18n="build.t4.title">
+              Skills table with a hover tooltip
+            </h3>
+            <p class="build-lead" data-i18n="build.t4.lead">
+              Skills and experience in a table, with a tooltip explaining what
+              each level means.
+            </p>
+            <dl class="build-points">
+              <div class="build-point">
+                <dt class="build-tag build-tag-problem" data-i18n="build.tag.problem">
+                  Problem
+                </dt>
+                <dd data-i18n="build.t4.problem">
+                  A plain table of skill levels leaves visitors guessing what
+                  "Intermediate" actually means.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-approach" data-i18n="build.tag.approach">
+                  Approach
+                </dt>
+                <dd data-i18n="build.t4.approach">
+                  Each level has a hidden tooltip, revealed on hover or focus and
+                  positioned from its own cell - no JavaScript.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-tradeoff" data-i18n="build.tag.tradeoff">
+                  Trade-off
+                </dt>
+                <dd data-i18n="build.t4.tradeoff">
+                  Pure CSS keeps it light, but the tooltip needs its own
+                  responsive placement on small screens.
+                </dd>
+              </div>
+            </dl>
+            <pre class="code-block"><code>td.diff {
+  position: relative;
+}
+
+.diff-tip {
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  width: 250px;
+  transition: opacity 0.2s ease;
+}
+
+td.diff:hover .diff-tip,
+td.diff:focus-within .diff-tip {
+  visibility: visible;
+  opacity: 1;
+}</code></pre>
+          </section>
+
+          <section
+            class="build-panel"
+            id="build-panel-4"
+            role="tabpanel"
+            aria-labelledby="build-tab-4"
+            tabindex="0"
+            hidden
+          >
+            <h3 class="build-panel-title" data-i18n="build.t5.title">
+              Scroll-driven testimonial carousel
+            </h3>
+            <p class="build-lead" data-i18n="build.t5.lead">
+              Testimonials slide sideways as the page scrolls, tying motion to
+              scroll position.
+            </p>
+            <dl class="build-points">
+              <div class="build-point">
+                <dt class="build-tag build-tag-problem" data-i18n="build.tag.problem">
+                  Problem
+                </dt>
+                <dd data-i18n="build.t5.problem">
+                  A row of testimonials either overflows off-screen or needs a
+                  bulky slider plugin.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-approach" data-i18n="build.tag.approach">
+                  Approach
+                </dt>
+                <dd data-i18n="build.t5.approach">
+                  The section is made as tall as the track is wide, and each tick
+                  of scroll moves the track by the same fraction.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-tradeoff" data-i18n="build.tag.tradeoff">
+                  Trade-off
+                </dt>
+                <dd data-i18n="build.t5.tradeoff">
+                  It couples the section height to the content width, but gives
+                  smooth, dependency-free motion.
+                </dd>
+              </div>
+            </dl>
+            <pre class="code-block"><code>window.addEventListener("scroll", function () {
+  const box = section.getBoundingClientRect();
+  const scrollRoom = section.offsetHeight - window.innerHeight;
+  if (box.top &lt;= 0 &amp;&amp; box.top &gt; -scrollRoom) {
+    const p = Math.abs(box.top) / scrollRoom;
+    track.style.transform = "translateX(-" + p * getMaxMove() + "px)";
+  }
+});</code></pre>
+          </section>
+
+          <section
+            class="build-panel"
+            id="build-panel-5"
+            role="tabpanel"
+            aria-labelledby="build-tab-5"
+            tabindex="0"
+            hidden
+          >
+            <h3 class="build-panel-title" data-i18n="build.t6.title">
+              Modal contact form and validation
+            </h3>
+            <p class="build-lead" data-i18n="build.t6.lead">
+              A contact form in a modal, closed with Escape or a backdrop click,
+              validated with HTML patterns.
+            </p>
+            <dl class="build-points">
+              <div class="build-point">
+                <dt class="build-tag build-tag-problem" data-i18n="build.tag.problem">
+                  Problem
+                </dt>
+                <dd data-i18n="build.t6.problem">
+                  Contact forms are easy to submit by accident, or with a name or
+                  email that was never valid.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-approach" data-i18n="build.tag.approach">
+                  Approach
+                </dt>
+                <dd data-i18n="build.t6.approach">
+                  The modal locks background scroll and closes on Escape or
+                  backdrop click, while the form validates name and email with
+                  pattern rules.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-tradeoff" data-i18n="build.tag.tradeoff">
+                  Trade-off
+                </dt>
+                <dd data-i18n="build.t6.tradeoff">
+                  Native validation is instant and free, but each rule needs a
+                  title so the message is clear.
+                </dd>
+              </div>
+            </dl>
+            <pre class="code-block"><code>document.addEventListener("keydown", (e) =&gt; {
+  if (e.key === "Escape" &amp;&amp; modal.classList.contains("active")) {
+    modal.classList.remove("active");
+    document.body.style.overflow = "";
+  }
+});</code></pre>
+          </section>
+
+          <section
+            class="build-panel"
+            id="build-panel-6"
+            role="tabpanel"
+            aria-labelledby="build-tab-6"
+            tabindex="0"
+            hidden
+          >
+            <h3 class="build-panel-title" data-i18n="build.t7.title">
+              Live weather from an API
+            </h3>
+            <p class="build-lead" data-i18n="build.t7.lead">
+              Ask for your location, then show your local weather - with clean
+              loading and error states.
+            </p>
+            <dl class="build-points">
+              <div class="build-point">
+                <dt class="build-tag build-tag-problem" data-i18n="build.tag.problem">
+                  Problem
+                </dt>
+                <dd data-i18n="build.t7.problem">
+                  Third-party APIs are slow or go down, and a broken widget ruins
+                  an otherwise polished page.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-approach" data-i18n="build.tag.approach">
+                  Approach
+                </dt>
+                <dd data-i18n="build.t7.approach">
+                  Geolocation feeds the OpenWeather API, with its own loading and
+                  error states and tidied-up city names.
+                </dd>
+              </div>
+              <div class="build-point">
+                <dt class="build-tag build-tag-tradeoff" data-i18n="build.tag.tradeoff">
+                  Trade-off
+                </dt>
+                <dd data-i18n="build.t7.tradeoff">
+                  It needs location permission and an API key, but turns a static
+                  footer into something live.
+                </dd>
+              </div>
+            </dl>
+            <pre class="code-block"><code>if (!navigator.geolocation) {
+  widget.classList.add("error");
+  return;
+}
+
+navigator.geolocation.getCurrentPosition(
+  function (position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    fetch(endpoint + "&amp;lat=" + lat + "&amp;lon=" + lon)
+      .then((res) =&gt; res.json())
+      .then((data) =&gt; {
+        temp.textContent = Math.round(data.main.temp) + "°C";
+        widget.classList.remove("loading");
+      })
+      .catch(() =&gt; widget.classList.add("error"));
+  },
+  () =&gt; widget.classList.add("error")
+);</code></pre>
+            <div class="build-demo">
               <button
-                id="runCode"
-                class="challenge-btn"
+                class="build-btn"
                 type="button"
-                data-i18n="challenge.run"
+                id="buildApiRun"
+                data-i18n="build.demo.apiRun"
               >
-                Run code
+                Try it
               </button>
-              <button
-                id="resetCode"
-                class="challenge-btn ghost"
-                type="button"
-                data-i18n="challenge.reset"
-              >
-                Reset
-              </button>
-              <button
-                id="showSolution"
-                class="challenge-btn ghost"
-                type="button"
-                data-i18n="challenge.showSolution"
-              >
-                Show solution
-              </button>
+              <span
+                class="build-demo-status"
+                id="buildApiStatus"
+                role="status"
+                aria-live="polite"
+              ></span>
             </div>
-
-            <div
-              id="runOutput"
-              class="run-output hidden"
-              role="status"
-              aria-live="polite"
-            ></div>
-
-            <pre
-              id="solutionBlock"
-              class="code-block solution hidden"
-            ><code></code></pre>
-          </div>
+          </section>
         </div>
       </div>
     </div>

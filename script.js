@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
             "nav.about": "About",
             "nav.knowledge": "Knowledge",
             "nav.projects": "Projects",
-            "nav.challenge": "Challenge",
+            "nav.build": "The Build",
             "nav.testimonial": "Testimonial",
             "nav.contact": "Contact",
             "hero.role": "Fullstack Developer .NET",
@@ -120,34 +120,98 @@ document.addEventListener("DOMContentLoaded", () => {
             "form.err.message": "Please enter a message.",
             "form.topicLabel": "Topic",
             "topic.general": "General",
-            "challenge.title": "Coding Challenges",
-            "challenge.desc":
-                "Pick a challenge, write your C# solution and hit Run. Your code is compiled and executed on the server through the Compiler Explorer API, so there is nothing to install.",
-            "challenge.editorLabel": "Your solution",
-            "challenge.run": "Run code",
-            "challenge.reset": "Reset",
-            "challenge.showSolution": "Show solution",
-            "challenge.hideSolution": "Hide solution",
-            "challenge.running": "Compiling and running your code...",
-            "challenge.pass":
-                "Correct! Your solution passes all the test cases.",
-            "challenge.fail":
-                "Not quite yet. Your output did not match the expected result.",
-            "challenge.compileError": "Your code did not compile:",
-            "challenge.expected": "Expected output:",
-            "challenge.got": "Your output:",
-            "challenge.noOutput": "(no output)",
-            "challenge.serviceError":
-                "The code service could not be reached right now. Please try again in a moment.",
-            "challenge.timeout":
-                "The code took too long to run. Please try a cleaner, smaller solution.",
+            "build.title": "Behind the Build",
+            "build.intro":
+                "This portfolio is the project. Here is how each section was designed and built - the decisions and the code behind what you can see.",
+            "build.stat.none": "0 dependencies",
+            "build.stat.responsive": "Responsive",
+            "build.stat.vanilla": "Vanilla JS",
+            "build.stat.a11y": "Accessible",
+            "build.t1.tab": "Hero",
+            "build.t1.title": "Responsive hero with art direction",
+            "build.t1.lead":
+                "One hero, three background images, chosen by screen size.",
+            "build.t1.problem":
+                "A single hero image looks wrong on phones and tablets - either awkwardly cropped or too heavy to load.",
+            "build.t1.approach":
+                "Media queries swap in a desktop, tablet and phone background, fixed in place with cover sizing and a parallax feel.",
+            "build.t1.tradeoff":
+                "Three images to produce and maintain, in exchange for a background that fits every device.",
+            "build.t2.tab": "Navbar",
+            "build.t2.title": "Sticky navbar and mobile menu",
+            "build.t2.lead":
+                "Navigation that always stays in reach and collapses into a hamburger on small screens.",
+            "build.t2.problem":
+                "Long pages need navigation that is always available, without pulling in a menu library.",
+            "build.t2.approach":
+                "A sticky bar plus a checkbox-driven hamburger toggle the menu on small screens with no JavaScript.",
+            "build.t2.tradeoff":
+                "The checkbox pattern keeps it dependency-free, but needs careful focus and layout handling.",
+            "build.t3.tab": "Design system",
+            "build.t3.title": "A palette held together by CSS variables",
+            "build.t3.lead":
+                "One set of custom properties drives the colours across the whole site.",
+            "build.t3.problem":
+                "Hard-coded colours drift, and the same blue slowly turns into five slightly different shades.",
+            "build.t3.approach":
+                "The palette lives in :root as custom properties - ink, baltic, deep space, steel and fresh sky - and sections reference them.",
+            "build.t3.tradeoff":
+                "A little indirection to read, but restyling the whole site becomes a change in one place.",
+            "build.t4.tab": "Knowledge",
+            "build.t4.title": "Skills table with a hover tooltip",
+            "build.t4.lead":
+                "Skills and experience in a table, with a tooltip explaining what each level means.",
+            "build.t4.problem":
+                "A plain table of skill levels leaves visitors guessing what Intermediate actually means.",
+            "build.t4.approach":
+                "Each level has a hidden tooltip, revealed on hover or focus and positioned from its own cell - no JavaScript.",
+            "build.t4.tradeoff":
+                "Pure CSS keeps it light, but the tooltip needs its own responsive placement on small screens.",
+            "build.t5.tab": "Carousel",
+            "build.t5.title": "Scroll-driven testimonial carousel",
+            "build.t5.lead":
+                "Testimonials slide sideways as the page scrolls, tying motion to scroll position.",
+            "build.t5.problem":
+                "A row of testimonials either overflows off-screen or needs a bulky slider plugin.",
+            "build.t5.approach":
+                "The section is made as tall as the track is wide, and each tick of scroll moves the track by the same fraction.",
+            "build.t5.tradeoff":
+                "It couples the section height to the content width, but gives smooth, dependency-free motion.",
+            "build.t6.tab": "Contact",
+            "build.t6.title": "Modal contact form and validation",
+            "build.t6.lead":
+                "A contact form in a modal, closed with Escape or a backdrop click, validated with HTML patterns.",
+            "build.t6.problem":
+                "Contact forms are easy to submit by accident, or with a name or email that was never valid.",
+            "build.t6.approach":
+                "The modal locks background scroll and closes on Escape or backdrop click, while the form validates name and email with pattern rules.",
+            "build.t6.tradeoff":
+                "Native validation is instant and free, but each rule needs a title so the message is clear.",
+            "build.t7.tab": "Live data",
+            "build.t7.title": "Live weather from an API",
+            "build.t7.lead":
+                "Ask for your location, then show your local weather - with clean loading and error states.",
+            "build.t7.problem":
+                "Third-party APIs are slow or go down, and a broken widget ruins an otherwise polished page.",
+            "build.t7.approach":
+                "Geolocation feeds the OpenWeather API, with its own loading and error states and tidied-up city names.",
+            "build.t7.tradeoff":
+                "It needs location permission and an API key, but turns a static footer into something live.",
+            "build.tag.problem": "Problem",
+            "build.tag.approach": "Approach",
+            "build.tag.tradeoff": "Trade-off",
+            "build.demo.apiRun": "Try it",
+            "build.demo.apiLoading": "Contacting the weather service...",
+            "build.demo.apiSuccess": "Live data:",
+            "build.demo.apiError":
+                "Service unavailable - showing a safe fallback.",
         },
         sv: {
             "nav.home": "Hem",
             "nav.about": "Om mig",
             "nav.knowledge": "Kunskap",
             "nav.projects": "Projekt",
-            "nav.challenge": "Utmaning",
+            "nav.build": "Bygget",
             "nav.testimonial": "Omdömen",
             "nav.contact": "Kontakt",
             "hero.role": "Fullstackutvecklare .NET",
@@ -246,30 +310,93 @@ document.addEventListener("DOMContentLoaded", () => {
             "form.err.message": "Skriv ett meddelande.",
             "form.topicLabel": "Kategori",
             "topic.general": "Allmänt",
-            "challenge.title": "Kodutmaningar",
-            "challenge.desc":
-                "Välj en utmaning, skriv din C#-lösning och tryck på Kör. Din kod kompileras och körs på servern via Compiler Explorer-API:et, så du behöver inte installera något.",
-            "challenge.editorLabel": "Din lösning",
-            "challenge.run": "Kör koden",
-            "challenge.reset": "Återställ",
-            "challenge.showSolution": "Visa lösning",
-            "challenge.hideSolution": "Dölj lösning",
-            "challenge.running": "Kompilerar och kör din kod...",
-            "challenge.pass": "Rätt! Din lösning klarar alla testfall.",
-            "challenge.fail":
-                "Inte riktigt än. Din utdata matchade inte det förväntade resultatet.",
-            "challenge.compileError": "Din kod kompilerades inte:",
-            "challenge.expected": "Förväntad utdata:",
-            "challenge.got": "Din utdata:",
-            "challenge.noOutput": "(ingen utdata)",
-            "challenge.serviceError":
-                "Kodtjänsten kunde inte nås just nu. Försök igen om en liten stund.",
-            "challenge.timeout":
-                "Koden tog för lång tid att köra. Försök med en enklare, mindre lösning.",
+            "build.title": "Bakom kulisserna",
+            "build.intro":
+                "Den här portfolion är projektet. Här är hur varje sektion designades och byggdes - besluten och koden bakom det du ser.",
+            "build.stat.none": "0 beroenden",
+            "build.stat.responsive": "Responsiv",
+            "build.stat.vanilla": "Vanilla JS",
+            "build.stat.a11y": "Tillgänglig",
+            "build.t1.tab": "Hero",
+            "build.t1.title": "Responsiv hero med art direction",
+            "build.t1.lead":
+                "En hero, tre bakgrundsbilder, valda efter skärmstorlek.",
+            "build.t1.problem":
+                "En enda hero-bild ser fel ut på mobil och surfplatta - antingen felbeskuren eller för tung att ladda.",
+            "build.t1.approach":
+                "Media queries byter in en desktop-, surfplatte- och mobilbakgrund, fixerad på plats med cover och en parallax-känsla.",
+            "build.t1.tradeoff":
+                "Tre bilder att ta fram och underhålla, i utbyte mot en bakgrund som passar varje enhet.",
+            "build.t2.tab": "Navbar",
+            "build.t2.title": "Sticky navbar och mobilmeny",
+            "build.t2.lead":
+                "Navigering som alltid är inom räckhåll och fälls ihop till en hamburgare på små skärmar.",
+            "build.t2.problem":
+                "Långa sidor behöver navigering som alltid finns tillgänglig, utan att dra in ett menybibliotek.",
+            "build.t2.approach":
+                "En sticky meny plus en checkbox-styrd hamburgare växlar menyn på små skärmar helt utan JavaScript.",
+            "build.t2.tradeoff":
+                "Checkbox-mönstret håller det beroendefritt, men kräver omsorg om fokus och layout.",
+            "build.t3.tab": "Designsystem",
+            "build.t3.title": "En palett som hålls ihop av CSS-variabler",
+            "build.t3.lead":
+                "En uppsättning anpassade egenskaper styr färgerna över hela sidan.",
+            "build.t3.problem":
+                "Hårdkodade färger driver isär, och samma blå blir sakta fem olika nyanser.",
+            "build.t3.approach":
+                "Paletten bor i :root som anpassade egenskaper - ink, baltic, deep space, steel och fresh sky - och sektionerna refererar till dem.",
+            "build.t3.tradeoff":
+                "Lite indirektion att läsa, men att göra om hela sidans stil blir en ändring på ett ställe.",
+            "build.t4.tab": "Kunskap",
+            "build.t4.title": "Kompetenstabell med hover-tooltip",
+            "build.t4.lead":
+                "Kompetenser och erfarenhet i en tabell, med en tooltip som förklarar varje nivå.",
+            "build.t4.problem":
+                "En vanlig tabell över nivåer lämnar besökaren att gissa vad Intermediate egentligen betyder.",
+            "build.t4.approach":
+                "Varje nivå har en dold tooltip som visas vid hover eller fokus och positioneras från sin egen cell - utan JavaScript.",
+            "build.t4.tradeoff":
+                "Ren CSS håller det lätt, men tooltipen behöver egen responsiv placering på små skärmar.",
+            "build.t5.tab": "Karusell",
+            "build.t5.title": "Scrollstyrd karusell för omdömen",
+            "build.t5.lead":
+                "Omdömen glider i sidled medan sidan scrollas - rörelsen knyts till scrollpositionen.",
+            "build.t5.problem":
+                "En rad med omdömen hamnar antingen utanför skärmen eller kräver ett tungt slider-plugin.",
+            "build.t5.approach":
+                "Sektionen görs lika hög som spåret är brett, och varje scrolltick flyttar spåret med samma andel.",
+            "build.t5.tradeoff":
+                "Det kopplar sektionens höjd till innehållets bredd, men ger mjuk, beroendefri rörelse.",
+            "build.t6.tab": "Kontakt",
+            "build.t6.title": "Kontaktformulär i modal med validering",
+            "build.t6.lead":
+                "Ett kontaktformulär i en modal, stängs med Escape eller klick på bakgrunden, validerat med HTML-mönster.",
+            "build.t6.problem":
+                "Kontaktformulär skickas lätt av misstag, eller med ett namn eller en e-post som aldrig var giltig.",
+            "build.t6.approach":
+                "Modalen låser bakgrundens scroll och stängs med Escape eller bakgrundsklick, medan formuläret validerar namn och e-post med pattern-regler.",
+            "build.t6.tradeoff":
+                "Inbyggd validering är direkt och gratis, men varje regel behöver en title så meddelandet blir tydligt.",
+            "build.t7.tab": "Live-data",
+            "build.t7.title": "Live-väder från ett API",
+            "build.t7.lead":
+                "Frågar efter din plats och visar ditt lokala väder - med tydliga lägen för laddning och fel.",
+            "build.t7.problem":
+                "Tredjeparts-API:er är långsamma eller nere, och en trasig widget förstör en i övrigt polerad sida.",
+            "build.t7.approach":
+                "Geolocation matar OpenWeather-API:et, med egna lägen för laddning och fel och städade stadsnamn.",
+            "build.t7.tradeoff":
+                "Det kräver platsbehörighet och en API-nyckel, men gör en statisk sidfot levande.",
+            "build.tag.problem": "Problem",
+            "build.tag.approach": "Tillvägagångssätt",
+            "build.tag.tradeoff": "Avvägning",
+            "build.demo.apiRun": "Testa",
+            "build.demo.apiLoading": "Kontaktar vädertjänsten...",
+            "build.demo.apiSuccess": "Live-data:",
+            "build.demo.apiError":
+                "Tjänsten är otillgänglig - visar en säker fallback.",
         },
     };
-
-    let challengesReady = false;
 
     function applyLanguage(lang) {
         const dict = translations[lang] || translations.en;
@@ -299,10 +426,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const svOption = langToggle.querySelector(".lang-sv");
         enOption.classList.toggle("active", lang === "en");
         svOption.classList.toggle("active", lang === "sv");
-
-        if (challengesReady) {
-            updateChallengeLanguage();
-        }
 
         localStorage.setItem("lang", lang);
     }
@@ -509,651 +632,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    // ----------CODING CHALLENGES (write C#, run + check)----------
-    const GODBOLT_ENDPOINT =
-        "https://godbolt.org/api/compiler/dotnet80csharpcoreclr/compile";
-
-    const challenges = [
-        {
-            name: { en: "1. Greet a user", sv: "1. Hälsa en användare" },
-            prompt: {
-                en: "Write a method that greets the user with Console.WriteLine(). The output must be: Hello, <name>!",
-                sv: "Skriv en metod som hälsar på användaren med Console.WriteLine(). Utdata ska vara: Hello, <name>!",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static void Greet(string name)
-    {
-        // TODO: print "Hello, <name>!"
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        Solution.Greet("World");
-        Solution.Greet("Hannes");
-    }
-}`,
-            expected: `Hello, World!
-Hello, Hannes!`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static void Greet(string name)
-    {
-        Console.WriteLine("Hello, " + name + "!");
-    }
-}`,
-        },
-        {
-            name: { en: "2. Sum of two numbers", sv: "2. Summan av två tal" },
-            prompt: {
-                en: "Write a method that returns the sum of two integer parameters.",
-                sv: "Skriv en metod som returnerar summan av två heltalsparametrar.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static int Sum(int a, int b)
-    {
-        // TODO: return the sum of a and b
-        return 0;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        System.Console.WriteLine(Solution.Sum(2, 3));
-        System.Console.WriteLine(Solution.Sum(-4, 10));
-        System.Console.WriteLine(Solution.Sum(0, 0));
-    }
-}`,
-            expected: `5
-6
-0`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static int Sum(int a, int b)
-    {
-        return a + b;
-    }
-}`,
-        },
-        {
-            name: { en: "3. Area of a circle", sv: "3. Area av en cirkel" },
-            prompt: {
-                en: "Write a method that returns the area of a circle given its radius, rounded to 2 decimals.",
-                sv: "Skriv en metod som returnerar arean av en cirkel utifrån radien, avrundat till 2 decimaler.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static double CircleArea(double radius)
-    {
-        // TODO: return the area rounded to 2 decimals
-        return 0;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        var culture = System.Globalization.CultureInfo.InvariantCulture;
-        System.Console.WriteLine(Solution.CircleArea(1).ToString("0.##", culture));
-        System.Console.WriteLine(Solution.CircleArea(2.5).ToString("0.##", culture));
-        System.Console.WriteLine(Solution.CircleArea(3).ToString("0.##", culture));
-    }
-}`,
-            expected: `3.14
-19.63
-28.27`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static double CircleArea(double radius)
-    {
-        return Math.Round(Math.PI * radius * radius, 2);
-    }
-}`,
-        },
-        {
-            name: { en: "4. Even or odd", sv: "4. Jämnt eller udda" },
-            prompt: {
-                en: "Write a method that returns true if a number is even, otherwise false.",
-                sv: "Skriv en metod som returnerar true om ett tal är jämnt, annars false.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static bool IsEven(int number)
-    {
-        // TODO: return true when number is even
-        return false;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        System.Console.WriteLine(Solution.IsEven(4));
-        System.Console.WriteLine(Solution.IsEven(7));
-        System.Console.WriteLine(Solution.IsEven(0));
-    }
-}`,
-            expected: `True
-False
-True`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static bool IsEven(int number)
-    {
-        return number % 2 == 0;
-    }
-}`,
-        },
-        {
-            name: { en: "5. The larger number", sv: "5. Det största talet" },
-            prompt: {
-                en: "Write a method that returns the larger of two numbers.",
-                sv: "Skriv en metod som returnerar det största av två tal.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static int Larger(int a, int b)
-    {
-        // TODO: return the larger number
-        return 0;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        System.Console.WriteLine(Solution.Larger(3, 9));
-        System.Console.WriteLine(Solution.Larger(15, 2));
-        System.Console.WriteLine(Solution.Larger(7, 7));
-    }
-}`,
-            expected: `9
-15
-7`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static int Larger(int a, int b)
-    {
-        return a > b ? a : b;
-    }
-}`,
-        },
-        {
-            name: { en: "6. Palindrome check", sv: "6. Palindromkontroll" },
-            prompt: {
-                en: "Write a method that checks if a word is a palindrome (reads the same forwards and backwards).",
-                sv: "Skriv en metod som kontrollerar om ett ord är ett palindrom (läses likadant framifrån och bakifrån).",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static bool IsPalindrome(string word)
-    {
-        // TODO: return true when the word is a palindrome
-        return false;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        System.Console.WriteLine(Solution.IsPalindrome("racecar"));
-        System.Console.WriteLine(Solution.IsPalindrome("hello"));
-        System.Console.WriteLine(Solution.IsPalindrome("level"));
-    }
-}`,
-            expected: `True
-False
-True`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static bool IsPalindrome(string word)
-    {
-        int i = 0;
-        int j = word.Length - 1;
-        while (i < j)
-        {
-            if (word[i] != word[j]) return false;
-            i++;
-            j--;
-        }
-        return true;
-    }
-}`,
-        },
-        {
-            name: { en: "7. Sum of an array", sv: "7. Summan av en array" },
-            prompt: {
-                en: "Write a method that returns the sum of every number in an int array.",
-                sv: "Skriv en metod som returnerar summan av alla tal i en int-array.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static int SumArray(int[] numbers)
-    {
-        // TODO: return the sum of all numbers
-        return 0;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        System.Console.WriteLine(Solution.SumArray(new int[] { 1, 2, 3, 4 }));
-        System.Console.WriteLine(Solution.SumArray(new int[] { }));
-        System.Console.WriteLine(Solution.SumArray(new int[] { -1, 5, 2 }));
-    }
-}`,
-            expected: `10
-0
-6`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static int SumArray(int[] numbers)
-    {
-        int sum = 0;
-        foreach (int number in numbers)
-        {
-            sum += number;
-        }
-        return sum;
-    }
-}`,
-        },
-        {
-            name: { en: "8. Average of an array", sv: "8. Medelvärdet av en array" },
-            prompt: {
-                en: "Write a method that returns the average of an int array.",
-                sv: "Skriv en metod som returnerar medelvärdet av en int-array.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static double Average(int[] numbers)
-    {
-        // TODO: return the average value
-        return 0;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        var culture = System.Globalization.CultureInfo.InvariantCulture;
-        System.Console.WriteLine(Solution.Average(new int[] { 1, 2, 3, 4 }).ToString("0.##", culture));
-        System.Console.WriteLine(Solution.Average(new int[] { 10, 20, 30 }).ToString("0.##", culture));
-    }
-}`,
-            expected: `2.5
-20`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static double Average(int[] numbers)
-    {
-        if (numbers.Length == 0) return 0;
-        double sum = 0;
-        foreach (int number in numbers)
-        {
-            sum += number;
-        }
-        return sum / numbers.Length;
-    }
-}`,
-        },
-        {
-            name: { en: "9. Sort an array", sv: "9. Sortera en array" },
-            prompt: {
-                en: "Write a method that returns the array sorted in ascending order.",
-                sv: "Skriv en metod som returnerar arrayen sorterad i stigande ordning.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static int[] Sort(int[] numbers)
-    {
-        // TODO: return numbers sorted from smallest to largest
-        return numbers;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        System.Console.WriteLine(string.Join(", ", Solution.Sort(new int[] { 5, 2, 9, 1 })));
-        System.Console.WriteLine(string.Join(", ", Solution.Sort(new int[] { 3, 1, 2 })));
-    }
-}`,
-            expected: `1, 2, 5, 9
-1, 2, 3`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static int[] Sort(int[] numbers)
-    {
-        int[] copy = (int[])numbers.Clone();
-        Array.Sort(copy);
-        return copy;
-    }
-}`,
-        },
-        {
-            name: { en: "10. Power of a number", sv: "10. Potens av ett tal" },
-            prompt: {
-                en: "Write a method that returns a base number raised to an exponent.",
-                sv: "Skriv en metod som returnerar ett bastal upphöjt till en exponent.",
-            },
-            starter: `using System;
-
-public static class Solution
-{
-    public static double Power(double baseNumber, int exponent)
-    {
-        // TODO: return baseNumber raised to exponent
-        return 0;
-    }
-}`,
-            harness: `
-
-public static class __Runner
-{
-    public static void Main()
-    {
-        var culture = System.Globalization.CultureInfo.InvariantCulture;
-        System.Console.WriteLine(Solution.Power(2, 3).ToString("0.##", culture));
-        System.Console.WriteLine(Solution.Power(5, 0).ToString("0.##", culture));
-        System.Console.WriteLine(Solution.Power(2, 10).ToString("0.##", culture));
-    }
-}`,
-            expected: `8
-1
-1024`,
-            solution: `using System;
-
-public static class Solution
-{
-    public static double Power(double baseNumber, int exponent)
-    {
-        return Math.Pow(baseNumber, exponent);
-    }
-}`,
-        },
-    ];
-
-    const challengeList = document.getElementById("challengeList");
-    const challengeName = document.getElementById("challengeName");
-    const challengePrompt = document.getElementById("challengePrompt");
-    const codeEditor = document.getElementById("codeEditor");
-    const runCodeBtn = document.getElementById("runCode");
-    const resetCodeBtn = document.getElementById("resetCode");
-    const showSolutionBtn = document.getElementById("showSolution");
-    const runOutput = document.getElementById("runOutput");
-    const solutionBlock = document.getElementById("solutionBlock");
-
-    let activeIndex = 0;
-
-    function currentLang() {
-        return document.documentElement.getAttribute("lang") || "en";
-    }
-
-    function renderChallengeList() {
-        challengeList.innerHTML = "";
-        challenges.forEach((challenge, index) => {
-            const item = document.createElement("button");
-            item.type = "button";
-            item.className =
-                "challenge-item" + (index === activeIndex ? " active" : "");
-            item.textContent = challenge.name[currentLang()];
-            item.addEventListener("click", () => loadChallenge(index));
-            challengeList.appendChild(item);
-        });
-    }
-
-    function updateChallengeLanguage() {
-        renderChallengeList();
-        const challenge = challenges[activeIndex];
-        if (challenge) {
-            challengeName.textContent = challenge.name[currentLang()];
-            challengePrompt.textContent = challenge.prompt[currentLang()];
-        }
-        resetSolutionButton();
-    }
-
-    function resetSolutionButton() {
-        showSolutionBtn.setAttribute("data-i18n", "challenge.showSolution");
-        showSolutionBtn.textContent = t("challenge.showSolution");
-    }
-
-    function hideOutput() {
-        runOutput.className = "run-output hidden";
-        runOutput.textContent = "";
-    }
-
-    function showOutput(type, text) {
-        runOutput.className = "run-output " + type;
-        runOutput.textContent = text;
-    }
-
-    function loadChallenge(index) {
-        activeIndex = index;
-        const challenge = challenges[index];
-        codeEditor.value = challenge.starter;
-        challengeName.textContent = challenge.name[currentLang()];
-        challengePrompt.textContent = challenge.prompt[currentLang()];
-        solutionBlock.classList.add("hidden");
-        solutionBlock.querySelector("code").textContent = "";
-        resetSolutionButton();
-        hideOutput();
-        renderChallengeList();
-    }
-
-    function normalizeOutput(value) {
-        return (value || "")
-            .replace(/\r/g, "")
-            .split("\n")
-            .map((line) => line.replace(/\s+$/, ""))
-            .join("\n")
-            .trim();
-    }
-
-    const RUN_TIMEOUT_MS = 15000;
-    const resultCache = new Map();
-
-    async function executeCsharp(source) {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), RUN_TIMEOUT_MS);
-        let response;
-
-        try {
-            response = await fetch(GODBOLT_ENDPOINT, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    Accept: "application/json",
-                },
-                body: JSON.stringify({
-                    source: source,
-                    lang: "csharp",
-                    options: {
-                        userArguments: "",
-                        filters: { execute: true },
-                        compilerOptions: { executorRequest: true },
-                    },
-                }),
-                signal: controller.signal,
-            });
-        } finally {
-            clearTimeout(timeout);
-        }
-
-        if (!response.ok) {
-            throw new Error("HTTP " + response.status);
-        }
-
-        const data = await response.json();
-        const build = data.buildResult || {};
-        const join = (parts) => (parts || []).map((part) => part.text).join("\n");
-        const compileError = join(build.stderr);
-
-        if (build.code !== 0) {
-            return {
-                compiled: false,
-                error: compileError || "Compilation failed.",
-            };
-        }
-        if (!data.didExecute) {
-            return {
-                compiled: false,
-                error: compileError || "Execution failed.",
-            };
-        }
-        return { compiled: true, stdout: join(data.stdout) };
-    }
-
-    function setRunning(isRunning) {
-        runCodeBtn.disabled = isRunning;
-        resetCodeBtn.disabled = isRunning;
-        showSolutionBtn.disabled = isRunning;
-    }
-
-    async function runCurrentChallenge() {
-        const challenge = challenges[activeIndex];
-        const fullSource = codeEditor.value + "\n" + challenge.harness;
-        const cacheKey = activeIndex + "::" + fullSource;
-        setRunning(true);
-        showOutput("info", t("challenge.running"));
-
-        try {
-            let result = resultCache.get(cacheKey);
-            if (!result) {
-                result = await executeCsharp(fullSource);
-                resultCache.set(cacheKey, result);
-            }
-            if (!result.compiled) {
-                showOutput(
-                    "fail",
-                    t("challenge.compileError") + "\n\n" + result.error.trim()
-                );
-            } else if (
-                normalizeOutput(result.stdout) ===
-                normalizeOutput(challenge.expected)
-            ) {
-                showOutput("pass", t("challenge.pass"));
-            } else {
-                showOutput(
-                    "fail",
-                    t("challenge.fail") +
-                        "\n\n" +
-                        t("challenge.expected") +
-                        "\n" +
-                        challenge.expected +
-                        "\n\n" +
-                        t("challenge.got") +
-                        "\n" +
-                        (result.stdout.trim() || t("challenge.noOutput"))
-                );
-            }
-        } catch (error) {
-            const key =
-                error && error.name === "AbortError"
-                    ? "challenge.timeout"
-                    : "challenge.serviceError";
-            showOutput("info", t(key));
-        } finally {
-            setRunning(false);
-        }
-    }
-
-    runCodeBtn.addEventListener("click", runCurrentChallenge);
-
-    resetCodeBtn.addEventListener("click", () => {
-        codeEditor.value = challenges[activeIndex].starter;
-        hideOutput();
-    });
-
-    showSolutionBtn.addEventListener("click", () => {
-        const isHidden = solutionBlock.classList.toggle("hidden");
-        if (!isHidden) {
-            solutionBlock.querySelector("code").textContent =
-                challenges[activeIndex].solution;
-        }
-        const key = isHidden
-            ? "challenge.showSolution"
-            : "challenge.hideSolution";
-        showSolutionBtn.setAttribute("data-i18n", key);
-        showSolutionBtn.textContent = t(key);
-    });
-
-    codeEditor.addEventListener("keydown", (event) => {
-        if (event.key === "Tab") {
-            event.preventDefault();
-            const start = codeEditor.selectionStart;
-            const end = codeEditor.selectionEnd;
-            codeEditor.value =
-                codeEditor.value.substring(0, start) +
-                "    " +
-                codeEditor.value.substring(end);
-            codeEditor.selectionStart = codeEditor.selectionEnd = start + 4;
-        }
-    });
-
-    loadChallenge(0);
-    challengesReady = true;
-
-
     // ----------PROJECT FILTERS----------
     const filterLogos = document.querySelectorAll(".project-logos[data-filter]");
     const projectCards = document.querySelectorAll(".project-card");
@@ -1299,6 +777,107 @@ public static class Solution
 
     measureSections();
     updateScrollUI();
+
+
+    // ----------BEHIND THE BUILD (tabs + live demos)----------
+    const buildTablist = document.querySelector(".build-tabs");
+
+    if (buildTablist) {
+        const buildTabs = Array.from(
+            buildTablist.querySelectorAll(".build-tab")
+        );
+        const buildPanels = buildTabs.map((tab) =>
+            document.getElementById(tab.getAttribute("aria-controls"))
+        );
+
+        function selectBuildTab(index, focus) {
+            buildTabs.forEach((tab, i) => {
+                const selected = i === index;
+                tab.setAttribute("aria-selected", String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+                if (buildPanels[i]) buildPanels[i].hidden = !selected;
+            });
+            if (focus) buildTabs[index].focus();
+        }
+
+        buildTabs.forEach((tab, i) => {
+            tab.addEventListener("click", () => selectBuildTab(i, false));
+            tab.addEventListener("keydown", (event) => {
+                let target = null;
+                if (event.key === "ArrowRight") {
+                    target = (i + 1) % buildTabs.length;
+                } else if (event.key === "ArrowLeft") {
+                    target = (i - 1 + buildTabs.length) % buildTabs.length;
+                } else if (event.key === "Home") {
+                    target = 0;
+                } else if (event.key === "End") {
+                    target = buildTabs.length - 1;
+                }
+                if (target !== null) {
+                    event.preventDefault();
+                    selectBuildTab(target, true);
+                }
+            });
+        });
+
+        // Live API call with loading, success and error states.
+        const apiRunBtn = document.getElementById("buildApiRun");
+        const apiStatus = document.getElementById("buildApiStatus");
+
+        function setApiStatus(state, text) {
+            if (!apiStatus) return;
+            apiStatus.className = "build-demo-status " + state;
+            apiStatus.textContent = text;
+        }
+
+        if (apiRunBtn) {
+            apiRunBtn.addEventListener("click", () => {
+                const key = window.WEATHER_API_KEY;
+                if (!key) {
+                    setApiStatus("error", t("build.demo.apiError"));
+                    return;
+                }
+                setApiStatus("loading", t("build.demo.apiLoading"));
+                apiRunBtn.disabled = true;
+
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 8000);
+
+                fetch(
+                    "https://api.openweathermap.org/data/2.5/weather?q=Gothenburg&appid=" +
+                        encodeURIComponent(key) +
+                        "&units=metric",
+                    { signal: controller.signal }
+                )
+                    .then((res) => {
+                        if (!res.ok) throw new Error("HTTP " + res.status);
+                        return res.json();
+                    })
+                    .then((data) => {
+                        const celsius = Math.round(data.main.temp);
+                        const place = data.name.replace(
+                            /\s*(municipality|kommun)\s*/i,
+                            ""
+                        );
+                        setApiStatus(
+                            "success",
+                            t("build.demo.apiSuccess") +
+                                " " +
+                                celsius +
+                                "°C, " +
+                                place
+                        );
+                    })
+                    .catch(() => {
+                        setApiStatus("error", t("build.demo.apiError"));
+                    })
+                    .finally(() => {
+                        clearTimeout(timeout);
+                        apiRunBtn.disabled = false;
+                    });
+            });
+        }
+    }
 
 
     // ----------WEATHER----------
