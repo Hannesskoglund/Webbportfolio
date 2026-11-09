@@ -84,8 +84,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "quote.alec":
                 '"Hannes is an ever curious, thoughtful and adaptive person. He always tries to improve upon his last work, even when such improvements will be difficult. He\'s a fast learner, and is never afraid to ask clarifying questions if, and when they are needed."',
             "role.alec": "Fullstack Trainee YH Akademin",
-            "quote.richard": '"Bugger off och bli programmerare!!."',
-            "role.richard": "Educator Systementor",
+            "quote.richard": '"Hannes is an incredibly engaged and knowledgeable student with exceptional social skills. I give him my highest recommendations."',
+            "role.richard": "CEO - RECademy AB",
             "quote.crud":
                 '"Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni, tempore."',
             "role.crud": "Crud Master",
@@ -274,8 +274,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "quote.alec":
                 '"Hannes är en ständigt nyfiken, eftertänksam och anpassningsbar person. Han försöker alltid förbättra sitt senaste arbete, även när sådana förbättringar är svåra. Han är en snabb inlärare och är aldrig rädd för att ställa klargörande frågor när de behövs."',
             "role.alec": "Fullstack Trainee YH Akademin",
-            "quote.richard": '"Bugger off och bli programmerare!!."',
-            "role.richard": "Utbildare Systementor",
+            "quote.richard": '"Hannes är en otrolig engagerad och kunnig student med utomordentliga sociala färdigheter. Jag ger honom mina allra högsta rekommendationer."',
+            "role.richard": "VD - RECademy AB",
             "quote.crud":
                 '"Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni, tempore."',
             "role.crud": "Crud Master",
