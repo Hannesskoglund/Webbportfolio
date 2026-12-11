@@ -24,258 +24,7 @@
   --accent-text: rgb(0, 166, 251);
 }
 
-/* ----------LIGHT THEME (white surfaces on lighter blue bands)----------
-   Section bands use lighter versions of the dark-mode blues so the white
-   panels/containers/cards read as raised surfaces with dark ink text. */
-[data-theme="light"] {
-  --ink-blue: rgb(5, 25, 35);
-  --baltic-blue: rgb(0, 100, 148);
-  --deep-space-blue: rgb(0, 53, 84);
-  --steel-blue: rgb(5, 130, 202);
-  --fresh-sky: rgb(0, 166, 251);
-  --fresh-sky-transparent: rgba(0, 167, 251, 0.393);
-  /* Bright blue ramp (baltic-blue -> fresh-sky); every section gets a
-     distinct brightness (band-1 darkest -> band-6 lightest) */
-  --band-1: rgb(0, 88, 128);
-  --band-2: rgb(0, 100, 148);
-  --band-3: rgb(0, 114, 170);
-  --band-4: rgb(0, 130, 195);
-  --band-5: rgb(0, 148, 224);
-  --band-6: rgb(0, 166, 251);
-  /* Default text is light because content sits on the blue backgrounds */
-  --text-color: rgb(255, 255, 255);
-  --text-color-transparent: rgba(255, 255, 255, 0.72);
-  --light-border: rgba(255, 255, 255, 0.6);
-  --testimonial-text: rgb(0, 70, 110);
-  --ink-blue-transparent: rgba(255, 255, 255, 0.88);
-  --on-accent: rgb(5, 25, 35);
-  --accent-text: rgb(0, 166, 251);
-}
-
-/* Panels, containers and cards turn white over the dark bands ... */
-[data-theme="light"] .panel,
-[data-theme="light"] #table-card,
-[data-theme="light"] .project-card,
-[data-theme="light"] .project-container,
-[data-theme="light"] .build-card,
-[data-theme="light"] .carousel-card,
-[data-theme="light"] .modal-content {
-  background-image: none;
-  background-color: #ffffff;
-}
-
-/* ... and every white surface keeps dark ink text (incl. the frosted
-   contact card, which stays translucent over the photo). */
-[data-theme="light"] .panel,
-[data-theme="light"] #table-card,
-[data-theme="light"] .project-card,
-[data-theme="light"] .project-container,
-[data-theme="light"] .build-card,
-[data-theme="light"] .carousel-card,
-[data-theme="light"] .contact-card,
-[data-theme="light"] .modal-content {
-  --text-color: rgb(6, 24, 38);
-  --text-color-transparent: rgba(6, 24, 38, 0.72);
-  --light-border: rgb(6, 24, 38);
-  --accent-text: rgb(0, 84, 140);
-}
-
-/* The dark code block inside the white build card keeps light text. */
-[data-theme="light"] .code-block {
-  color: rgb(216, 228, 240);
-}
-
-/* API demo status needs darker ink on the white build card */
-[data-theme="light"] .build-demo-status.success {
-  color: #0b7a3b;
-}
-
-[data-theme="light"] .build-demo-status.error {
-  color: #b3261e;
-}
-
-/* Depth: soft shadows lift the white cards off the dark bands. */
-[data-theme="light"] .project-card {
-  box-shadow: 0 12px 28px -15px rgba(0, 20, 40, 0.65);
-}
-
-[data-theme="light"] .card-image {
-  box-shadow: 0 10px 22px -12px rgba(0, 20, 40, 0.6);
-}
-
-[data-theme="light"] .project-container {
-  box-shadow: 0 26px 60px -36px rgba(0, 15, 30, 0.8);
-}
-
-[data-theme="light"] .contact-card {
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 18px 42px -22px rgba(0, 15, 30, 0.7);
-}
-
-/* Each section gets its own blue brightness (band-1 darkest -> band-6
-   lightest) so no two bands match; #Knowledge, #build and #Testimonial
-   sit on the lighter end. */
-[data-theme="light"] #footer {
-  background-image: none;
-  background-color: var(--band-1);
-}
-
-[data-theme="light"] #about {
-  background-image: none;
-  background-color: var(--band-2);
-}
-
-[data-theme="light"] #projects {
-  background-image: none;
-  background-color: var(--band-3);
-}
-
-/* Blueprint grid */
-[data-theme="light"] #build {
-  background-color: var(--band-4);
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.14) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-  background-size: 46px 46px, 46px 46px;
-}
-
-/* #Knowledge keeps its corner marks, recoloured white for the bright band */
-[data-theme="light"] #Knowledge {
-  background-color: var(--band-5);
-  background-image: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6))
-      50px 20px / 100px 4px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) 20px 50px /
-      4px 50px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6))
-      calc(100% - 30px) 10px / 60px 4px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6))
-      calc(100% - 27px) 10px / 4px 90px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) 20px
-      calc(100% - 24px) / 60px 4px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) 20px
-      calc(100% - 60px) / 4px 80px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6))
-      calc(100% - 80px) calc(100% - 24px) / 60px 4px no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6))
-      calc(100% - 24px) calc(100% - 80px) / 4px 60px no-repeat;
-}
-
-/* Dot grid */
-[data-theme="light"] #Testimonial {
-  background-color: var(--band-6);
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.28) 1.5px,
-    transparent 1.6px
-  );
-  background-size: 26px 26px;
-}
-
-/* The navbar uses the darkest band so it reads with the sections */
-[data-theme="light"] .navbar {
-  background-image: linear-gradient(
-    245deg,
-    var(--band-1),
-    var(--fresh-sky-transparent)
-  );
-}
-
-/* Text sitting directly on the bright bands needs contrast: the testimonial
-   title goes dark, the footer links lighten. */
-[data-theme="light"] .carousel-title {
-  color: rgb(5, 25, 35);
-}
-
-[data-theme="light"] .footer-links a {
-  color: rgb(210, 236, 255);
-}
-
-/* Light mode hero uses the dedicated light artwork.
-   Framing (background-position) is left to the base rule so it matches the
-   dark-mode hero exactly. */
-[data-theme="light"] #hero {
-  /* Light artwork, so the hero copy goes dark */
-  --text-color: rgb(6, 24, 38);
-  background-image: linear-gradient(
-      90deg,
-      rgba(84, 156, 208, 0.45) 0%,
-      rgba(84, 156, 208, 0.14) 45%,
-      rgba(84, 156, 208, 0) 100%
-    ),
-    url("Images/LightModeHero.png");
-}
-
-/* On portrait phone/tablet the artwork is cropped horizontally and the
-   subject (at ~59% of the image width) lands right of centre. Shift the
-   artwork left within those breakpoints only - desktop framing untouched. */
-@media (min-width: 768px) and (max-width: 1024px) {
-  [data-theme="light"] #hero {
-    /* Slight zoom + bottom anchor lifts the subject a little higher. */
-    background-size: cover, auto 108%;
-    background-position: center, 83% 74%;
-  }
-}
-
-@media (max-width: 767px) {
-  [data-theme="light"] #hero {
-    background-size: cover, auto 108%;
-    background-position: center, 73% 74%;
-  }
-}
-
-/* Light mode contact uses the dedicated light contact photo */
-[data-theme="light"] #contact {
-  background-color: var(--deep-space-blue);
-  background-image: url("Images/ContactLight.png");
-  background-size: cover;
-  background-position: center;
-}
-
-/* Mobile menu button lines must read on the light navbar */
-[data-theme="light"] .navbar-container .hamburger-lines .line {
-  background: var(--text-color);
-}
-
-/* Tooltips use a white chip with the blue accent border */
-[data-theme="light"] .diff-tip {
-  background: #ffffff;
-  color: var(--text-color);
-}
-
-/* Button over the contact photo keeps a bright fill for dark text */
-[data-theme="light"] .contact-card button {
-  background-color: var(--fresh-sky);
-}
-
-/* SQL-themed editor fields were hard-coded dark */
-[data-theme="light"] .modal-content[data-topic="sql"] input,
-[data-theme="light"] .modal-content[data-topic="sql"] textarea {
-  background: rgba(190, 222, 245, 0.75);
-}
-
-/* Darker syntax-token colours so the decorative labels read on light */
-[data-theme="light"] .modal-content[data-topic="csharp"] .form-deco::before,
-[data-theme="light"] .modal-content[data-topic="csharp"] form::after {
-  color: #6b3fb0;
-}
-
-[data-theme="light"] .modal-content[data-topic="web"] .form-deco::before,
-[data-theme="light"] .modal-content[data-topic="web"] form::after {
-  color: #c2410c;
-}
-
-[data-theme="light"] .modal-content[data-topic="js"] .form-deco::before,
-[data-theme="light"] .modal-content[data-topic="js"] form::after {
-  color: #7a6000;
-}
-
-[data-theme="light"] .modal-content[data-topic="sql"] .form-deco::before,
-[data-theme="light"] .modal-content[data-topic="sql"] form::after {
-  color: #b91c1c;
-}
-
-/* ----------Nav Theme / Language Controls---------- */
+/* ----------Nav / Language Controls---------- */
 .nav-controls {
   order: 3;
   display: flex;
@@ -316,18 +65,6 @@
 
 #langToggle .lang-sep {
   opacity: 0.45;
-}
-
-.theme-icon-light {
-  display: none;
-}
-
-[data-theme="light"] .theme-icon-dark {
-  display: none;
-}
-
-[data-theme="light"] .theme-icon-light {
-  display: inline;
 }
 
 @media (max-width: 768px) {
@@ -1056,8 +793,6 @@ fix a connection to projects later
   border-radius: 1.5rem;
   padding: 2.5rem;
   box-shadow: 0 0 20px var(--steel-blue);
-  animation: fadeInSize;
-  animation-timeline: view();
 }
 
 .build-title {
@@ -1176,7 +911,7 @@ fix a connection to projects later
 }
 
 .build-point dd {
-  margin: 0;
+  margin: 2rem;
   color: var(--text-color);
   line-height: 1.55;
 }
@@ -2118,10 +1853,6 @@ textarea:focus {
     height: 3rem;
   }
 
-  .dont-display {
-    display: none;
-  }
-
   #contact {
     background-image: url(Images/Contact-Images/Portfolio\ contact-phone-ipad.png);
   }
@@ -2229,10 +1960,6 @@ textarea:focus-visible,
 .navbar.scrolled {
   opacity: 0.97;
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
-}
-
-[data-theme="light"] .navbar.scrolled {
-  box-shadow: 0 8px 26px rgba(0, 60, 100, 0.18);
 }
 
 /* Highlight the section you are currently reading */
@@ -2370,20 +2097,3 @@ textarea:focus-visible,
   }
 }
 
-/* ----------LIGHT THEME: hero paragraph plate---------- */
-/* Only the hero paragraph sits directly on artwork, so it alone needs a white
-   plate. Keeping the plate off every other paragraph keeps light mode the same
-   height as dark mode, so the scroll-nav anchors line up identically. */
-[data-theme="light"] #hero-p {
-  background-color: #ffffff;
-  padding: 0.5rem 0.9rem;
-  border-radius: 0.6rem;
-}
-
-@media (max-width: 768px) {
-  /* The mobile dropdown menu is a dark blue surface with light links */
-  [data-theme="light"] .navbar .menu-items {
-    background-image: none;
-    background-color: var(--deep-space-blue);
-  }
-}

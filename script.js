@@ -1,18 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // ----------THEME (dark/light)----------
-    const themeToggle = document.getElementById("themeToggle");
     const langToggle = document.getElementById("langToggle");
-
-    function applyTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        localStorage.setItem("theme", theme);
-        window.dispatchEvent(new Event("themechange"));
-    }
-
-    themeToggle.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme");
-        applyTheme(current === "light" ? "dark" : "light");
-    });
 
     // ----------LANGUAGE (sv/en)----------
     const translations = {
@@ -57,6 +44,21 @@ document.addEventListener("DOMContentLoaded", () => {
             "note.js":
                 "I have previous knowledge of javascript syntax. I can easily look at a part of coed and expand on it with the help of object oriented programming.",
             "projects.title": "My Projects",
+            "project.restapi.title": "Ads REST API",
+            "project.restapi.p1":
+                "A REST API for classified ads built with ASP.NET Core, exposing full CRUD endpoints plus PATCH for safe partial updates.",
+            "project.restapi.p2":
+                "EF Core and SQL Server handle persistence and seeded data, while DTO models and OpenAPI keep every endpoint clean and discoverable.",
+            "project.bank.title": "Obsidian Bank",
+            "project.bank.p1":
+                "A fullstack .NET banking app built with Razor Pages, EF Core and SQL Server, featuring secure login, customer search and live account transfers.",
+            "project.bank.p2":
+                "A companion console app flags suspicious transactions above set thresholds and writes per-country text reports, reusing the shared data layer.",
+            "project.soundwall.title": "Soundwall Portfolio",
+            "project.soundwall.p1":
+                "A portfolio website crafted for a music producer, built to showcase their sound and creative identity through a bold, immersive visual style.",
+            "project.soundwall.p2":
+                "Made with pure HTML, CSS and JavaScript, it pairs smooth animations with a responsive layout, without any frameworks or dependencies.",
             "project.zoo.title": "Zoo Website",
             "project.zoo.p1":
                 "This website was made for my introductory course in dynamic webdesign.",
@@ -74,9 +76,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "It was also very interesting to write code with game functions instead of the normal administrative work I usually work with.",
             "project.btn.demo": "Live Demo",
             "project.btn.github": "Github Page",
-            "project.tbc.title": "To be continued...",
-            "project.tbc.p":
-                "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum fugiat optio earum eaque necessitatibus nobis!",
             "testimonial.title": "What People Say",
             "quote.sam":
                 '"Hannes is a driven and curious developer. In a short time he shows signs of good problem-solving skills and understanding of code"',
@@ -86,9 +85,6 @@ document.addEventListener("DOMContentLoaded", () => {
             "role.alec": "Fullstack Trainee YH Akademin",
             "quote.richard": '"Hannes is an incredibly engaged and knowledgeable student with exceptional social skills. I give him my highest recommendations."',
             "role.richard": "CEO - RECademy AB",
-            "quote.crud":
-                '"Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni, tempore."',
-            "role.crud": "Crud Master",
             "contact.title": "Contact Me",
             "contact.open": "Open form",
             "contact.desc":
@@ -247,6 +243,21 @@ document.addEventListener("DOMContentLoaded", () => {
             "note.js":
                 "Jag har tidigare kunskaper i JavaScript-syntax. Jag kan enkelt titta på en del kod och bygga vidare på den med hjälp av objektorienterad programmering.",
             "projects.title": "Mina projekt",
+            "project.restapi.title": "Annonser REST API",
+            "project.restapi.p1":
+                "Ett REST-API för annonser byggt med ASP.NET Core, med fullständiga CRUD-endpoints och PATCH för säkra deluppdateringar.",
+            "project.restapi.p2":
+                "EF Core och SQL Server hanterar persistens och seedad data, medan DTO-modeller och OpenAPI håller varje endpoint tydlig och dokumenterad.",
+            "project.bank.title": "Obsidian Bank",
+            "project.bank.p1":
+                "En fullstack .NET-bankapp byggd med Razor Pages, EF Core och SQL Server, med säker inloggning, kundsökning och kontotransaktioner i realtid.",
+            "project.bank.p2":
+                "En separat konsolapp flaggar misstänkta transaktioner över satta gränser och skriver textrapporter per land via det delade datalagret.",
+            "project.soundwall.title": "Soundwall-portfolio",
+            "project.soundwall.p1":
+                "En portfoliowebbplats skapad för en musikproducent, byggd för att lyfta fram hens sound och kreativa identitet med en djärv och immersiv stil.",
+            "project.soundwall.p2":
+                "Byggd helt i ren HTML, CSS och JavaScript, med mjuka animationer och en responsiv layout utan några ramverk eller beroenden.",
             "project.zoo.title": "Zoo-webbplats",
             "project.zoo.p1":
                 "Den här webbplatsen gjordes för min introduktionskurs i dynamisk webbdesign.",
@@ -264,9 +275,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Det var också väldigt intressant att skriva kod med spelfunktioner istället för det vanliga administrativa arbete jag brukar arbeta med.",
             "project.btn.demo": "Live-demo",
             "project.btn.github": "GitHub-sida",
-            "project.tbc.title": "Fortsättning följer...",
-            "project.tbc.p":
-                "Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum fugiat optio earum eaque necessitatibus nobis!",
             "testimonial.title": "Vad folk säger",
             "quote.sam":
                 '"Hannes är en driven och nyfiken utvecklare. På kort tid visar han prov på god problemlösningsförmåga och förståelse för kod."',
@@ -276,9 +284,6 @@ document.addEventListener("DOMContentLoaded", () => {
             "role.alec": "Fullstack Trainee YH Akademin",
             "quote.richard": '"Hannes är en otrolig engagerad och kunnig student med utomordentliga sociala färdigheter. Jag ger honom mina allra högsta rekommendationer."',
             "role.richard": "VD - RECademy AB",
-            "quote.crud":
-                '"Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni, tempore."',
-            "role.crud": "Crud Master",
             "contact.title": "Kontakta mig",
             "contact.open": "Öppna formulär",
             "contact.desc":
@@ -428,6 +433,7 @@ document.addEventListener("DOMContentLoaded", () => {
         svOption.classList.toggle("active", lang === "sv");
 
         localStorage.setItem("lang", lang);
+        equalizeProjectCards();
     }
 
     langToggle.addEventListener("click", () => {
@@ -647,6 +653,39 @@ document.addEventListener("DOMContentLoaded", () => {
             const matches = techs.some((tech) => activeFilters.has(tech));
             card.style.display = matches ? "" : "none";
         });
+        equalizeProjectCards();
+    }
+
+    // Keep every project card the same height, regardless of how many tech
+    // tags or how much description text each card has.
+    function equalizeProjectCards() {
+        const cards = Array.from(document.querySelectorAll(".project-card"));
+        if (!cards.length) return;
+
+        cards.forEach((card) => {
+            card.style.minHeight = "";
+        });
+
+        const visibleCards = cards.filter((card) => card.offsetParent !== null);
+        if (visibleCards.length < 2) return;
+
+        let tallest = 0;
+        visibleCards.forEach((card) => {
+            tallest = Math.max(tallest, card.getBoundingClientRect().height);
+        });
+        visibleCards.forEach((card) => {
+            card.style.minHeight = tallest + "px";
+        });
+    }
+
+    equalizeProjectCards();
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            equalizeProjectCards();
+            measureSections();
+            updateScrollUI();
+        });
     }
 
     filterLogos.forEach((logo) => {
@@ -749,20 +788,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("scroll", updateScrollUI, { passive: true });
     window.addEventListener("resize", () => {
+        equalizeProjectCards();
         measureSections();
         updateScrollUI();
     });
     window.addEventListener("load", () => {
+        equalizeProjectCards();
         measureSections();
         updateScrollUI();
-    });
-
-    // Re-measure after a theme switch so the arrow/dot anchors stay aligned
-    window.addEventListener("themechange", () => {
-        requestAnimationFrame(() => {
-            measureSections();
-            updateScrollUI();
-        });
     });
 
     const navLogo = document.querySelector(".logo");

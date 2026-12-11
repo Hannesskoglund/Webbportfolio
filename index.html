@@ -26,8 +26,6 @@
     <link rel="icon" type="image/svg+xml" href="Images/favicon.svg">
     <script>
       (function () {
-        var theme = localStorage.getItem("theme") || "dark";
-        document.documentElement.setAttribute("data-theme", theme);
         var lang = localStorage.getItem("lang") || "en";
         document.documentElement.setAttribute("lang", lang);
       })();
@@ -79,19 +77,6 @@
             <span class="lang-option lang-en active">EN</span>
             <span class="lang-sep">/</span>
             <span class="lang-option lang-sv">SV</span>
-          </button>
-          <button
-            id="themeToggle"
-            type="button"
-            class="nav-btn"
-            aria-label="Toggle dark and light mode"
-          >
-            <span class="theme-icon theme-icon-dark" aria-hidden="true"
-              >&#9788;</span
-            >
-            <span class="theme-icon theme-icon-light" aria-hidden="true"
-              >&#9790;</span
-            >
           </button>
         </div>
       </div>
@@ -354,6 +339,194 @@
           />
         </div>
         <div class="project-grid">
+          <div class="project-card" data-tech="csharp sql">
+            <img
+              class="card-image"
+              src="Images/Project-Thumbnails/BankAppThumbnail.png"
+              alt="Obsidian Bank fullstack .NET banking app thumbnail"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-container">
+              <h4><b data-i18n="project.bank.title">Obsidian Bank</b></h4>
+              <div class="project-tech">
+                <img
+                  class="project-tech-logo"
+                  src="Logos/C (CSharp).webp"
+                  alt="C#"
+                  title="C#"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/sql-server.webp"
+                  alt="SQL Server"
+                  title="SQL Server"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <p data-i18n="project.bank.p1">
+                A fullstack .NET banking app built with Razor Pages, EF Core and
+                SQL Server, featuring secure login, customer search and live
+                account transfers.
+              </p>
+              <p data-i18n="project.bank.p2">
+                A companion console app flags suspicious transactions above set
+                thresholds and writes per-country text reports, reusing the
+                shared data layer.
+              </p>
+              <div class="btn-container">
+                <a
+                  href="https://obsidianbank20261123-b7hac5a7gcdbaner.swedencentral-01.azurewebsites.net/"
+                  target="_blank"
+                  class="project-btn"
+                  data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/Hannesskoglund/BankAppHannes"
+                  target="_blank"
+                  class="project-btn"
+                  data-i18n="project.btn.github"
+                  >Github Page</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" data-tech="html css js">
+            <img
+              class="card-image"
+              src="Images/Project-Thumbnails/Sundvall.png"
+              alt="Soundwall music producer portfolio thumbnail"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-container">
+              <h4><b data-i18n="project.soundwall.title">Soundwall Portfolio</b></h4>
+              <div class="project-tech">
+                <img
+                  class="project-tech-logo"
+                  src="Logos/HTML5.webp"
+                  alt="HTML"
+                  title="HTML"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/CSS3.webp"
+                  alt="CSS"
+                  title="CSS"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/JavaScript.webp"
+                  alt="JavaScript"
+                  title="JavaScript"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <p data-i18n="project.soundwall.p1">
+                A portfolio website crafted for a music producer, built to
+                showcase their sound and creative identity through a bold,
+                immersive visual style.
+              </p>
+              <p data-i18n="project.soundwall.p2">
+                Made with pure HTML, CSS and JavaScript, it pairs smooth
+                animations with a responsive layout, without any frameworks or
+                dependencies.
+              </p>
+              <div class="btn-container">
+                <a
+                  href="https://marsun97.github.io/Soundwall-Portfolio/"
+                  target="_blank"
+                  class="project-btn"
+                  data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/Hannesskoglund/Sundvall-web-portfolio"
+                  target="_blank"
+                  class="project-btn"
+                  data-i18n="project.btn.github"
+                  >Github Page</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card" data-tech="csharp sql">
+            <img
+              class="card-image"
+              src="Images/Project-Thumbnails/RestAPI.png"
+              alt="Ads REST API project thumbnail"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="card-container">
+              <h4><b data-i18n="project.restapi.title">Ads REST API</b></h4>
+              <div class="project-tech">
+                <img
+                  class="project-tech-logo"
+                  src="Logos/C (CSharp).webp"
+                  alt="C#"
+                  title="C#"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+                <img
+                  class="project-tech-logo"
+                  src="Logos/sql-server.webp"
+                  alt="SQL Server"
+                  title="SQL Server"
+                  loading="lazy"
+                  decoding="async"
+                  width="30"
+                  height="30"
+                />
+              </div>
+              <p data-i18n="project.restapi.p1">
+                A REST API for classified ads built with ASP.NET Core, exposing
+                full CRUD endpoints plus PATCH for safe partial updates.
+              </p>
+              <p data-i18n="project.restapi.p2">
+                EF Core and SQL Server handle persistence and seeded data, while
+                DTO models and OpenAPI keep every endpoint clean and
+                discoverable.
+              </p>
+              <div class="btn-container">
+                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
+                  >Live Demo</a
+                >
+                <a
+                  href="https://github.com/Hannesskoglund/RestAPIHannes"
+                  target="_blank"
+                  class="project-btn"
+                  data-i18n="project.btn.github"
+                  >Github Page</a
+                >
+              </div>
+            </div>
+          </div>
+
           <div class="project-card" data-tech="html css js">
             <img
               class="card-image"
@@ -537,75 +710,6 @@
                   target="_blank"
                   class="project-btn"
                   data-i18n="project.btn.github"
-                  >Github Page</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card dont-display">
-            <img
-              class="card-image"
-              src="Images/Project-Thumbnails/Thumbnail-Placeholder.jpg"
-              alt="Avatar"
-            />
-            <div class="card-container">
-              <h4><b data-i18n="project.tbc.title">To be continued...</b></h4>
-              <p data-i18n="project.tbc.p">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
-                fugiat optio earum eaque necessitatibus nobis!
-              </p>
-              <div class="btn-container">
-                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
-                  >Live Demo</a
-                >
-                <a class="project-btn gray-btn" data-i18n="project.btn.github"
-                  >Github Page</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card dont-display">
-            <img
-              class="card-image"
-              src="Images/Project-Thumbnails/Thumbnail-Placeholder.jpg"
-              alt="Avatar"
-            />
-            <div class="card-container">
-              <h4><b data-i18n="project.tbc.title">To be continued...</b></h4>
-              <p data-i18n="project.tbc.p">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
-                fugiat optio earum eaque necessitatibus nobis!
-              </p>
-              <div class="btn-container">
-                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
-                  >Live Demo</a
-                >
-                <a class="project-btn gray-btn" data-i18n="project.btn.github"
-                  >Github Page</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card dont-display">
-            <img
-              class="card-image"
-              src="Images/Project-Thumbnails/Thumbnail-Placeholder.jpg"
-              alt="Avatar"
-            />
-            <div class="card-container">
-              <h4><b data-i18n="project.tbc.title">To be continued...</b></h4>
-              <p data-i18n="project.tbc.p">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum
-                fugiat optio earum eaque necessitatibus nobis!
-              </p>
-              <div class="btn-container">
-                <a class="project-btn gray-btn" data-i18n="project.btn.demo"
-                  >Live Demo</a
-                >
-                <a class="project-btn gray-btn" data-i18n="project.btn.github"
                   >Github Page</a
                 >
               </div>
@@ -1203,24 +1307,6 @@ navigator.geolocation.getCurrentPosition(
               <span class="card-role" data-i18n="role.richard"
                 >Educator Systementor</span
               >
-            </div>
-            <div class="carousel-card">
-              <div class="card-avatar card-avatar--alt"></div>
-              <p class="card-quote" data-i18n="quote.crud">
-                "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni,
-                tempore."
-              </p>
-              <h3 class="card-author">Crud Crudsson</h3>
-              <span class="card-role" data-i18n="role.crud">Crud Master</span>
-            </div>
-            <div class="carousel-card">
-              <div class="card-avatar card-avatar--alt"></div>
-              <p class="card-quote" data-i18n="quote.crud">
-                "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni,
-                tempore."
-              </p>
-              <h3 class="card-author">Crud Crudsson</h3>
-              <span class="card-role" data-i18n="role.crud">Crud Master</span>
             </div>
           </div>
         </div>
