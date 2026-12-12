@@ -83,6 +83,40 @@
     </nav>
     <!-- --------------Hero--------------------- -->
     <div id="hero">
+      <div class="hero-bubble">
+        <div class="hero-bubble-code" aria-hidden="true">
+          <span><b>const</b> profile = {</span>
+          <span>  name: <i>"Hannes"</i>,</span>
+          <span>  role: <i>"Fullstack"</i>,</span>
+          <span>  stack: [<i>".NET"</i>, <i>"C#"</i>],</span>
+          <span>  city: <i>"Gothenburg"</i>,</span>
+          <span>  open: <b>true</b></span>
+          <span>}</span>
+          <span><b>class</b> Developer {</span>
+          <span>  constructor(name) {</span>
+          <span>    this.name = name;</span>
+          <span>    this.stack = <i>".NET"</i>;</span>
+          <span>  }</span>
+          <span>  build(idea) {</span>
+          <span>    return idea.trim();</span>
+          <span>  }</span>
+          <span>}</span>
+          <span><b>const</b> skills = [</span>
+          <span>  <i>"APIs"</i>, <i>"SQL"</i>,</span>
+          <span>  <i>"Cloud"</i>, <i>"Web"</i></span>
+          <span>];</span>
+          <span><b>function</b> create(value) {</span>
+          <span>  if (!value) return <b>null</b>;</span>
+          <span>  return value;</span>
+          <span>}</span>
+          <span><b>export default</b> profile;</span>
+        </div>
+        <img
+          class="hero-bubble-portrait"
+          src="Images/HeroBubble.png"
+          alt="Portrait of Hannes Skoglund"
+        />
+      </div>
       <div class="hero-card">
         <h1>Hannes Skoglund</h1>
         <h2 data-i18n="hero.role">Fullstack Developer .NET</h2>

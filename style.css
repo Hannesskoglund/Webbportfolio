@@ -298,7 +298,10 @@ body {
 /* ----------Hero SECTION---------- */
 
 #hero {
-  background-image: url(Images/Background-Portfolio.Desktop.png);
+  position: relative;
+  isolation: isolate;
+  display: flow-root;
+  background-image: url(Images/NewBackgroundHero.png);
   width: 100%;
   height: 100vh;
 
@@ -307,6 +310,68 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+.hero-bubble {
+  position: absolute;
+  top: 50%;
+  right: 20%;
+  z-index: 1;
+  width: clamp(320px, 34vw, 480px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 75% 70%,
+    #0b3470 0,
+    #061c3b 48%,
+    #020814 100%
+  );
+  border: 3px solid var(--steel-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--fresh-sky);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-bubble-code {
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  bottom: 4%;
+  left: 4%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  overflow: hidden;
+  color: #b7c9e8;
+  font-family: Consolas, monospace;
+  font-size: clamp(7px, 0.8vw, 10px);
+  line-height: 1.2;
+  text-shadow: 0 0 8px #0876c9;
+  white-space: pre;
+}
+
+.hero-bubble-code b {
+  color: #37baff;
+  font-weight: 600;
+}
+
+.hero-bubble-code i {
+  color: #a78bfa;
+  font-style: normal;
+}
+
+.hero-bubble-portrait {
+  position: absolute;
+  top: 0;
+  right: -2%;
+  z-index: 2;
+  width: 75%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
 }
 
 .calltoactiondiv {
@@ -358,9 +423,13 @@ body {
 
 .calltoactiondiv {
   margin-left: 6rem;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-card {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: left;
@@ -1653,11 +1722,19 @@ textarea:focus {
 
 
 
-@media (min-width: 768px) and (max-width: 1024px) {
+@media (min-width: 768px) and (max-width: 1400px) {
   /* Stilar specifika för surfplattor */
-  #hero {
-    background-image: url(Images/Background-portfolio-Ipad.png);
+  .hero-bubble {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    display: block;
+    width: clamp(280px, 34vw, 360px);
+    margin: 5rem auto 0;
+    transform: none;
   }
+
   #hero-p {
     width: 100%;
     text-align: justify;
@@ -1666,11 +1743,15 @@ textarea:focus {
 
 
   .hero-card {
-    padding-top: 15rem;
+    padding-top: 0;
     margin-left: 1rem;
     margin-right: 1rem;
     justify-content: center;
     align-items: center;
+  }
+
+  .hero-card h1 {
+    margin-top: 1rem;
   }
 
   #portrait {
@@ -1736,8 +1817,12 @@ textarea:focus {
 
 @media (max-width: 767px) {
   /* Stilar specifika för mobile */
-  #hero {
-    background-image: url(Images/Background-portfolio-Iphone.png);
+  .hero-bubble {
+    top: 4.5rem;
+    right: auto;
+    left: 50%;
+    width: clamp(210px, 62vw, 280px);
+    transform: translateX(-50%);
   }
 
   h1 {
